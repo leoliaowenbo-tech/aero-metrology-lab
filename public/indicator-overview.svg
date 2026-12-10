@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">产品几何技术规范（GPS）四大检测指标体系</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">产品几何技术规范（GPS）四大检测指标体系</text>
+    <text x="8" y="24" class="t-sub">互换性与精密测量四大支柱：尺寸精度、几何公差、表面结构与失效形貌</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">GB/T 1800 / 1182 / 1031</text>
+  </g>
+
+  <g transform="translate(50, 105)">
+    <rect x="0" y="0" width="800" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- 4个象限卡片 -->
+    <!-- 卡片1: 尺寸精度 -->
+    <g transform="translate(20, 20)">
+      <rect x="0" y="0" width="360" height="140" fill="#eff6ff" rx="6" stroke="#93c5fd" stroke-width="1.5"/>
+      <rect x="15" y="15" width="28" height="28" fill="#2563eb" rx="4"/>
+      <text x="29" y="34" fill="#ffffff" font-size="16" text-anchor="middle">1</text>
+      <text x="55" y="34" class="t-bold" font-size="15" fill="#1e40af">尺寸精度测量 (Dimensional Accuracy)</text>
+      <text x="15" y="65" class="t-text">• 测量对象：内孔直径、外径、滚道直径、宽度与配合间隙</text>
+      <text x="15" y="85" class="t-text">• 典型仪器：内径千分尺、内径量表、精密卡尺、测长仪</text>
+      <text x="15" y="105" class="t-text">• 标准遵循：<tspan class="code">GB/T 1800.1 / GB/T 275 (公差与配合)</tspan></text>
+      <text x="15" y="125" class="t-tag" fill="#2563eb">失效关联：磨损导致孔径胀大、配合间隙增大与振动失稳</text>
+    </g>
+
+    <!-- 卡片2: 几何公差 -->
+    <g transform="translate(420, 20)">
+      <rect x="0" y="0" width="360" height="140" fill="#f0fdf4" rx="6" stroke="#86efac" stroke-width="1.5"/>
+      <rect x="15" y="15" width="28" height="28" fill="#16a34a" rx="4"/>
+      <text x="29" y="34" fill="#ffffff" font-size="16" text-anchor="middle">2</text>
+      <text x="55" y="34" class="t-bold" font-size="15" fill="#166534">几何公差测量 (Geometric Tolerances)</text>
+      <text x="15" y="65" class="t-text">• 测量对象：内孔圆度、圆柱度、滚道径向跳动、同轴度</text>
+      <text x="15" y="85" class="t-text">• 典型仪器：转台式圆度仪、百分表+偏摆台、三坐标测量机</text>
+      <text x="15" y="105" class="t-text">• 标准遵循：<tspan class="code">GB/T 1182-2018 / GB/T 7235 (极坐标MZC)</tspan></text>
+      <text x="15" y="125" class="t-tag" fill="#16a34a">失效关联：不均匀磨损失圆破坏油膜动力，诱发旋转偏心</text>
+    </g>
+
+    <!-- 卡片3: 表面质量 -->
+    <g transform="translate(20, 180)">
+      <rect x="0" y="0" width="360" height="145" fill="#fffbeb" rx="6" stroke="#fde68a" stroke-width="1.5"/>
+      <rect x="15" y="15" width="28" height="28" fill="#d97706" rx="4"/>
+      <text x="29" y="34" fill="#ffffff" font-size="16" text-anchor="middle">3</text>
+      <text x="55" y="34" class="t-bold" font-size="15" fill="#92400e">表面质量测量 (Surface Texture / Ra)</text>
+      <text x="15" y="65" class="t-text">• 测量对象：滚道与内孔表面粗糙度参数 Ra, Rz, Rmax</text>
+      <text x="15" y="85" class="t-text">• 典型仪器：触针式表面粗糙度仪、光学白光干涉仪</text>
+      <text x="15" y="105" class="t-text">• 标准遵循：<tspan class="code">GB/T 1031-2009 / GB/T 10610 (轮廓法)</tspan></text>
+      <text x="15" y="125" class="t-tag" fill="#d97706">失效关联：表面犁沟划伤使Ra剧增，破坏弹性流体动压润滑</text>
+    </g>
+
+    <!-- 卡片4: 失效形貌 -->
+    <g transform="translate(420, 180)">
+      <rect x="0" y="0" width="360" height="145" fill="#fef2f2" rx="6" stroke="#fca5a5" stroke-width="1.5"/>
+      <rect x="15" y="15" width="28" height="28" fill="#dc2626" rx="4"/>
+      <text x="29" y="34" fill="#ffffff" font-size="16" text-anchor="middle">4</text>
+      <text x="55" y="34" class="t-bold" font-size="15" fill="#991b1b">失效形貌测量 (Damage Morphology)</text>
+      <text x="15" y="65" class="t-text">• 测量对象：疲劳剥落凹坑直径与深度、微裂纹走向、微观磨屑</text>
+      <text x="15" y="85" class="t-text">• 典型仪器：超景深三维显微系统、扫描电镜(SEM)、激光共聚焦</text>
+      <text x="15" y="105" class="t-text">• 标准遵循：<tspan class="code">ISO 15243 (滚动轴承损伤分类与定义)</tspan></text>
+      <text x="15" y="125" class="t-tag" fill="#dc2626">失效关联：高周赫兹剪切应力诱发剥落，直接威胁适航安全</text>
+    </g>
+  </g>
+  <g transform="translate(50, 485)">
+    <rect x="0" y="0" width="800" height="52" fill="#eff6ff" rx="6" stroke="#93c5fd" stroke-width="1"/>
+    <text x="20" y="22" class="t-bold" fill="#1e40af">🎯 测量指标选用教学总纲：</text>
+    <text x="20" y="40" class="t-text">尺寸控配合（游隙/过盈）、几何公差控转精（偏心/振动）、粗糙度控润滑油膜、形貌控寿命极限，四者构成精密工程质检闭环。</text>
+  </g>
+</svg>

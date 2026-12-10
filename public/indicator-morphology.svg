@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">指标4：失效微观形貌测量与损伤评定</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">指标4：失效微观形貌测量与损伤评定</text>
+    <text x="8" y="24" class="t-sub">ISO 15243 轴承失效分类：疲劳剥落凹坑尺寸（直径/深度）三维测量与SEM形貌</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">ISO 15243 &amp; GB/T 307</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <g transform="translate(30, 20)">
+      <rect x="0" y="0" width="350" height="300" fill="#1e293b" rx="6"/>
+      <text x="175" y="25" class="t-bold" fill="#94a3b8" text-anchor="middle">剥落坑三维立体光学形貌扫描 (3D Surface)</text>
+
+      <!-- 3D 轮廓等高线与凹坑剖视 -->
+      <g transform="translate(25, 45)">
+        <rect x="0" y="0" width="300" height="150" fill="#0f172a" rx="4"/>
+        
+        <!-- 等高线同心椭圆 -->
+        <ellipse cx="150" cy="75" rx="100" ry="50" fill="none" stroke="#3b82f6" stroke-width="1"/>
+        <ellipse cx="150" cy="75" rx="75" ry="38" fill="none" stroke="#06b6d4" stroke-width="1.2"/>
+        <ellipse cx="150" cy="75" rx="50" ry="25" fill="none" stroke="#10b981" stroke-width="1.5"/>
+        <ellipse cx="150" cy="75" rx="25" ry="12" fill="#ef4444" stroke="#dc2626" stroke-width="2"/>
+
+        <text x="150" y="80" fill="#ffffff" font-size="10" text-anchor="middle">深28μm</text>
+
+        <line x1="50" y1="20" x2="250" y2="20" class="dim-line"/>
+        <text x="150" y="15" class="t-dim" fill="#38bdf8" text-anchor="middle">坑径 D = 1.2 mm</text>
+      </g>
+
+      <g transform="translate(25, 210)">
+        <text x="0" y="20" class="t-bold" fill="#f87171">白光干涉仪/激光共聚焦实测参数：</text>
+        <text x="10" y="40" class="t-tag" fill="#cbd5e1">• 最大剥落坑深：<tspan fill="#f87171" font-weight="bold">28.4 μm</tspan> (进入次表层高剪应力区)</text>
+        <text x="10" y="60" class="t-tag" fill="#cbd5e1">• 坑边缘贝壳状断口：典型高周疲劳海滩纹特征</text>
+        <text x="10" y="80" class="t-tag" fill="#f87171">适航判定：剥落凹坑超出任何航空发动机允许服役限度！</text>
+      </g>
+    </g>
+
+    <g transform="translate(400, 20)">
+      <rect x="0" y="0" width="350" height="300" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="20" y="25" class="t-bold" fill="#0f172a">失效演化物理阶段分析：</text>
+
+      <g transform="translate(20, 45)">
+        <!-- 阶段1 -->
+        <rect x="0" y="0" width="310" height="55" fill="#ffffff" rx="4" stroke="#cbd5e1"/>
+        <text x="10" y="20" class="t-bold" fill="#1e40af">阶段 1：次表层微裂纹萌生（0~2000h）</text>
+        <text x="10" y="40" class="t-text">赫兹交变剪切应力下，微观夹杂物边缘萌生次表层剪切裂纹</text>
+
+        <!-- 阶段2 -->
+        <rect x="0" y="65" width="310" height="55" fill="#ffffff" rx="4" stroke="#cbd5e1"/>
+        <text x="10" y="85" class="t-bold" fill="#b45309">阶段 2：向表面扩展脱落（2000~3000h）</text>
+        <text x="10" y="105" class="t-text">裂纹沿45°角扩展至表面，金属晶粒脱落形成微剥落麻坑</text>
+
+        <!-- 阶段3 -->
+        <rect x="0" y="130" width="310" height="55" fill="#ffffff" rx="4" stroke="#dc2626"/>
+        <text x="10" y="150" class="t-bold" fill="#dc2626">阶段 3：复合加速失效（3000h~当前）</text>
+        <text x="10" y="170" class="t-text">脱落硬质磨屑随高压滑油冲刷，形成严重磨粒磨损划痕</text>
+
+        <rect x="0" y="195" width="310" height="40" fill="#fef2f2" rx="4" stroke="#fca5a5"/>
+        <text x="10" y="220" class="t-red">维修指令：禁止就地修复，全轴承组件强制报废更换！</text>
+      </g>
+    </g>
+  </g>
+</svg>

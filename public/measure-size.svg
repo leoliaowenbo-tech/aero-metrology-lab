@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">航空主轴承内径测量（内径百分表配对千分尺）</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-orange" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fdba74" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <!-- 标题与标准规范头部 -->
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">航空主轴承内径测量（内径百分表配对千分尺）</text>
+    <text x="8" y="24" class="t-sub">两点接触定心桥原理：用外径千分尺校对预调零位，深入孔内通过两向摆动找绝对转折点</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">JJG 21 &amp; GB/T 1800</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- 左侧：外径千分尺预调校对零位 -->
+    <g transform="translate(40, 25)">
+      <rect x="0" y="0" width="340" height="295" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="170" y="25" class="t-bold" text-anchor="middle">步骤 1：外径千分尺配合校对规调零</text>
+
+      <!-- 外径千分尺弓架 -->
+      <path d="M 50 80 C 20 120, 20 180, 50 220 L 220 220 C 240 180, 240 120, 220 80 Z" fill="none" stroke="#334155" stroke-width="4"/>
+      <!-- 左测砧 -->
+      <rect x="60" y="140" width="20" height="20" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+      <!-- 右测微螺杆 (锁在 100.000mm) -->
+      <rect x="180" y="143" width="70" height="14" fill="#94a3b8" stroke="#0f172a" stroke-width="1.5"/>
+      
+      <!-- 内径表测头置于千分尺两测砧之间 -->
+      <rect x="80" y="145" width="100" height="10" fill="#2563eb" rx="2"/>
+      <circle cx="80" cy="150" r="5" fill="#dc2626"/>
+      <circle cx="180" cy="150" r="5" fill="#dc2626"/>
+
+      <line x1="80" y1="125" x2="180" y2="125" class="dim-line"/>
+      <text x="130" y="118" class="t-dim" text-anchor="middle">调零基准 100.000 mm</text>
+
+      <text x="170" y="260" class="t-text" text-anchor="middle">用外径千分尺把内径量表指针精确校准为零位</text>
+    </g>
+
+    <!-- 右侧：深入孔内真实测量操作规范 -->
+    <g transform="translate(400, 25)">
+      <rect x="0" y="0" width="340" height="295" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="170" y="25" class="t-bold" text-anchor="middle">步骤 2：内径量表在轴承内孔中寻点</text>
+
+      <!-- 轴承内孔剖面 -->
+      <circle cx="170" cy="145" r="85" fill="#ffffff" stroke="#1d4ed8" stroke-width="3"/>
+      <text x="170" y="80" class="t-bold" fill="#1d4ed8" text-anchor="middle">轴承内孔被测面</text>
+
+      <!-- 内径表活动测头与定心护桥 -->
+      <!-- 测量杆 -->
+      <line x1="85" y1="145" x2="255" y2="145" stroke="#0f172a" stroke-width="3"/>
+      <circle cx="85" cy="145" r="6" fill="#dc2626"/>
+      <circle cx="255" cy="145" r="6" fill="#dc2626"/>
+
+      <!-- 定心护桥 (两弹性触脚) -->
+      <path d="M 120 115 L 140 145 L 120 175" fill="none" stroke="#16a34a" stroke-width="2"/>
+      <text x="100" y="195" class="t-green">定心护桥</text>
+
+      <!-- 摆动轨迹指示线 -->
+      <path d="M 85 130 Q 82 145 85 160" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="3 3"/>
+      <text x="40" y="148" class="t-tag" fill="#dc2626">微幅摆动</text>
+
+      <rect x="20" y="240" width="300" height="45" fill="#ffffff" rx="4" stroke="#e2e8f0"/>
+      <text x="30" y="260" class="t-bold" fill="#0f172a">转折点读数：</text>
+      <text x="30" y="278" class="t-text">摆动过程中指针反转极限即为正截面绝对直径！</text>
+    </g>
+  </g>
+</svg>

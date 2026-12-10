@@ -1,0 +1,828 @@
+{
+  "main1280": {
+    "viewport": [
+      1280,
+      800
+    ],
+    "docScroll": [
+      1280,
+      800
+    ],
+    "interactiveCount": 41,
+    "canvasCount": 1,
+    "smallTargets": [
+      {
+        "tag": "button",
+        "testid": "btn-jaw-auto",
+        "text": "自动贴合",
+        "w": 52,
+        "h": 20
+      },
+      {
+        "tag": "button",
+        "testid": "btn-jaw-manual",
+        "text": "手动推拉",
+        "w": 54,
+        "h": 20
+      },
+      {
+        "tag": "input",
+        "testid": "slider-axial-frac",
+        "text": "",
+        "w": 140,
+        "h": 6
+      },
+      {
+        "tag": "input",
+        "testid": "slider-axial-tilt",
+        "text": "",
+        "w": 140,
+        "h": 6
+      },
+      {
+        "tag": "input",
+        "testid": "slider-visual-gain",
+        "text": "",
+        "w": 140,
+        "h": 6
+      }
+    ],
+    "horizontalOverflow": false,
+    "rightPanelWidth": 490,
+    "mainViewportWidth": 790,
+    "tinyFontCount": 21,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "controls": [
+      {
+        "tag": "button",
+        "testid": "mode-defect-instrument",
+        "text": "微米误差工件 + 量具联调",
+        "w": 175,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "mode-cad-bvh",
+        "text": "开源 CAD 零件库 + BVH 探针",
+        "w": 202,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "cam-bench",
+        "text": "全局工位",
+        "w": 68,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "cam-workpiece",
+        "text": "工件近景",
+        "w": 70,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "cam-scale_closeup",
+        "text": "刻度微距",
+        "w": 70,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "cam-top",
+        "text": "俯视",
+        "w": 46,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "toggle-spin",
+        "text": "暂停旋转",
+        "w": 88,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "toggle-spin-speed",
+        "text": "1×扫查",
+        "w": 53,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "btn-exam-mode",
+        "text": "考核模式",
+        "w": 88,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "btn-export-report",
+        "text": "导出报告",
+        "w": 88,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "reset-workbench",
+        "text": "重置",
+        "w": 62,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "btn-replay-tour",
+        "text": "操作导览",
+        "w": 88,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "open-handbook",
+        "text": "航空参考图纸与手册",
+        "w": 150,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "nav-stage1_design",
+        "text": "01航空主轴选型与公差设计待锁定设计任务书",
+        "w": 171,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "testid": "nav-stage2_incoming_qa",
+        "text": "02进厂零件三维测量验收已完成 0/3 项工单",
+        "w": 160,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "testid": "nav-stage3_fault_diag",
+        "text": "03服役轴承三维故障溯源待整周扫查与判因",
+        "w": 160,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "testid": "nav-stage4_deliverable",
+        "text": "04综合实训成果报告书总评 25分 · 待完善 (D)",
+        "w": 154,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "testid": "mode-guided",
+        "text": "任务驱动实训",
+        "w": 104,
+        "h": 25
+      },
+      {
+        "tag": "button",
+        "testid": "mode-sandbox",
+        "text": "自由探究沙盒",
+        "w": 104,
+        "h": 25
+      },
+      {
+        "tag": "div",
+        "testid": "",
+        "text": "测量与判研故障诊断CAD探针GB/T公差日志(1)",
+        "w": 465,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "testid": "tab-measure",
+        "text": "测量与判研",
+        "w": 92,
+        "h": 29
+      },
+      {
+        "tag": "button",
+        "testid": "tab-diagnosis",
+        "text": "故障诊断",
+        "w": 92,
+        "h": 29
+      },
+      {
+        "tag": "button",
+        "testid": "tab-cad-bvh",
+        "text": "CAD探针",
+        "w": 92,
+        "h": 29
+      },
+      {
+        "tag": "button",
+        "testid": "tab-gbt",
+        "text": "GB/T公差",
+        "w": 92,
+        "h": 29
+      },
+      {
+        "tag": "button",
+        "testid": "tab-telemetry",
+        "text": "日志(1)",
+        "w": 92,
+        "h": 29
+      },
+      {
+        "tag": "div",
+        "testid": "",
+        "text": "1. 当前装夹误差试件航发辅轴 Ø30 k6 配合轴颈试件 ",
+        "w": 489,
+        "h": 645
+      },
+      {
+        "tag": "select",
+        "testid": "select-workpiece",
+        "text": "航发辅轴 Ø30 k6 配合轴颈试件 (k6)CFM56 高",
+        "w": 216,
+        "h": 32
+      },
+      {
+        "tag": "select",
+        "testid": "select-instrument",
+        "text": "外径千分尺 (25-50mm, 0.01)内径千分尺 (25",
+        "w": 216,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "testid": "btn-calibrate-zero",
+        "text": "一键零位校准",
+        "w": 215,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "btn-inject-zero-err",
+        "text": "注入零点偏差",
+        "w": 215,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "btn-clean-surface",
+        "text": "擦拭被测基准面",
+        "w": 215,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "btn-lock-screw",
+        "text": "拧紧锁紧螺钉",
+        "w": 215,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "btn-setting-rod",
+        "text": "装入 25.000 mm 标准校对杆校零",
+        "w": 435,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "btn-jaw-auto",
+        "text": "自动贴合",
+        "w": 52,
+        "h": 20
+      },
+      {
+        "tag": "button",
+        "testid": "btn-jaw-manual",
+        "text": "手动推拉",
+        "w": 54,
+        "h": 20
+      },
+      {
+        "tag": "input",
+        "testid": "slider-axial-frac",
+        "text": "",
+        "w": 140,
+        "h": 6
+      },
+      {
+        "tag": "input",
+        "testid": "slider-axial-tilt",
+        "text": "",
+        "w": 140,
+        "h": 6
+      },
+      {
+        "tag": "input",
+        "testid": "slider-visual-gain",
+        "text": "",
+        "w": 140,
+        "h": 6
+      },
+      {
+        "tag": "button",
+        "testid": "toggle-live-hint",
+        "text": "开启",
+        "w": 38,
+        "h": 24
+      },
+      {
+        "tag": "input",
+        "testid": "input-student-reading",
+        "text": "",
+        "w": 355,
+        "h": 32
+      },
+      {
+        "tag": "button",
+        "testid": "btn-submit-reading",
+        "text": "提交评定",
+        "w": 72,
+        "h": 32
+      }
+    ]
+  },
+  "a11y1280": {
+    "htmlLang": "zh-CN",
+    "darkClass": false,
+    "bodyFont": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "iconOnlyButtons": [],
+    "canvases": [
+      {
+        "aria": null,
+        "role": null,
+        "tabindex": null
+      }
+    ],
+    "unlabeledInputs": [
+      {
+        "tag": "input",
+        "type": "range",
+        "testid": "slider-axial-frac"
+      },
+      {
+        "tag": "input",
+        "type": "range",
+        "testid": "slider-axial-tilt"
+      },
+      {
+        "tag": "input",
+        "type": "range",
+        "testid": "slider-visual-gain"
+      },
+      {
+        "tag": "input",
+        "type": "number",
+        "testid": "input-student-reading"
+      }
+    ],
+    "tabs": [
+      {
+        "text": "测量与判研",
+        "selected": "true",
+        "controls": "radix-_r_3_-content-measure"
+      },
+      {
+        "text": "故障诊断",
+        "selected": "false",
+        "controls": "radix-_r_3_-content-diagnosis"
+      },
+      {
+        "text": "CAD探针",
+        "selected": "false",
+        "controls": "radix-_r_3_-content-cad_bvh"
+      },
+      {
+        "text": "GB/T公差",
+        "selected": "false",
+        "controls": "radix-_r_3_-content-gbt"
+      },
+      {
+        "text": "日志(1)",
+        "selected": "false",
+        "controls": "radix-_r_3_-content-telemetry"
+      }
+    ],
+    "tabpanels": 5,
+    "progressbars": 0,
+    "liveRegions": [],
+    "dialogs": [],
+    "svgImagesNoTitle": 17,
+    "animatedElements": 0
+  },
+  "contrast1280": {
+    "total": 1,
+    "failCount": 1,
+    "fails": [
+      {
+        "text": "未校零",
+        "size": 10,
+        "weight": 500,
+        "ratio": 1,
+        "need": 4.5,
+        "pass": false,
+        "cls": "inline-flex items-center justify-center rounded-full border px-2 py-0."
+      }
+    ]
+  },
+  "focus1280": [
+    {
+      "id": "tab-measure",
+      "found": true,
+      "outlineW": "1px",
+      "outlineStyle": "solid",
+      "outlineColor": "lab(66.128 -0.0000298023 0.0000119209)",
+      "boxShadow": "has-shadow",
+      "focused": true
+    },
+    {
+      "id": "btn-exam-mode",
+      "found": true,
+      "outlineW": "3px",
+      "outlineStyle": "none",
+      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+      "boxShadow": "has-shadow",
+      "focused": true
+    },
+    {
+      "id": "btn-export-report",
+      "found": true,
+      "outlineW": "3px",
+      "outlineStyle": "none",
+      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+      "boxShadow": "has-shadow",
+      "focused": true
+    },
+    {
+      "id": "nav-stage1_design",
+      "found": true,
+      "outlineW": "1px",
+      "outlineStyle": "auto",
+      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+      "boxShadow": "none",
+      "focused": true
+    },
+    {
+      "id": "open-handbook",
+      "found": true,
+      "outlineW": "3px",
+      "outlineStyle": "none",
+      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+      "boxShadow": "has-shadow",
+      "focused": true
+    },
+    {
+      "id": "btn-calibrate-zero",
+      "found": true,
+      "outlineW": "3px",
+      "outlineStyle": "none",
+      "outlineColor": "oklab(0.707999 -0.00000712276 0.0000166297 / 0.5)",
+      "boxShadow": "has-shadow",
+      "focused": true
+    }
+  ],
+  "console_sandbox": [
+    "[error] WebSocket connection to 'ws://127.0.0.1:4321/_next/webpack-hmr?id=bTlbdj_MMxpin6o2OmPGd' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+    "[pageerror] Error: Hydration failed because the server rendered HTML didn't match the client. As a result this tree will be regenerated on the client. This can happen if a SSR-ed Client Component used:\n\n- A server/client branch `if (typeof window !== '",
+    "[error] Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "[error] WebSocket connection to 'ws://127.0.0.1:4321/_next/webpack-hmr?id=bTlbdj_MMxpin6o2OmPGd' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+    "[error] WebSocket connection to 'ws://127.0.0.1:4321/_next/webpack-hmr?id=bTlbdj_MMxpin6o2OmPGd' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+    "[error] WebSocket connection to 'ws://127.0.0.1:4321/_next/webpack-hmr?id=bTlbdj_MMxpin6o2OmPGd' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+    "[error] WebSocket connection to 'ws://127.0.0.1:4321/_next/webpack-hmr?id=bTlbdj_MMxpin6o2OmPGd' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE",
+    "[error] WebSocket connection to 'ws://127.0.0.1:4321/_next/webpack-hmr?id=bTlbdj_MMxpin6o2OmPGd' failed: Error during WebSocket handshake: net::ERR_INVALID_HTTP_RESPONSE"
+  ],
+  "welcomeA11y": {
+    "htmlLang": "zh-CN",
+    "darkClass": false,
+    "bodyFont": "\"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", ui-sans-serif, system-ui, -apple-system, \"system-ui\", \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+    "iconOnlyButtons": [
+      {
+        "testid": null,
+        "aria": "关闭导览",
+        "title": null
+      }
+    ],
+    "canvases": [
+      {
+        "aria": null,
+        "role": null,
+        "tabindex": null
+      }
+    ],
+    "unlabeledInputs": [],
+    "tabs": [],
+    "tabpanels": 0,
+    "progressbars": 0,
+    "liveRegions": [],
+    "dialogs": [],
+    "svgImagesNoTitle": 27,
+    "animatedElements": 0
+  },
+  "welcomeContrast": {
+    "total": 10,
+    "failCount": 10,
+    "fails": [
+      {
+        "text": "航空主轴选型与公差设计",
+        "size": 11,
+        "weight": 600,
+        "ratio": 1,
+        "need": 4.5,
+        "pass": false,
+        "cls": "text-[11px] font-semibold"
+      },
+      {
+        "text": "欢迎进入航空发动机主轴支承选型与精密测量故障诊断实训台",
+        "size": 20,
+        "weight": 700,
+        "ratio": 1,
+        "need": 3,
+        "pass": false,
+        "cls": "mt-3 text-xl font-bold tracking-tight"
+      },
+      {
+        "text": "1",
+        "size": 10,
+        "weight": 700,
+        "ratio": 1,
+        "need": 4.5,
+        "pass": false,
+        "cls": "flex size-5 items-center justify-center rounded-full bg-sky-600 text-["
+      },
+      {
+        "text": "2",
+        "size": 10,
+        "weight": 700,
+        "ratio": 1,
+        "need": 4.5,
+        "pass": false,
+        "cls": "flex size-5 items-center justify-center rounded-full bg-emerald-600 te"
+      },
+      {
+        "text": "3",
+        "size": 10,
+        "weight": 700,
+        "ratio": 1,
+        "need": 4.5,
+        "pass": false,
+        "cls": "flex size-5 items-center justify-center rounded-full bg-amber-600 text"
+      },
+      {
+        "text": "4",
+        "size": 10,
+        "weight": 700,
+        "ratio": 1,
+        "need": 4.5,
+        "pass": false,
+        "cls": "flex size-5 items-center justify-center rounded-full bg-indigo-600 tex"
+      },
+      {
+        "text": "方案契合度 100 / 100",
+        "size": 12,
+        "weight": 500,
+        "ratio": 1,
+        "need": 4.5,
+        "pass": false,
+        "cls": "inline-flex items-center justify-center rounded-full border px-2 py-0."
+      },
+      {
+        "text": "1",
+        "size": 10,
+        "weight": 700,
+        "ratio": 1,
+        "need": 4.5,
+        "pass": false,
+        "cls": "flex size-4 items-center justify-center rounded-full bg-slate-900 text"
+      },
+      {
+        "text": "2",
+        "size": 10,
+        "weight": 700,
+        "ratio": 1,
+        "need": 4.5,
+        "pass": false,
+        "cls": "flex size-4 items-center justify-center rounded-full bg-slate-900 text"
+      },
+      {
+        "text": "P5 精密级",
+        "size": 11,
+        "weight": 600,
+        "ratio": 1,
+        "need": 4.5,
+        "pass": false,
+        "cls": "rounded-md border py-1.5 text-center font-mono text-[11px] font-semibo"
+      }
+    ]
+  },
+  "stage1_1920": {
+    "interactiveCount": 35,
+    "docScroll": [
+      1920,
+      1080
+    ],
+    "viewport": [
+      1920,
+      1080
+    ],
+    "horizontalOverflow": false,
+    "mainViewportWidth": 1430,
+    "tinyFontCount": 32
+  },
+  "stage1_1024": {
+    "interactiveCount": 26,
+    "docScroll": [
+      1024,
+      768
+    ],
+    "viewport": [
+      1024,
+      768
+    ],
+    "horizontalOverflow": false,
+    "mainViewportWidth": 534,
+    "tinyFontCount": 26
+  },
+  "stage1_390": {
+    "interactiveCount": 20,
+    "docScroll": [
+      390,
+      844
+    ],
+    "viewport": [
+      390,
+      844
+    ],
+    "horizontalOverflow": false,
+    "mainViewportWidth": 0,
+    "tinyFontCount": 26
+  },
+  "mobile390": {
+    "viewport": [
+      390,
+      844
+    ],
+    "docScroll": [
+      390,
+      844
+    ],
+    "interactiveCount": 20,
+    "canvasCount": 1,
+    "smallTargets": [],
+    "horizontalOverflow": false,
+    "rightPanelWidth": 490,
+    "mainViewportWidth": 0,
+    "tinyFontCount": 26,
+    "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (LLVM 10.0.0) (0x0000C0DE)), SwiftShader driver)",
+    "controls": [
+      {
+        "tag": "button",
+        "testid": "cam-bench",
+        "text": "全局工位",
+        "w": 68,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "cam-workpiece",
+        "text": "工件近景",
+        "w": 70,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "cam-scale_closeup",
+        "text": "刻度微距",
+        "w": 70,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "cam-top",
+        "text": "俯视",
+        "w": 46,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "toggle-spin",
+        "text": "暂停旋转",
+        "w": 88,
+        "h": 28
+      },
+      {
+        "tag": "button",
+        "testid": "nav-stage1_design",
+        "text": "01航空主轴选型与公差设计待锁定设计任务书",
+        "w": 171,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "testid": "nav-stage2_incoming_qa",
+        "text": "02进厂零件三维测量验收已完成 0/3 项工单",
+        "w": 160,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "testid": "nav-stage3_fault_diag",
+        "text": "03服役轴承三维故障溯源待整周扫查与判因",
+        "w": 160,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "testid": "nav-stage4_deliverable",
+        "text": "04综合实训成果报告书总评 25分 · 待完善 (D)",
+        "w": 154,
+        "h": 36
+      },
+      {
+        "tag": "button",
+        "testid": "mode-guided",
+        "text": "任务驱动实训",
+        "w": 104,
+        "h": 25
+      },
+      {
+        "tag": "button",
+        "testid": "mode-sandbox",
+        "text": "自由探究沙盒",
+        "w": 104,
+        "h": 25
+      },
+      {
+        "tag": "button",
+        "testid": "",
+        "text": "直达图纸校核 ↓",
+        "w": 82,
+        "h": 33
+      },
+      {
+        "tag": "button",
+        "testid": "s1-engine-turbofan",
+        "text": "民航大涵道比涡扇高压主轴12,000 – 15,000 rp",
+        "w": 226,
+        "h": 65
+      },
+      {
+        "tag": "button",
+        "testid": "s1-engine-turbojet",
+        "text": "军用超音速涡喷转子主轴15,000 – 20,000 rpm",
+        "w": 226,
+        "h": 65
+      },
+      {
+        "tag": "button",
+        "testid": "s1-engine-turboshaft",
+        "text": "重型武装直升机涡轴动力输出主轴9,000 – 14,000 ",
+        "w": 226,
+        "h": 65
+      },
+      {
+        "tag": "button",
+        "testid": "s1-engine-piston",
+        "text": "通航轻型活塞航空曲轴/辅轴2,400 – 5,500 rpm",
+        "w": 226,
+        "h": 65
+      },
+      {
+        "tag": "button",
+        "testid": "s1-bearing-angular_contact",
+        "text": "角接触球轴承 (7000AC/B)高速轴向+径向联合载荷点接",
+        "w": 457,
+        "h": 63
+      },
+      {
+        "tag": "button",
+        "testid": "s1-bearing-deep_groove",
+        "text": "深沟球轴承 (6200 系列)纯径向载荷为主 / 通用结构简",
+        "w": 457,
+        "h": 63
+      },
+      {
+        "tag": "button",
+        "testid": "s1-bearing-tapered_roller",
+        "text": "圆锥滚子轴承 (30200 系列)中低速重载抗冲击线接触刚度",
+        "w": 457,
+        "h": 63
+      },
+      {
+        "tag": "button",
+        "testid": "btn-lock-stage1-and-next",
+        "text": "锁定互换性设计任务书 → 进入阶段 02 进厂三维测量",
+        "w": 465,
+        "h": 36
+      }
+    ]
+  },
+  "noWebgl": {
+    "mainText": "",
+    "bodyMentionsError": true
+  },
+  "reducedMotion": {
+    "match": true,
+    "animations": 0,
+    "spinning": "暂停旋转"
+  }
+}

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">轴颈过渡配合公差带图（Φ100 js6）</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-orange" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fdba74" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <!-- 标题与标准规范头部 -->
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">轴颈过渡配合公差带图（Φ100 js6）</text>
+    <text x="8" y="24" class="t-sub">对称偏差公差带：形成小间隙或小过盈，适用于中速、拆卸较频繁但定心精度高的工况</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">GB/T 1800.1-2020</text>
+  </g>
+
+  <g transform="translate(60, 110)">
+    <rect x="0" y="0" width="780" height="350" fill="#f8fafc" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+    
+    <!-- 零线 -->
+    <line x1="60" y1="175" x2="720" y2="175" class="zero-line"/>
+    <text x="730" y="179" class="t-red">零线 0</text>
+    <text x="60" y="155" class="t-sub">Φ100 mm 基本尺寸</text>
+
+    <!-- 刻度线 -->
+    <line x1="90" y1="70" x2="90" y2="300" stroke="#64748b" stroke-width="1.2"/>
+    <text x="80" y="95" class="t-dim" text-anchor="end">+20 μm</text>
+    <text x="80" y="135" class="t-dim" text-anchor="end">+10 μm</text>
+    <text x="80" y="179" class="t-red" text-anchor="end">0</text>
+    <text x="80" y="220" class="t-dim" text-anchor="end">-10 μm</text>
+    <text x="80" y="260" class="t-dim" text-anchor="end">-20 μm</text>
+
+    <!-- 轴承孔公差带 (0 ~ -10μm) -->
+    <!-- 1μm = 4px. y=175 to 215 -->
+    <rect x="180" y="175" width="120" height="40" fill="#dbeafe" stroke="#2563eb" stroke-width="2" rx="4"/>
+    <text x="240" y="198" class="t-bold" fill="#1e40af" text-anchor="middle">轴承内圈基孔制</text>
+    <text x="240" y="165" class="t-dim" text-anchor="middle">ES = 0</text>
+    <text x="240" y="235" class="t-dim" text-anchor="middle">EI = -10 μm</text>
+
+    <!-- 轴 js6 公差带 (±11μm) -->
+    <!-- 175 - 44 = 131 to 175 + 44 = 219. height = 88 -->
+    <rect x="360" y="131" width="120" height="88" fill="#fef3c7" stroke="#d97706" stroke-width="2" rx="4"/>
+    <text x="420" y="178" class="t-bold" fill="#92400e" text-anchor="middle">轴 js6 (±11μm)</text>
+    <text x="420" y="120" class="t-dim" text-anchor="middle">es = +11 μm</text>
+    <text x="420" y="238" class="t-dim" text-anchor="middle">ei = -11 μm</text>
+
+    <!-- 交叠区标注 -->
+    <rect x="360" y="175" width="120" height="40" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 2"/>
+    <text x="510" y="198" class="t-tag" fill="#dc2626">公差带重叠区（过渡性）</text>
+    <path d="M 480 195 L 505 195" class="callout"/>
+
+    <!-- 右侧计算数据卡片 -->
+    <g transform="translate(520, 70)">
+      <rect x="0" y="0" width="230" height="190" fill="#ffffff" rx="6" stroke="#e2e8f0" stroke-width="1.2"/>
+      <text x="15" y="25" class="t-bold" fill="#0f172a">极限配合参数计算：</text>
+      <line x1="15" y1="35" x2="215" y2="35" stroke="#e2e8f0"/>
+      <text x="15" y="60" class="t-text">最大过盈量 Ymax：</text>
+      <text x="25" y="80" class="t-formula">es - EI = 11 - (-10) = <tspan fill="#dc2626" font-weight="bold">+21 μm</tspan></text>
+      
+      <text x="15" y="110" class="t-text">最大间隙量 Xmax：</text>
+      <text x="25" y="130" class="t-formula">ES - ei = 0 - (-11) = <tspan fill="#16a34a" font-weight="bold">+11 μm</tspan></text>
+
+      <text x="15" y="160" class="t-text">配合公差 Tf：</text>
+      <text x="25" y="180" class="t-formula">Th + Ts = 10 + 22 = <tspan fill="#2563eb" font-weight="bold">32 μm</tspan></text>
+    </g>
+
+    <!-- 底部特性总结 -->
+    <g transform="translate(180, 290)">
+      <rect x="0" y="0" width="450" height="40" fill="#eff6ff" rx="4" stroke="#bfdbfe"/>
+      <text x="20" y="25" class="t-text">特点：既可能存在微小间隙，也可能存在微小过盈。定心准确，拆卸比k6更方便。</text>
+    </g>
+  </g>
+</svg>

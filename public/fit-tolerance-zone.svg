@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">滚动轴承配合与普通配合公差带对比（基孔制机理）</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-orange" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fdba74" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <!-- 标题与标准规范头部 -->
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">滚动轴承配合与普通配合公差带对比（基孔制机理）</text>
+    <text x="8" y="24" class="t-sub">对比普通配合基孔制（公差带位于零线上方）与滚动轴承内圈基孔制（公差带完全位于零线下方）</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">GB/T 275-2015</text>
+  </g>
+
+  <!-- 坐标与零线 -->
+  <g transform="translate(60, 110)">
+    <!-- 标尺与零线 -->
+    <line x1="40" y1="200" x2="780" y2="200" class="zero-line" />
+    <text x="790" y="204" class="t-red">零线 (0)</text>
+    <text x="15" y="195" class="t-sub" text-anchor="middle">基本尺寸</text>
+    <text x="15" y="212" class="t-bold" text-anchor="middle">Φ100 mm</text>
+    
+    <!-- 刻度标尺 (Y轴: 1μm = 2.5px) -->
+    <line x1="50" y1="60" x2="50" y2="340" stroke="#64748b" stroke-width="1.5" />
+    <text x="35" y="80" class="t-dim" text-anchor="end">+40 μm</text>
+    <line x1="45" y1="75" x2="55" y2="75" stroke="#64748b" stroke-width="1" />
+    <text x="35" y="130" class="t-dim" text-anchor="end">+20 μm</text>
+    <line x1="45" y1="125" x2="55" y2="125" stroke="#64748b" stroke-width="1" />
+    <text x="35" y="180" class="t-dim" text-anchor="end">+10 μm</text>
+    <line x1="45" y1="175" x2="55" y2="175" stroke="#64748b" stroke-width="1" />
+    <text x="35" y="204" class="t-red" text-anchor="end">0</text>
+    <text x="35" y="230" class="t-dim" text-anchor="end">-10 μm</text>
+    <line x1="45" y1="225" x2="55" y2="225" stroke="#64748b" stroke-width="1" />
+    <text x="35" y="280" class="t-dim" text-anchor="end">-30 μm</text>
+    <line x1="45" y1="275" x2="55" y2="275" stroke="#64748b" stroke-width="1" />
+    <text x="35" y="330" class="t-dim" text-anchor="end">-50 μm</text>
+    <line x1="45" y1="325" x2="55" y2="325" stroke="#64748b" stroke-width="1" />
+
+    <!-- 区域 1: 普通基孔制配合 -->
+    <rect x="70" y="50" width="310" height="320" fill="#f8fafc" rx="8" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+    <text x="225" y="75" class="t-bold" text-anchor="middle" fill="#0f172a">1. 普通机械配合（以H7孔为基准）</text>
+
+    <!-- 普通孔 H7 (0 ~ +35μm) -->
+    <!-- y_zero = 200. +35μm = 200 - 35*2.5 = 200 - 87.5 = 112.5 -->
+    <rect x="90" y="112.5" width="55" height="87.5" fill="#dbeafe" stroke="#2563eb" stroke-width="2" rx="3"/>
+    <text x="117.5" y="160" class="t-bold" text-anchor="middle" fill="#1e40af">孔 H7</text>
+    <text x="117.5" y="105" class="t-dim" text-anchor="middle">+35</text>
+    <text x="117.5" y="195" class="t-dim" text-anchor="middle">0</text>
+    <text x="117.5" y="218" class="t-sub" text-anchor="middle">普通孔基准</text>
+
+    <!-- 配合轴 k6 (+3 ~ +21μm) -->
+    <!-- +21μm = 200 - 52.5 = 147.5, +3μm = 200 - 7.5 = 192.5, height = 45 -->
+    <rect x="165" y="147.5" width="50" height="45" fill="#fef3c7" stroke="#d97706" stroke-width="2" rx="3"/>
+    <text x="190" y="175" class="t-bold" text-anchor="middle" fill="#92400e">轴 k6</text>
+    <text x="190" y="142" class="t-dim" text-anchor="middle">+21</text>
+    <text x="190" y="190" class="t-dim" text-anchor="middle">+3</text>
+    <text x="190" y="225" class="t-red" text-anchor="middle">过渡配合</text>
+    <text x="190" y="240" class="t-sub" text-anchor="middle">(有隙或有过盈)</text>
+
+    <!-- 配合轴 h6 (0 ~ -22μm) -->
+    <!-- 200 to 255 -->
+    <rect x="235" y="200" width="50" height="55" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="3"/>
+    <text x="260" y="235" class="t-bold" text-anchor="middle" fill="#166534">轴 h6</text>
+    <text x="260" y="195" class="t-dim" text-anchor="middle">0</text>
+    <text x="260" y="270" class="t-dim" text-anchor="middle">-22</text>
+    <text x="260" y="285" class="t-green" text-anchor="middle">间隙配合</text>
+
+    <!-- 配合轴 r6 (+34 ~ +56μm) -->
+    <rect x="305" y="60" width="50" height="55" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="3"/>
+    <text x="330" y="93" class="t-bold" text-anchor="middle" fill="#991b1b">轴 r6</text>
+    <text x="330" y="55" class="t-dim" text-anchor="middle">+56</text>
+    <text x="330" y="130" class="t-dim" text-anchor="middle">+34</text>
+    <text x="330" y="225" class="t-red" text-anchor="middle">过盈配合</text>
+
+    <!-- 区域 2: 滚动轴承内圈配合 (GB/T 275) -->
+    <rect x="400" y="50" width="370" height="320" fill="#f0fdf4" rx="8" stroke="#86efac" stroke-width="1.5"/>
+    <text x="585" y="75" class="t-bold" text-anchor="middle" fill="#15803d">2. 滚动轴承内圈特殊配合（公差带完全位于零线下方！）</text>
+
+    <!-- 轴承内圈内径公差带 (0 ~ -10μm, P5级) -->
+    <!-- y_zero = 200. 0 ~ -10μm => y = 200 to 225, height = 25 -->
+    <rect x="420" y="200" width="65" height="25" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2.5" rx="3"/>
+    <text x="452.5" y="217" class="t-bold" text-anchor="middle" fill="#1e3a8a">内圈 0</text>
+    <text x="452.5" y="195" class="t-dim" text-anchor="middle">ES=0</text>
+    <text x="452.5" y="240" class="t-dim" text-anchor="middle">-10</text>
+    <text x="452.5" y="260" class="t-bold" text-anchor="middle" fill="#1e3a8a">轴承基孔制</text>
+    <text x="452.5" y="275" class="t-sub" text-anchor="middle">(公差带全在下方)</text>
+
+    <!-- 与轴 k6 (+3 ~ +21μm) 配合 -->
+    <rect x="510" y="147.5" width="60" height="45" fill="#fee2e2" stroke="#dc2626" stroke-width="2" rx="3"/>
+    <text x="540" y="175" class="t-bold" text-anchor="middle" fill="#991b1b">轴 k6</text>
+    <text x="540" y="142" class="t-dim" text-anchor="middle">+21</text>
+    <text x="540" y="190" class="t-dim" text-anchor="middle">+3</text>
+    <path d="M 485 210 L 510 170" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <text x="540" y="225" class="t-red" text-anchor="middle">过盈配合！</text>
+    <text x="540" y="242" class="t-formula" text-anchor="middle">Ymin = +3 μm</text>
+    <text x="540" y="257" class="t-formula" text-anchor="middle">Ymax = +31 μm</text>
+
+    <!-- 与轴 js6 (±11μm) 配合 -->
+    <rect x="595" y="172.5" width="60" height="55" fill="#fef3c7" stroke="#d97706" stroke-width="2" rx="3"/>
+    <text x="625" y="205" class="t-bold" text-anchor="middle" fill="#92400e">轴 js6</text>
+    <text x="625" y="167" class="t-dim" text-anchor="middle">+11</text>
+    <text x="625" y="242" class="t-dim" text-anchor="middle">-11</text>
+    <text x="625" y="260" class="t-bold" text-anchor="middle" fill="#b45309">过渡配合</text>
+    <text x="625" y="275" class="t-formula" text-anchor="middle">-11~+21 μm</text>
+
+    <!-- 与轴 h7 (0 ~ -35μm) 配合 -->
+    <rect x="680" y="200" width="60" height="87.5" fill="#dcfce7" stroke="#16a34a" stroke-width="2" rx="3"/>
+    <text x="710" y="245" class="t-bold" text-anchor="middle" fill="#166534">轴 h7</text>
+    <text x="710" y="195" class="t-dim" text-anchor="middle">0</text>
+    <text x="710" y="302" class="t-dim" text-anchor="middle">-35</text>
+    <text x="710" y="320" class="t-green" text-anchor="middle">间隙配合</text>
+    <text x="710" y="335" class="t-formula" text-anchor="middle">Xmax = 35 μm</text>
+  </g>
+  
+  <!-- 底部教学重点解读框 -->
+  <g transform="translate(60, 485)">
+    <rect x="0" y="0" width="780" height="52" fill="#eff6ff" rx="6" stroke="#93c5fd" stroke-width="1"/>
+    <text x="20" y="22" class="t-bold" fill="#1e40af">💡 互换性核心考点解析：</text>
+    <text x="20" y="40" class="t-text">① 普通基孔制(H)孔公差带在零线上方；而GB/T 275规定轴承内圈为保证与轴公差带形成紧密配合，其公差带<tspan fill="#dc2626" font-weight="bold">全部位于零线下方(0 ~ -IT)</tspan>；</text>
+    <text x="470" y="40" class="t-text">② 因此普通的过渡代号 <tspan class="code">k6</tspan> 与轴承内圈结合时，将构成<tspan fill="#dc2626" font-weight="bold">绝对过盈配合(3~31μm)</tspan>。</text>
+  </g>
+</svg>

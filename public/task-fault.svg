@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">实训任务 2：航空轴承精密测量与故障诊断</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">实训任务 2：航空轴承精密测量与故障诊断</text>
+    <text x="8" y="24" class="t-sub">异常振动超标与撞击噪音分析、精密量具操作与适航检定综合报告生成</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">国家级虚拟仿真实验教学</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <g transform="translate(30, 25)">
+      <rect x="0" y="0" width="340" height="295" fill="#fef2f2" rx="6" stroke="#fca5a5"/>
+      <text x="170" y="30" class="t-bold" font-size="15" fill="#991b1b" text-anchor="middle">故障实训案例背景（故障发生现场）</text>
+
+      <g transform="translate(20, 50)">
+        <text x="0" y="20" class="t-text">• 故障机型：CFM56-7B 3# 高压主轴承</text>
+        <text x="0" y="45" class="t-text">• 累计运转时间：3200 小时</text>
+        <text x="0" y="70" class="t-text">• 机载监测告警：<tspan class="code" fill="#dc2626">机匣振动值超标 15%</tspan></text>
+        <text x="0" y="95" class="t-text">• 异常现象：伴随高频周期性金属撞击声</text>
+        <text x="0" y="120" class="t-text">• 拆解目视：内圈表面明显磨损发暗划痕，</text>
+        <text x="0" y="140" class="t-text">  滚道存在微米级麻点剥落坑</text>
+        <text x="0" y="170" class="t-tag" fill="#dc2626">实训目的：定量检测失效程度并给出维修决断</text>
+      </g>
+    </g>
+
+    <g transform="translate(400, 25)">
+      <rect x="0" y="0" width="350" height="295" fill="#eff6ff" rx="6" stroke="#93c5fd"/>
+      <text x="175" y="30" class="t-bold" font-size="15" fill="#1e40af" text-anchor="middle">《互换性与测量技术》实操步骤</text>
+
+      <g transform="translate(20, 50)">
+        <text x="0" y="20" class="t-bold" fill="#1e40af">步骤 1：故障类型准确识别</text>
+        <text x="10" y="40" class="t-text">诊断为“疲劳剥落+磨损”复合型损伤</text>
+
+        <text x="0" y="70" class="t-bold" fill="#1e40af">步骤 2：测量指标科学选择</text>
+        <text x="10" y="90" class="t-text">尺寸精度、几何公差、表面粗糙度、形貌</text>
+
+        <text x="0" y="120" class="t-bold" fill="#1e40af">步骤 3：测量仪器准确选用</text>
+        <text x="10" y="140" class="t-text">内径千分尺、圆度仪、触针式粗糙度仪</text>
+
+        <text x="0" y="170" class="t-bold" fill="#1e40af">步骤 4：虚拟模拟测量交互</text>
+        <text x="10" y="190" class="t-text">3D/2D 虚拟探头测定内径、圆度与 Ra</text>
+
+        <text x="0" y="220" class="t-bold" fill="#1e40af">步骤 5：生成国家适航标准诊断报告</text>
+        <text x="10" y="240" class="t-text">出具正规工程计量工单与换件维修方案</text>
+      </g>
+    </g>
+  </g>
+</svg>

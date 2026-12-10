@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">航空涡轮喷气发动机主轴系统与轴承配置</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-orange" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fdba74" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <!-- 标题与标准规范头部 -->
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">航空涡轮喷气发动机主轴系统与轴承配置</text>
+    <text x="8" y="24" class="t-sub">超音速高转速单/双转子架构（15,000~20,000 rpm），推力轴承配置于高压压气机前端</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">航空燃气涡轮原理</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+    <line x1="30" y1="180" x2="750" y2="180" class="axis-line"/>
+    <text x="755" y="184" class="t-sub">轴线</text>
+
+    <!-- 压气机、燃烧室、涡轮、尾喷管 -->
+    <polygon points="100,120 280,140 280,180 100,180" fill="#cbd5e1" stroke="#0f172a" stroke-width="1.5"/>
+    <text x="190" y="160" class="t-bold" text-anchor="middle">多级轴流压气机</text>
+
+    <rect x="310" y="135" width="100" height="45" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="360" y="162" class="t-bold" fill="#dc2626" text-anchor="middle">环形燃烧室</text>
+
+    <polygon points="440,140 520,130 520,180 440,180" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
+    <text x="480" y="162" class="t-bold" fill="#1e40af" text-anchor="middle">涡轮</text>
+
+    <polygon points="550,130 700,150 700,180 550,180" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5"/>
+    <text x="625" y="162" class="t-sub" text-anchor="middle">收敛尾喷管</text>
+
+    <!-- 主推力轴承标定 -->
+    <g transform="translate(140, 180)">
+      <rect x="-10" y="-10" width="20" height="20" fill="#dc2626"/>
+      <text x="0" y="30" class="t-red" text-anchor="middle">主推力球轴承</text>
+      <text x="0" y="45" class="t-dim" text-anchor="middle">15,000~20,000 rpm</text>
+    </g>
+
+    <g transform="translate(480, 180)">
+      <circle cx="0" cy="0" r="8" fill="#2563eb"/>
+      <text x="0" y="30" class="t-dim" text-anchor="middle">后支承滚棒轴承</text>
+    </g>
+
+    <!-- 特点卡片 -->
+    <g transform="translate(50, 260)">
+      <rect x="0" y="0" width="680" height="60" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="20" y="25" class="t-bold" fill="#0f172a">涡喷发动机工况特征：</text>
+      <text x="20" y="45" class="t-text">结构径向尺寸紧凑，转速极高，气动轴向推力巨大，必须配置具备高接触角的高速角接触球轴承。</text>
+    </g>
+  </g>
+</svg>

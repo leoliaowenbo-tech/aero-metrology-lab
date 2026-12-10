@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">GB/T 10095.1 直齿圆柱齿轮几何参数与公差评定</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-orange" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fdba74" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <!-- 标题与标准规范头部 -->
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">GB/T 10095.1 直齿圆柱齿轮几何参数与公差评定</text>
+    <text x="8" y="24" class="t-sub">四大公差组评定体系：运动准确性、工作平稳性、载荷分布均匀性与传动侧隙</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">GB/T 10095.1-2008</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- 左侧：直齿轮基本几何参数 -->
+    <g transform="translate(40, 20)">
+      <!-- 渐开线齿廓示意 -->
+      <circle cx="120" cy="140" r="105" fill="none" stroke="#64748b" stroke-width="1.5"/>
+      <text x="120" y="25" class="t-dim" text-anchor="middle">齿顶圆 da = m(z+2)</text>
+
+      <circle cx="120" cy="140" r="85" fill="none" stroke="#0284c7" stroke-width="2" stroke-dasharray="6 3"/>
+      <text x="120" y="45" class="t-dim" text-anchor="middle">分度圆 d = mz</text>
+
+      <circle cx="120" cy="140" r="65" fill="none" stroke="#64748b" stroke-width="1.5"/>
+      <text x="120" y="65" class="t-dim" text-anchor="middle">齿根圆 df = m(z-2.5)</text>
+
+      <!-- 齿形示意 -->
+      <path d="M 95 35 Q 120 50 145 35 L 140 140 L 100 140 Z" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="120" y="105" class="t-bold" fill="#1d4ed8" text-anchor="middle">压力角 α=20°</text>
+
+      <!-- 齿厚 s 与 齿槽宽 e -->
+      <line x1="90" y1="55" x2="150" y2="55" class="dim-line"/>
+      <text x="120" y="170" class="t-sub" text-anchor="middle">无轴向力 (Fa=0)</text>
+    </g>
+
+    <!-- 右侧：互换性四大公差组精要 -->
+    <g transform="translate(350, 20)">
+      <rect x="0" y="0" width="400" height="300" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="20" y="25" class="t-bold" fill="#0f172a">GB/T 10095 四大公差组评定体系：</text>
+
+      <g transform="translate(20, 40)">
+        <!-- 第I组 -->
+        <rect x="0" y="0" width="360" height="55" fill="#ffffff" rx="4" stroke="#e2e8f0"/>
+        <text x="10" y="20" class="t-bold" fill="#1e40af">第Ⅰ公差组（传递运动的准确性）：</text>
+        <text x="10" y="40" class="t-text">• 齿距累积总偏差 <tspan class="code">Fp</tspan>、切向综合总偏差 <tspan class="code">Fi'</tspan>（评定每转一转的最大转角误差）</text>
+
+        <!-- 第II组 -->
+        <rect x="0" y="65" width="360" height="55" fill="#ffffff" rx="4" stroke="#e2e8f0"/>
+        <text x="10" y="85" class="t-bold" fill="#15803d">第Ⅱ公差组（传动的平稳性与噪音）：</text>
+        <text x="10" y="105" class="t-text">• 单个齿距偏差 <tspan class="code">fpt</tspan>、齿廓总偏差 <tspan class="code">Fα</tspan>、基节偏差 <tspan class="code">fpb</tspan>（控制瞬时瞬态冲击）</text>
+
+        <!-- 第III组 -->
+        <rect x="0" y="130" width="360" height="55" fill="#ffffff" rx="4" stroke="#e2e8f0"/>
+        <text x="10" y="150" class="t-bold" fill="#b45309">第Ⅲ公差组（载荷分布均匀性）：</text>
+        <text x="10" y="170" class="t-text">• 螺旋线总偏差 <tspan class="code">Fβ</tspan>、接触斑点面积率（确保全齿长均匀接触，防止偏载）</text>
+
+        <!-- 第IV组 -->
+        <rect x="0" y="195" width="360" height="55" fill="#ffffff" rx="4" stroke="#e2e8f0"/>
+        <text x="10" y="215" class="t-bold" fill="#475569">第Ⅳ公差组（传动侧隙）：</text>
+        <text x="10" y="235" class="t-text">• 齿厚极限偏差 <tspan class="code">Ess, Esi</tspan>、公法线长度偏差（防止热膨胀咬死与润滑油储存）</text>
+      </g>
+    </g>
+  </g>
+</svg>

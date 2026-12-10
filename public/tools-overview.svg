@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">几何量精密测量器具与仪器选用指南</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">几何量精密测量器具与仪器选用指南</text>
+    <text x="8" y="24" class="t-sub">分度值、不确定度、量程与被测要素几何特征的匹配原则</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">GB/T 3177 &amp; JJG 规程</text>
+  </g>
+
+  <g transform="translate(50, 105)">
+    <rect x="0" y="0" width="800" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <g transform="translate(20, 20)">
+      <!-- 工具1: 内径千分尺 -->
+      <rect x="0" y="0" width="180" height="300" fill="#eff6ff" rx="6" stroke="#93c5fd"/>
+      <text x="90" y="30" class="t-bold" fill="#1e40af" text-anchor="middle">🔧 内径千分尺</text>
+      <text x="90" y="50" class="t-sub" text-anchor="middle">GB/T 1216</text>
+      <line x1="15" y1="60" x2="165" y2="60" stroke="#93c5fd"/>
+      <text x="15" y="85" class="t-text">• 分度值：<tspan class="code">0.01 mm</tspan></text>
+      <text x="15" y="105" class="t-text">• 量程：50~150 mm</text>
+      <text x="15" y="125" class="t-text">• 测量对象：内孔实际尺寸</text>
+      <text x="15" y="145" class="t-text">• 操作：两向摆动找转折点</text>
+      <text x="15" y="165" class="t-text">• 规范：阿贝测长原则</text>
+      <text x="15" y="195" class="t-tag" fill="#1e40af">尺寸精度测量专属工具</text>
+      <text x="15" y="235" class="t-sub">注意：必须使用外径千分尺</text>
+      <text x="15" y="255" class="t-sub">或专用对规先精确校对零位</text>
+
+      <!-- 工具2: 百分表 -->
+      <rect x="195" y="0" width="180" height="300" fill="#f0fdf4" rx="6" stroke="#86efac"/>
+      <text x="285" y="30" class="t-bold" fill="#166534" text-anchor="middle">⏱️ 标准百分表</text>
+      <text x="285" y="50" class="t-sub" text-anchor="middle">GB/T 1219</text>
+      <line x1="210" y1="60" x2="360" y2="60" stroke="#86efac"/>
+      <text x="210" y="85" class="t-text">• 分度值：<tspan class="code">0.01 mm</tspan></text>
+      <text x="210" y="105" class="t-text">• 量程：0 ~ 10 mm</text>
+      <text x="210" y="125" class="t-text">• 测量对象：圆跳动、平行度</text>
+      <text x="210" y="145" class="t-text">• 原理：齿轮齿条两级升速</text>
+      <text x="210" y="165" class="t-text">• 特点：相对比较测量</text>
+      <text x="210" y="195" class="t-tag" fill="#166534">旋转跳动快速检验量具</text>
+      <text x="210" y="235" class="t-sub">注意：测头必须预压0.5mm</text>
+      <text x="210" y="255" class="t-sub">避免反向齿侧间隙死区误差</text>
+
+      <!-- 工具3: 圆度仪 -->
+      <rect x="390" y="0" width="180" height="300" fill="#fdf4ff" rx="6" stroke="#f0abfc"/>
+      <text x="480" y="30" class="t-bold" fill="#86198f" text-anchor="middle">⭕ 高精圆度仪</text>
+      <text x="480" y="50" class="t-sub" text-anchor="middle">GB/T 7235</text>
+      <line x1="405" y1="60" x2="555" y2="60" stroke="#f0abfc"/>
+      <text x="405" y="85" class="t-text">• 分度值：<tspan class="code">0.001 mm (1μm)</tspan></text>
+      <text x="405" y="105" class="t-text">• 原理：气浮主轴连续回转</text>
+      <text x="405" y="125" class="t-text">• 评定模型：<tspan class="code">极坐标 MZC</tspan></text>
+      <text x="405" y="145" class="t-text">• 输出：封闭截面波形图</text>
+      <text x="405" y="165" class="t-text">• 滤除偏心找最小同心圆</text>
+      <text x="405" y="195" class="t-tag" fill="#86198f">形状公差仲裁级精密仪器</text>
+      <text x="405" y="235" class="t-sub">测量航空滚道失圆与局部</text>
+      <text x="405" y="255" class="t-sub">剥落塌陷的不二利器</text>
+
+      <!-- 工具4: 粗糙度仪 -->
+      <rect x="585" y="0" width="180" height="300" fill="#fffbeb" rx="6" stroke="#fde68a"/>
+      <text x="675" y="30" class="t-bold" fill="#92400e" text-anchor="middle">📊 触针式粗糙度仪</text>
+      <text x="675" y="50" class="t-sub" text-anchor="middle">GB/T 10610</text>
+      <line x1="600" y1="60" x2="750" y2="60" stroke="#fde68a"/>
+      <text x="600" y="85" class="t-text">• 触针针尖：<tspan class="code">r = 2 μm, 60°</tspan></text>
+      <text x="600" y="105" class="t-text">• 评定参数：Ra, Rz, Rmax</text>
+      <text x="600" y="125" class="t-text">• 扫描速度：0.5 mm/s 水平</text>
+      <text x="600" y="145" class="t-text">• 评定长度：ln = 5 · lr</text>
+      <text x="600" y="165" class="t-text">• 滤波：高斯低通滤波</text>
+      <text x="600" y="195" class="t-tag" fill="#92400e">表面微观几何质量检测</text>
+      <text x="600" y="235" class="t-sub">测定轴承滚道超精研磨</text>
+      <text x="600" y="255" class="t-sub">是否发生磨粒拉伤劣化</text>
+    </g>
+  </g>
+</svg>

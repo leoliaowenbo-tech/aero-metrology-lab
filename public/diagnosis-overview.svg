@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">航空轴承状态监测与计量检定技术总览</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">航空轴承状态监测与计量检定技术总览</text>
+    <text x="8" y="24" class="t-sub">振动频谱解调分析、油液铁谱技术、几何量综合检定与适航大修决策流程</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">CCAR-121 / FAA 适航标准</text>
+  </g>
+
+  <g transform="translate(50, 105)">
+    <rect x="0" y="0" width="800" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <g transform="translate(30, 20)">
+      <rect x="0" y="0" width="230" height="300" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="115" y="30" class="t-bold" fill="#1e40af" text-anchor="middle">步骤 1：原位状态监测</text>
+      <text x="15" y="60" class="t-text">• 振动加速度传感器原位采集</text>
+      <text x="15" y="80" class="t-text">• 振动 RMS 超标 15% 报警</text>
+      <text x="15" y="100" class="t-text">• FFT 包络解调提取特征峰：</text>
+      <text x="25" y="120" class="code">BPFI = 1860 Hz (内圈)</text>
+      <text x="15" y="145" class="t-text">• 滑油微米铁谱分析：</text>
+      <text x="25" y="165" class="t-tag" fill="#dc2626">金属疲劳剥落碎片超标</text>
+      <text x="15" y="200" class="t-tag" fill="#1e40af">决策：发动机立即下发分解检查</text>
+    </g>
+
+    <g transform="translate(280, 20)">
+      <rect x="0" y="0" width="230" height="300" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="115" y="30" class="t-bold" fill="#166534" text-anchor="middle">步骤 2：计量理化检测</text>
+      <text x="15" y="60" class="t-text">• 恒温计量室环境 (20±1℃)</text>
+      <text x="15" y="80" class="t-text">• 内径千分尺：孔径超差 +24μm</text>
+      <text x="15" y="100" class="t-text">• 极坐标圆度仪：圆度 18.5μm</text>
+      <text x="15" y="120" class="t-text">• 触针粗糙度：Ra 0.72μm</text>
+      <text x="15" y="140" class="t-text">• 白光干涉仪：坑深 28μm</text>
+      <text x="15" y="170" class="t-bold" fill="#dc2626">检测结论：复合型失效</text>
+      <text x="15" y="195" class="t-text">(接触疲劳剥落 + 磨粒磨损)</text>
+    </g>
+
+    <g transform="translate(530, 20)">
+      <rect x="0" y="0" width="230" height="300" fill="#eff6ff" rx="6" stroke="#93c5fd"/>
+      <text x="115" y="30" class="t-bold" fill="#1e40af" text-anchor="middle">步骤 3：适航大修方案</text>
+      <text x="15" y="60" class="t-text">• 报废更换 P4 级角接触轴承</text>
+      <text x="15" y="80" class="t-text">• 主轴轴颈微米级无损探伤</text>
+      <text x="15" y="100" class="t-text">• 配合代号验证：<tspan class="code">Φ100 k6</tspan></text>
+      <text x="15" y="120" class="t-text">• 润滑油彻底清洗换新：</text>
+      <text x="25" y="140" class="code" fill="#dc2626">MIL-PRF-23699 航空油</text>
+      <text x="15" y="170" class="t-text">• 轴承安装采用电磁感应加热</text>
+      <text x="15" y="200" class="t-green font-bold">试车台台架试验验收合格出厂！</text>
+    </g>
+  </g>
+</svg>

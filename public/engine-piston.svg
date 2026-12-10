@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">航空活塞发动机曲轴与主轴承动载荷受力图</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-orange" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fdba74" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <!-- 标题与标准规范头部 -->
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">航空活塞发动机曲轴与主轴承动载荷受力图</text>
+    <text x="8" y="24" class="t-sub">低速轻型飞机动力（2,000~4,000 rpm）：周期性燃气交变冲击载荷与主轴承配合</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">航空活塞动力系统</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- 曲轴三维立体线图 -->
+    <g transform="translate(80, 40)">
+      <!-- 气缸活塞 -->
+      <rect x="180" y="20" width="80" height="50" fill="#cbd5e1" stroke="#0f172a" stroke-width="2"/>
+      <text x="220" y="50" class="t-bold" text-anchor="middle">活塞 (交变爆压)</text>
+
+      <!-- 连杆 -->
+      <line x1="220" y1="70" x2="220" y2="150" stroke="#0f172a" stroke-width="4"/>
+      <text x="235" y="110" class="t-dim">连杆</text>
+
+      <!-- 曲柄销与曲轴臂 -->
+      <circle cx="220" cy="150" r="14" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+      <rect x="120" y="170" width="200" height="25" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+      <text x="220" y="187" class="t-bold" fill="#ffffff" text-anchor="middle">曲柄臂</text>
+
+      <!-- 主轴颈 (两端支承) -->
+      <rect x="70" y="173" width="50" height="19" fill="#2563eb" stroke="#0f172a" stroke-width="2"/>
+      <rect x="320" y="173" width="50" height="19" fill="#2563eb" stroke="#0f172a" stroke-width="2"/>
+      <text x="95" y="160" class="t-dim" text-anchor="middle">主轴颈</text>
+      <text x="345" y="160" class="t-dim" text-anchor="middle">主轴颈</text>
+
+      <!-- 交变载荷箭头 -->
+      <line x1="220" y1="0" x2="220" y2="18" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-red)"/>
+      <text x="220" y="-8" class="t-red" text-anchor="middle">爆压冲击载荷 F(t)</text>
+    </g>
+
+    <g transform="translate(450, 40)">
+      <rect x="0" y="0" width="280" height="260" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="20" y="30" class="t-bold" fill="#0f172a">活塞发动机配合设计考量：</text>
+      <text x="20" y="60" class="t-text">• 载荷性质：周期性高冲击交变载荷</text>
+      <text x="20" y="90" class="t-text">• 转速范围：2,000 ~ 4,500 rpm</text>
+      <text x="20" y="120" class="t-text">• 主轴承常选：滑动轴瓦或圆柱滚子</text>
+      <text x="20" y="150" class="t-text">• 传动直齿轮：无轴向力，效率极高</text>
+      <text x="20" y="180" class="t-text">• 配合公差等级：IT6~IT7 级</text>
+      <text x="20" y="210" class="t-sub">与航发高压主轴的万转超稳工况形成鲜明对照</text>
+    </g>
+  </g>
+</svg>

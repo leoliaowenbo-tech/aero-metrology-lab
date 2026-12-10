@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">GB/T 10610 触针式粗糙度仪扫描机理与Ra定义</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-orange" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fdba74" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <!-- 标题与标准规范头部 -->
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">GB/T 10610 触针式粗糙度仪扫描机理与Ra定义</text>
+    <text x="8" y="24" class="t-sub">金刚石触针（r=2μm）水平匀速滑移扫描，高斯滤波提取微观轮廓算术平均偏差 Ra</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">GB/T 1031 &amp; GB/T 10610</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- 顶部：水平滑移行程与触针机构 -->
+    <g transform="translate(40, 20)">
+      <!-- 滑动导轨 -->
+      <rect x="10" y="20" width="360" height="15" fill="#94a3b8" stroke="#334155" rx="2"/>
+      <text x="190" y="14" class="t-sub" text-anchor="middle">驱动箱水平精密导轨 (扫描速度 v = 0.5 mm/s)</text>
+
+      <!-- 测头滑块及电感位移传感器 -->
+      <rect x="140" y="25" width="70" height="40" fill="#334155" rx="4"/>
+      <text x="175" y="48" class="t-tag" fill="#ffffff" text-anchor="middle">LVDT传感器</text>
+
+      <!-- 测杆与触针 -->
+      <line x1="175" y1="65" x2="175" y2="120" stroke="#0f172a" stroke-width="2.5"/>
+      <!-- 金刚石针尖 (r=2μm) -->
+      <polygon points="175,130 171,120 179,120" fill="#dc2626"/>
+      <circle cx="175" cy="130" r="2" fill="#dc2626"/>
+      <text x="190" y="115" class="t-red">金刚石针尖 (r=2μm, 60°)</text>
+
+      <!-- 滑移方向箭头 -->
+      <line x1="220" y1="45" x2="270" y2="45" stroke="#2563eb" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="245" y="38" class="t-dim">水平匀速移动</text>
+
+      <!-- 工件微观表面波形 -->
+      <path d="M 20 130 
+               Q 40 115 60 130 T 100 130 T 140 125 T 160 132 T 175 130 T 200 122 T 240 130 T 280 126 T 320 130 T 360 125" 
+            fill="none" stroke="#0f172a" stroke-width="2"/>
+      <path d="M 20 130 
+               Q 40 115 60 130 T 100 130 T 140 125 T 160 132 T 175 130 T 200 122 T 240 130 T 280 126 T 320 130 T 360 125 L 360 150 L 20 150 Z" 
+            fill="url(#hatch)" stroke="none"/>
+      <text x="40" y="165" class="t-bold">工件被测表面（轴承滚道微观轮廓）</text>
+    </g>
+
+    <!-- 右侧：Ra 参数数学定义与取样长度规范 -->
+    <g transform="translate(420, 20)">
+      <rect x="0" y="0" width="320" height="300" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="20" y="25" class="t-bold" fill="#0f172a">GB/T 1031 粗糙度参数标准：</text>
+
+      <rect x="20" y="45" width="280" height="55" fill="#ffffff" rx="4" stroke="#e2e8f0"/>
+      <text x="30" y="68" class="t-bold" fill="#1e40af">轮廓算术平均偏差 Ra：</text>
+      <text x="30" y="88" class="t-formula">Ra = (1 / lr) · ∫ |Z(x)| dx</text>
+
+      <g transform="translate(20, 115)">
+        <text x="0" y="15" class="t-bold">取样长度与评定长度关系：</text>
+        <text x="10" y="35" class="t-text">• 取样长度 <tspan class="code">lr = 0.8 mm</tspan>（基准截止波长 λc）</text>
+        <text x="10" y="55" class="t-text">• 评定长度 <tspan class="code">ln = 5 · lr = 4.0 mm</tspan>（连续5个取样）</text>
+
+        <rect x="0" y="70" width="280" height="85" fill="#eff6ff" rx="4" stroke="#bfdbfe"/>
+        <text x="10" y="90" class="t-bold" fill="#1e40af">航发轴承质量等级：</text>
+        <text x="10" y="110" class="t-text">• 出厂新品要求：<tspan class="code">Ra ≤ 0.10 μm</tspan>（超精研滚道）</text>
+        <text x="10" y="130" class="t-text">• 磨损实测：<tspan class="code" fill="#dc2626">Ra = 0.72 μm</tspan>（粗糙度剧增7倍）</text>
+        <text x="10" y="148" class="t-red">油膜无法建立，边界润滑导致金属直接粘着！</text>
+      </g>
+    </g>
+
+    <!-- 底部：波形与中线图解 -->
+    <g transform="translate(40, 200)">
+      <rect x="0" y="0" width="370" height="120" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="15" y="20" class="t-bold">中线基准与高斯滤波示意图：</text>
+      <line x1="15" y1="65" x2="355" y2="65" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <text x="300" y="60" class="t-red" font-size="10">轮廓中线</text>
+      <!-- 上下交替微观波形 -->
+      <path d="M 20 65 Q 40 45 60 65 Q 80 85 100 65 Q 120 40 140 65 Q 160 90 180 65 Q 200 45 220 65 Q 240 85 260 65 Q 280 50 300 65 Q 320 80 340 65" fill="none" stroke="#2563eb" stroke-width="2"/>
+      <text x="20" y="105" class="t-tag" fill="#2563eb">y1, y2, y3... 偏离中线绝对值平均即为 Ra</text>
+    </g>
+  </g>
+</svg>

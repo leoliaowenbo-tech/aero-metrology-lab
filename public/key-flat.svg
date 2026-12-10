@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">GB/T 1095 普通平键连接与对称度公差标注</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-orange" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fdba74" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <!-- 标题与标准规范头部 -->
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">GB/T 1095 普通平键连接与对称度公差标注</text>
+    <text x="8" y="24" class="t-sub">键宽配合代号标注（P9/h9 与 JS9/h9）及轴槽/毂槽对称度几何公差</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">GB/T 1095 &amp; GB/T 1182</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- 左侧：横剖面装配图 -->
+    <g transform="translate(50, 30)">
+      <!-- 轮毂孔 (外圆环剖面) -->
+      <circle cx="120" cy="140" r="110" fill="url(#hatch)" stroke="#334155" stroke-width="1.5"/>
+      <!-- 轴横截面 -->
+      <circle cx="120" cy="140" r="70" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+      
+      <!-- 平键 (宽 b=28, 高 h=16) -->
+      <!-- 轴心(120, 140)，顶端在y=70。键嵌在y=60到y=85之间 -->
+      <rect x="105" y="60" width="30" height="36" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
+      <text x="120" y="82" class="t-bold" fill="#854d0e" text-anchor="middle">平键</text>
+
+      <!-- 毂槽深度 t1 与 轴槽深度 t 标注 -->
+      <line x1="140" y1="60" x2="165" y2="60" stroke="#0284c7" stroke-width="1"/>
+      <line x1="140" y1="70" x2="165" y2="70" stroke="#0284c7" stroke-width="1"/>
+      <line x1="140" y1="96" x2="165" y2="96" stroke="#0284c7" stroke-width="1"/>
+      
+      <line x1="160" y1="60" x2="160" y2="70" class="dim-line"/>
+      <text x="175" y="68" class="t-dim">t1 (毂槽)</text>
+
+      <line x1="160" y1="70" x2="160" y2="96" class="dim-line"/>
+      <text x="175" y="86" class="t-dim">t (轴槽)</text>
+
+      <!-- 侧面受压受力示意 -->
+      <line x1="90" y1="75" x2="103" y2="75" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+      <line x1="150" y1="70" x2="137" y2="70" stroke="#dc2626" stroke-width="2" marker-end="url(#arr-red)"/>
+      <text x="120" y="115" class="t-tag" fill="#dc2626" text-anchor="middle">侧面工作受挤压传递扭矩</text>
+    </g>
+
+    <!-- 右侧：公差配合代号与几何公差框格规范 -->
+    <g transform="translate(370, 30)">
+      <rect x="0" y="0" width="370" height="290" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="20" y="30" class="t-bold" fill="#0f172a">GB/T 1095 配合代号规范要求：</text>
+
+      <!-- 表格 -->
+      <g transform="translate(20, 50)">
+        <rect x="0" y="0" width="330" height="90" fill="#ffffff" stroke="#cbd5e1"/>
+        <line x1="0" y1="30" x2="330" y2="30" stroke="#cbd5e1"/>
+        <line x1="110" y1="0" x2="110" y2="90" stroke="#cbd5e1"/>
+        <line x1="220" y1="0" x2="220" y2="90" stroke="#cbd5e1"/>
+        
+        <text x="55" y="20" class="t-bold" text-anchor="middle">联结类型</text>
+        <text x="165" y="20" class="t-bold" text-anchor="middle">轴槽公差带</text>
+        <text x="275" y="20" class="t-bold" text-anchor="middle">毂槽公差带</text>
+
+        <text x="55" y="50" class="t-text" text-anchor="middle">较紧键联结</text>
+        <text x="165" y="50" class="t-bold" fill="#dc2626" text-anchor="middle">P9</text>
+        <text x="275" y="50" class="t-bold" fill="#16a34a" text-anchor="middle">P9</text>
+
+        <text x="55" y="80" class="t-text" text-anchor="middle">一般键联结</text>
+        <text x="165" y="80" class="t-bold" fill="#2563eb" text-anchor="middle">N9</text>
+        <text x="275" y="80" class="t-bold" fill="#16a34a" text-anchor="middle">JS9</text>
+      </g>
+
+      <!-- 几何公差框格标注规范 -->
+      <text x="20" y="170" class="t-bold" fill="#0f172a">键槽几何公差要求（对称度）：</text>
+      <g transform="translate(20, 185)">
+        <rect x="0" y="0" width="160" height="28" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+        <line x1="32" y1="0" x2="32" y2="28" stroke="#0f172a"/>
+        <line x1="110" y1="0" x2="110" y2="28" stroke="#0f172a"/>
+        <!-- 对称度符号 -->
+        <text x="16" y="20" class="t-bold" text-anchor="middle" font-size="16">⌯</text>
+        <text x="70" y="18" class="t-dim">0.025</text>
+        <text x="135" y="18" class="t-bold">A-B</text>
+      </g>
+      <text x="195" y="203" class="t-sub">基准：轴径公共基准轴线</text>
+
+      <text x="20" y="245" class="t-sub">局限：单键应力集中大，动平衡差，不适合高转速大扭矩航发主轴。</text>
+    </g>
+  </g>
+</svg>

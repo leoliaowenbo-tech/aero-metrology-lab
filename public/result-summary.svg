@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">《互换性与测量技术》航空发动机主轴承设计实训成果工程图</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-orange" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fdba74" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <!-- 标题与标准规范头部 -->
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">《互换性与测量技术》航空发动机主轴承设计实训成果工程图</text>
+    <text x="8" y="24" class="t-sub">完整装配纵剖面、公差配合标定（Φ100 k6 / Φ180 J7）、形位公差框格与表面结构规范</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">GB/T 4458 &amp; GB/T 1182</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- 轴承主装配工程剖面图 -->
+    <g transform="translate(40, 20)">
+      <!-- 轴体 -->
+      <path d="M 40 180 L 40 90 L 150 90 L 150 140 L 400 140 L 400 120 L 480 120 L 480 180 Z" fill="url(#hatch)" stroke="#0f172a" stroke-width="2"/>
+      <line x1="20" y1="180" x2="500" y2="180" class="axis-line"/>
+      <text x="505" y="184" class="t-sub">轴线 A-B</text>
+
+      <!-- 轴承外圈与座孔 -->
+      <rect x="160" y="30" width="100" height="40" fill="url(#hatch-blue)" stroke="#1d4ed8" stroke-width="2"/>
+      <rect x="280" y="30" width="100" height="40" fill="url(#hatch-blue)" stroke="#1d4ed8" stroke-width="2"/>
+
+      <!-- 滚珠与接触角 -->
+      <circle cx="210" cy="100" r="22" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+      <circle cx="330" cy="100" r="22" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+
+      <!-- 轴承内圈 -->
+      <rect x="160" y="120" width="100" height="20" fill="url(#hatch-blue)" stroke="#1d4ed8" stroke-width="2"/>
+      <rect x="280" y="120" width="100" height="20" fill="url(#hatch-blue)" stroke="#1d4ed8" stroke-width="2"/>
+
+      <!-- 配合标注 -->
+      <line x1="270" y1="140" x2="270" y2="220" class="dim-line-single"/>
+      <rect x="200" y="210" width="140" height="26" fill="#ffffff" rx="4" stroke="#2563eb" stroke-width="1.2"/>
+      <text x="270" y="228" class="t-dim" text-anchor="middle">轴颈 Φ100 k6</text>
+
+      <!-- 表面结构标注 (工作面 Ra 0.1, 非工作面 Ra 1.6) -->
+      <g transform="translate(180, 80)">
+        <path d="M 0 10 L 8 0 L 16 10 Z" fill="none" stroke="#0f172a" stroke-width="1.2"/>
+        <line x1="8" y1="0" x2="25" y2="0" stroke="#0f172a" stroke-width="1.2"/>
+        <text x="12" y="-3" class="t-tag">Ra 0.1</text>
+      </g>
+
+      <!-- 形位公差框格 (径向圆跳动) -->
+      <g transform="translate(60, 240)">
+        <rect x="0" y="0" width="130" height="26" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+        <line x1="28" y1="0" x2="28" y2="26" stroke="#0f172a"/>
+        <line x1="85" y1="0" x2="85" y2="26" stroke="#0f172a"/>
+        <text x="14" y="18" class="t-bold" text-anchor="middle">↗</text>
+        <text x="56" y="18" class="t-dim">0.005</text>
+        <text x="107" y="18" class="t-bold">A-B</text>
+        <path d="M 65 0 L 65 -40 L 90 -40 L 120 -50" class="callout"/>
+      </g>
+    </g>
+
+    <!-- 右侧：设计成果考核评价雷达汇总 -->
+    <g transform="translate(540, 20)">
+      <rect x="0" y="0" width="210" height="295" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="105" y="25" class="t-bold" text-anchor="middle">实训方案考核评分</text>
+
+      <g transform="translate(15, 45)">
+        <text x="0" y="20" class="t-bold" fill="#16a34a">✓ 轴承选型：角接触球轴承</text>
+        <text x="10" y="38" class="t-text">背对背安装，适应25kN推力 (100分)</text>
+
+        <text x="0" y="65" class="t-bold" fill="#16a34a">✓ 配合代号：Φ100 k6 过盈</text>
+        <text x="10" y="83" class="t-text">基孔制下置产生3~31μm过盈 (100分)</text>
+
+        <text x="0" y="110" class="t-bold" fill="#16a34a">✓ 轴连接：渐开线花键</text>
+        <text x="10" y="128" class="t-text">齿侧定心，大扭矩高刚度 (100分)</text>
+
+        <text x="0" y="155" class="t-bold" fill="#16a34a">✓ 齿轮传动：斜齿圆柱齿轮</text>
+        <text x="10" y="173" class="t-text">εγ&gt;2.0，运转平稳噪音低 (100分)</text>
+
+        <rect x="0" y="195" width="180" height="40" fill="#eff6ff" rx="4" stroke="#bfdbfe"/>
+        <text x="90" y="220" class="t-bold" fill="#1e40af" text-anchor="middle">综合专业得分：100 分</text>
+      </g>
+    </g>
+  </g>
+</svg>

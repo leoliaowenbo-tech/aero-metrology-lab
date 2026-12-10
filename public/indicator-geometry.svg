@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">指标2：几何公差测量原理（形位误差评定）</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">指标2：几何公差测量原理（形位误差评定）</text>
+    <text x="8" y="24" class="t-sub">GB/T 1182 几何公差标注体系：圆度、圆柱度、同轴度与径向圆跳动评定规范</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">GB/T 1182 &amp; GB/T 7235</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- 4个形位公差框格与评定图解 -->
+    <g transform="translate(30, 20)">
+      <!-- 1. 圆度 -->
+      <rect x="0" y="0" width="340" height="140" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <g transform="translate(15, 15)">
+        <rect x="0" y="0" width="130" height="26" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+        <line x1="28" y1="0" x2="28" y2="26" stroke="#0f172a"/>
+        <text x="14" y="18" class="t-bold" text-anchor="middle">○</text>
+        <text x="55" y="18" class="t-dim">0.005</text>
+        <text x="140" y="18" class="t-bold" fill="#1e40af">圆度 (Roundness)</text>
+      </g>
+      <text x="15" y="65" class="t-text">定义：实际轮廓被两同心圆包容时的最小半径差</text>
+      <text x="15" y="85" class="t-text">仪器：转台式圆度仪（极坐标滤波扫描记录）</text>
+      <text x="15" y="105" class="t-formula">设计限值 ≤ 5.0 μm | 实测值 = <tspan fill="#dc2626" font-weight="bold">18.5 μm (严重超差)</tspan></text>
+      <text x="15" y="125" class="t-tag" fill="#dc2626">超差诱因：滚道局部疲劳剥落破坏正圆轮廓</text>
+
+      <!-- 2. 圆柱度 -->
+      <rect x="0" y="160" width="340" height="140" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <g transform="translate(15, 175)">
+        <rect x="0" y="0" width="130" height="26" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+        <line x1="28" y1="0" x2="28" y2="26" stroke="#0f172a"/>
+        <text x="14" y="18" class="t-bold" text-anchor="middle">⌭</text>
+        <text x="55" y="18" class="t-dim">0.008</text>
+        <text x="140" y="18" class="t-bold" fill="#1e40af">圆柱度 (Cylindricity)</text>
+      </g>
+      <text x="15" y="225" class="t-text">定义：包容实际圆柱面且半径差为最小的两同轴圆柱面</text>
+      <text x="15" y="245" class="t-text">仪器：三坐标测量机 (CMM) 或圆柱度仪螺旋扫描</text>
+      <text x="15" y="265" class="t-formula">控制内圈配合面的母线直线度与锥度误差</text>
+      <text x="15" y="285" class="t-tag" fill="#16a34a">综合控制：圆度 + 直线度 + 平行度联合公差</text>
+    </g>
+
+    <g transform="translate(390, 20)">
+      <!-- 3. 同轴度 -->
+      <rect x="0" y="0" width="360" height="140" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <g transform="translate(15, 15)">
+        <rect x="0" y="0" width="160" height="26" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+        <line x1="28" y1="0" x2="28" y2="26" stroke="#0f172a"/>
+        <line x1="105" y1="0" x2="105" y2="26" stroke="#0f172a"/>
+        <text x="14" y="18" class="t-bold" text-anchor="middle">◎</text>
+        <text x="65" y="18" class="t-dim">Φ0.006</text>
+        <text x="132" y="18" class="t-bold">A-B</text>
+        <text x="175" y="18" class="t-bold" fill="#166534">同轴度 (Coaxiality)</text>
+      </g>
+      <text x="15" y="65" class="t-text">定义：被测轴线必须限制在以基准轴线为轴心的圆柱内</text>
+      <text x="15" y="85" class="t-text">基准：主轴双支承公共基准轴线 A-B</text>
+      <text x="15" y="105" class="t-formula">确保滚道中心与主轴回转轴线高精度重合</text>
+      <text x="15" y="125" class="t-tag" fill="#166534">影响：同轴度不良导致成对轴承产生偏载附加弯矩</text>
+
+      <!-- 4. 径向圆跳动 -->
+      <rect x="0" y="160" width="360" height="140" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <g transform="translate(15, 175)">
+        <rect x="0" y="0" width="160" height="26" fill="#ffffff" stroke="#0f172a" stroke-width="1.2"/>
+        <line x1="28" y1="0" x2="28" y2="26" stroke="#0f172a"/>
+        <line x1="105" y1="0" x2="105" y2="26" stroke="#0f172a"/>
+        <text x="14" y="18" class="t-bold" text-anchor="middle">↗</text>
+        <text x="65" y="18" class="t-dim">0.005</text>
+        <text x="132" y="18" class="t-bold">A</text>
+        <text x="175" y="18" class="t-bold" fill="#991b1b">径向圆跳动 (Runout)</text>
+      </g>
+      <text x="15" y="225" class="t-text">定义：工件绕基准旋转无轴向移动时百分表最大变动量</text>
+      <text x="15" y="245" class="t-text">仪器：标准百分表（0.01mm/0.001mm）配合精密顶尖偏摆仪</text>
+      <text x="15" y="265" class="t-formula">现场实测值 = <tspan fill="#dc2626" font-weight="bold">0.018 mm (超差)</tspan></text>
+      <text x="15" y="285" class="t-tag" fill="#dc2626">生产现场快速检验旋转精度的关键综合指标</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">圆柱齿轮传动形式对比（直齿 vs 斜齿）</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">圆柱齿轮传动形式对比（直齿 vs 斜齿）</text>
+    <text x="8" y="24" class="t-sub">啮合过程、重合度 εγ、噪音振动及轴向力 Fa 对轴承支承系统的影响</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">GB/T 10095.1-2008</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <g transform="translate(30, 25)">
+      <rect x="0" y="0" width="340" height="295" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="170" y="30" class="t-bold" font-size="15" text-anchor="middle">直齿圆柱齿轮传动</text>
+
+      <rect x="90" y="60" width="160" height="80" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+      <line x1="90" y1="100" x2="250" y2="100" stroke="#0284c7" stroke-width="1.5" stroke-dasharray="4 2"/>
+      <text x="170" y="105" class="t-dim" text-anchor="middle">全齿宽同时进入啮合</text>
+      <text x="170" y="155" class="t-red" text-anchor="middle">轴向力 Fa = 0</text>
+
+      <text x="20" y="180" class="t-bold">传动特征：</text>
+      <text x="20" y="200" class="t-text">• 啮合冲击：沿全齿宽线瞬间接触，啮合刚度突变大</text>
+      <text x="20" y="220" class="t-text">• 重合度：端面重合度 1.2 &lt; εα &lt; 1.8，无螺旋重合度</text>
+      <text x="20" y="240" class="t-text">• 优劣势：制造简单效率高，但高速下噪音冲击剧烈</text>
+      <text x="20" y="265" class="t-sub">适用：低速传动、活塞式发动机等中低转速工况</text>
+    </g>
+
+    <g transform="translate(410, 25)">
+      <rect x="0" y="0" width="340" height="295" fill="#eff6ff" rx="6" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="170" y="30" class="t-bold" font-size="15" fill="#1e40af" text-anchor="middle">斜齿圆柱齿轮传动</text>
+
+      <rect x="90" y="60" width="160" height="80" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+      <line x1="90" y1="120" x2="250" y2="80" stroke="#dc2626" stroke-width="2"/>
+      <text x="170" y="105" class="t-red" text-anchor="middle">倾斜螺旋啮合线 (β)</text>
+      <text x="170" y="155" class="t-bold" fill="#dc2626" text-anchor="middle">产生轴向力 Fa = Ft · tan(β)</text>
+
+      <text x="20" y="180" class="t-bold" fill="#1e40af">航发传动特征：</text>
+      <text x="20" y="200" class="t-text">• 平稳低噪：接触线由点变长再渐退，无冲击突变</text>
+      <text x="20" y="220" class="t-text">• 超大重合度：总重合度 <tspan class="code">εγ = εα + εβ &gt; 2.2</tspan>，多齿均载</text>
+      <text x="20" y="240" class="t-text">• 轴承约束：轴向力必须由<tspan font-weight="bold">角接触球轴承</tspan>有效平衡</text>
+      <text x="20" y="265" class="t-tag" fill="#1e40af">航发附件机匣与主轴动力提取的标准首选传动配置</text>
+    </g>
+  </g>
+</svg>

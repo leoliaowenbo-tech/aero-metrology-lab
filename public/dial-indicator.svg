@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">GB/T 1219 标准百分表（0.01mm）结构与表盘读数</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-orange" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fdba74" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <!-- 标题与标准规范头部 -->
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">GB/T 1219 标准百分表（0.01mm）结构与表盘读数</text>
+    <text x="8" y="24" class="t-sub">齿条-齿轮两级升速机构，游丝消除间隙，标准 0~100 等分大表盘与小针圈数指示</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">GB/T 1219-2008</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- 左侧：标准百分表表盘正视图 -->
+    <g transform="translate(60, 20)">
+      <!-- 外圈刻度盘 (可旋转调零外圈) -->
+      <circle cx="140" cy="140" r="120" fill="#f1f5f9" stroke="#334155" stroke-width="4"/>
+      <circle cx="140" cy="140" r="110" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+
+      <!-- 调零滚花与锁紧螺钉 -->
+      <rect x="130" y="10" width="20" height="10" fill="#64748b" rx="2"/>
+      <circle cx="215" cy="50" r="8" fill="#64748b" stroke="#334155"/>
+      <text x="230" y="55" class="t-tag">表圈锁紧螺钉</text>
+
+      <!-- 100等分主刻度 (每10格数字) -->
+      <g stroke="#0f172a" stroke-width="1.5">
+        <!-- 0/100 -->
+        <line x1="140" y1="30" x2="140" y2="45"/>
+        <text x="140" y="58" class="t-bold" text-anchor="middle" font-size="14" fill="#dc2626">0</text>
+        
+        <!-- 10 -->
+        <line x1="205" y1="51" x2="195" y2="61"/>
+        <text x="185" y="75" class="t-bold" text-anchor="middle">10</text>
+        
+        <!-- 20 -->
+        <line x1="245" y1="103" x2="230" y2="108"/>
+        <text x="215" y="115" class="t-bold" text-anchor="middle">20</text>
+
+        <!-- 30 -->
+        <line x1="245" y1="177" x2="230" y2="172"/>
+        <text x="215" y="175" class="t-bold" text-anchor="middle">30</text>
+
+        <!-- 40 -->
+        <line x1="205" y1="229" x2="195" y2="219"/>
+        <text x="185" y="215" class="t-bold" text-anchor="middle">40</text>
+
+        <!-- 50 -->
+        <line x1="140" y1="250" x2="140" y2="235"/>
+        <text x="140" y="228" class="t-bold" text-anchor="middle">50</text>
+
+        <!-- 60 -->
+        <line x1="75" y1="229" x2="85" y2="219"/>
+        <text x="95" y="215" class="t-bold" text-anchor="middle">60</text>
+
+        <!-- 70 -->
+        <line x1="35" y1="177" x2="50" y2="172"/>
+        <text x="65" y="175" class="t-bold" text-anchor="middle">70</text>
+
+        <!-- 80 -->
+        <line x1="35" y1="103" x2="50" y2="108"/>
+        <text x="65" y="115" class="t-bold" text-anchor="middle">80</text>
+
+        <!-- 90 -->
+        <line x1="75" y1="51" x2="85" y2="61"/>
+        <text x="95" y="75" class="t-bold" text-anchor="middle">90</text>
+      </g>
+
+      <!-- 小指针表盘 (0~10mm 圈数指示) -->
+      <circle cx="140" cy="180" r="28" fill="none" stroke="#64748b" stroke-width="1.2"/>
+      <text x="140" y="170" class="t-dim" text-anchor="middle" font-size="9">0~10mm</text>
+      <!-- 小指针 (指在第3圈) -->
+      <line x1="140" y1="180" x2="155" y2="170" stroke="#dc2626" stroke-width="2"/>
+
+      <!-- 主大指针 (指在 24 格处，读数 = 3.24 mm) -->
+      <circle cx="140" cy="140" r="6" fill="#0f172a"/>
+      <line x1="140" y1="140" x2="210" y2="115" stroke="#0f172a" stroke-width="2.5"/>
+      <line x1="140" y1="140" x2="105" y2="152" stroke="#0f172a" stroke-width="2"/> <!-- 尾翼平衡 -->
+
+      <text x="140" y="105" class="t-bold" text-anchor="middle" font-size="11">0.01 mm</text>
+      <text x="140" y="120" class="t-sub" text-anchor="middle">SHANGHAI</text>
+    </g>
+
+    <!-- 右侧：内部机构原理与测量读数示例 -->
+    <g transform="translate(380, 20)">
+      <rect x="0" y="0" width="360" height="300" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="20" y="30" class="t-bold" fill="#0f172a">传动原理与读数方法：</text>
+
+      <rect x="20" y="50" width="320" height="95" fill="#ffffff" rx="4" stroke="#e2e8f0"/>
+      <text x="30" y="75" class="t-bold" fill="#1e40af">图中当前所示读数演示：</text>
+      <text x="30" y="98" class="t-text">1. 小指针圈数：3 格整 → <tspan class="code">3.00 mm</tspan></text>
+      <text x="30" y="120" class="t-text">2. 大指针刻度：24 格 × 0.01 → <tspan class="code">+0.24 mm</tspan></text>
+      <text x="30" y="138" class="t-bold" fill="#dc2626">综合实测读数 = 3.24 mm</text>
+
+      <text x="20" y="175" class="t-bold" fill="#0f172a">在互换性检测中的核心应用：</text>
+      <text x="20" y="200" class="t-text">• <tspan font-weight="bold">径向/端面圆跳动 (TIR)</tspan>：工件回转一周指针最大变动量</text>
+      <text x="20" y="225" class="t-text">• <tspan font-weight="bold">装配内径百分表</tspan>：配合专用表架测量深孔直径与圆度</text>
+      <text x="20" y="250" class="t-text">• <tspan font-weight="bold">平面度/平行度检测</tspan>：滑台导轨直线度误差标定</text>
+      <text x="20" y="275" class="t-text">• 游丝机构：用于消除齿轮反向间隙（回程误差 &lt; 3 μm）</text>
+    </g>
+  </g>
+</svg>

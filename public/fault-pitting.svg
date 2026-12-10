@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" width="100%" height="100%" role="img" aria-labelledby="ttl">
+  <title id="ttl">航空主轴承滚道接触疲劳剥落（Spalling）失效机理</title>
+  <defs>
+    <style>
+      .t-title { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 20px; font-weight: bold; fill: #0f172a; }
+      .t-sub { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 13px; fill: #475569; }
+      .t-bold { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .t-text { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 12px; fill: #334155; }
+      .t-dim { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #0284c7; font-weight: 600; }
+      .t-formula { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #1e293b; }
+      .t-red { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #dc2626; font-weight: 600; }
+      .t-green { font-family: 'SF Mono', 'Menlo', 'Consolas', monospace; font-size: 12px; fill: #16a34a; font-weight: 600; }
+      .t-tag { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 10px; font-weight: bold; }
+      .axis-line { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 10 3 2 3; }
+      .zero-line { stroke: #dc2626; stroke-width: 2.2; }
+      .dim-line { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); marker-start: url(#arr-rev); }
+      .dim-line-single { stroke: #0284c7; stroke-width: 1.2; marker-end: url(#arr); }
+      .callout { stroke: #64748b; stroke-width: 1.2; fill: none; }
+    </style>
+    <marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-rev" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 8 1.5 L 0 5 L 8 8.5 z" fill="#0284c7" />
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#f1f5f9" stroke-width="1" />
+    </pattern>
+    <pattern id="hatch" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#cbd5e1" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-blue" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#93c5fd" stroke-width="1.2" />
+    </pattern>
+    <pattern id="hatch-orange" width="8" height="8" patternTransform="rotate(-45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#fdba74" stroke-width="1.2" />
+    </pattern>
+  </defs>
+  <rect width="900" height="560" fill="#ffffff" rx="14" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect width="900" height="560" fill="url(#grid)" rx="14"/>
+
+  <!-- 标题与标准规范头部 -->
+  <g transform="translate(35, 45)">
+    <rect x="-10" y="-22" width="6" height="26" fill="#2563eb" rx="3" />
+    <text x="8" y="0" class="t-title">航空主轴承滚道接触疲劳剥落（Spalling）失效机理</text>
+    <text x="8" y="24" class="t-sub">高周交变剪应力在次表层萌生微裂纹，沿最大剪应力方向扩展并脱落形成浅凹坑</text>
+    <rect x="710" y="-18" width="130" height="26" fill="#eff6ff" rx="13" stroke="#bfdbfe" stroke-width="1"/>
+    <text x="775" y="-1" text-anchor="middle" class="t-tag" fill="#1d4ed8">航空轴承疲劳寿命标准</text>
+  </g>
+
+  <g transform="translate(60, 105)">
+    <rect x="0" y="0" width="780" height="350" fill="#ffffff" rx="8" stroke="#cbd5e1" stroke-width="1.5"/>
+
+    <!-- 左侧：次表层剪应力分布与裂纹扩展 -->
+    <g transform="translate(50, 30)">
+      <rect x="0" y="0" width="330" height="280" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="165" y="25" class="t-bold" text-anchor="middle">赫兹接触交变剪应力机理</text>
+
+      <!-- 接触面 -->
+      <line x1="30" y1="70" x2="300" y2="70" stroke="#0f172a" stroke-width="2"/>
+      <text x="40" y="62" class="t-bold">滚道接触表面</text>
+
+      <!-- 滚珠正压力 Fn -->
+      <line x1="165" y1="20" x2="165" y2="68" stroke="#dc2626" stroke-width="3" marker-end="url(#arr-red)"/>
+      <text x="175" y="45" class="t-red">Fn (25 kN)</text>
+
+      <!-- 次表层最大正交剪应力曲线 -->
+      <path d="M 50 70 Q 120 130 165 140 Q 210 130 280 70" fill="none" stroke="#2563eb" stroke-width="2" stroke-dasharray="4 2"/>
+      <circle cx="165" cy="140" r="4" fill="#dc2626"/>
+      <text x="175" y="145" class="t-red">最大剪应力点 τmax (深 0.78b ≈ 0.2mm)</text>
+
+      <!-- 疲劳裂纹扩展向表面脱落形成坑 -->
+      <path d="M 120 70 Q 140 100 165 140" stroke="#dc2626" stroke-width="2"/>
+      <polygon points="110,70 150,70 130,90" fill="#fee2e2" stroke="#dc2626"/>
+      <text x="145" y="85" class="t-tag" fill="#dc2626">剥落凹坑 (深28μm)</text>
+
+      <text x="165" y="260" class="t-sub" text-anchor="middle">伴随周期性冲击脉冲金属撞击噪音</text>
+    </g>
+
+    <!-- 右侧：故障特征频率分析 -->
+    <g transform="translate(410, 30)">
+      <rect x="0" y="0" width="330" height="280" fill="#f8fafc" rx="6" stroke="#cbd5e1"/>
+      <text x="20" y="30" class="t-bold" fill="#0f172a">故障特征频率（FFT）理论推导：</text>
+
+      <g transform="translate(20, 50)">
+        <rect x="0" y="0" width="290" height="50" fill="#ffffff" rx="4" stroke="#e2e8f0"/>
+        <text x="15" y="20" class="t-bold" fill="#1e40af">内圈故障频率 BPFI：</text>
+        <text x="15" y="38" class="t-formula">BPFI = (z/2) · fr · (1 + (d/D)·cos α) = <tspan fill="#dc2626" font-weight="bold">1860 Hz</tspan></text>
+
+        <rect x="0" y="60" width="290" height="50" fill="#ffffff" rx="4" stroke="#e2e8f0"/>
+        <text x="15" y="80" class="t-bold" fill="#16a34a">外圈故障频率 BPFO：</text>
+        <text x="15" y="98" class="t-formula">BPFO = (z/2) · fr · (1 - (d/D)·cos α) = <tspan fill="#16a34a" font-weight="bold">1340 Hz</tspan></text>
+
+        <rect x="0" y="120" width="290" height="85" fill="#eff6ff" rx="4" stroke="#bfdbfe"/>
+        <text x="10" y="140" class="t-bold" fill="#1e40af">形貌计量要求：</text>
+        <text x="10" y="160" class="t-text">• 剥落坑深度：<tspan class="code">28 μm</tspan> | 直径：<tspan class="code">1.2 mm</tspan></text>
+        <text x="10" y="180" class="t-text">• 导致圆度误差劣变至 <tspan class="code" fill="#dc2626">18.5 μm</tspan></text>
+        <text x="10" y="198" class="t-red">严重威胁飞行安全，必须紧急大修下发！</text>
+      </g>
+    </g>
+  </g>
+</svg>
