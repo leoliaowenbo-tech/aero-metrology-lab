@@ -1,21 +1,29 @@
 'use client';
 
 /**
- * Phase B: Task 1 (6-Step Aerospace Bearing & Interchangeability Design) Dedicated 3D Scenes.
+ * CAD-Grade Task 1 (6-Step Aerospace Bearing & Interchangeability Design) 3D Scenes.
  *
- * Every single step (0..5) renders its own academically accurate, interactive 3D engineering scene:
- * - Step 0 (`EngineSpindle3D`): 4 cutaway engine rotor topologies (Turbofan / Turbojet / Turboshaft / Piston)
- * - Step 1 (`BearingAnatomy3D`): 3 rolling bearing anatomies (Deep Groove / Angular Contact α=25° / Tapered Roller) + Exploded + Cutaway
- * - Step 2 (`FitAssembly3D`): Shaft-Bearing inner ring press-fit, interference pressure, and loose-fit creep slippage
- * - Step 3 (`KeySpline3D`): Parallel Flat Key (GB/T 1096) vs 12-Tooth Involute Spline (GB/T 3478) torque transmission
- * - Step 4 (`GearMesh3D`): Meshing Spur Gear (β=0°) vs Helical Gear (β=18°) pair with axial thrust vector Fa
- * - Step 5 (`FinalSpindleAssembly3D`): Complete parametric 3D assembly combining the student's exact 5 choices
+ * Uses authentic industrial CAD B-rep meshes (.glb, 1 unit = 1 mm):
+ * - Step 0: SolidWorks 40-part Jet Engine Assembly (paulson326/3D-Model-view-Jet_Engine_Assembly_Model,
+ *           536k tris) & OpenCASCADE 8.0 5-Cylinder Radial Piston Engine
+ * - Step 1: OpenCASCADE 8.0 B-rep ISO Bearings (6206 / 7206AC α=25° / 30206 Tapered Roller)
+ * - Step 2: OpenCASCADE 8.0 B-rep Ø30 Stepped Shaft + KM6 4-Slot Locknut + MB6 Lockwasher + Bearing
+ * - Step 3: OpenCASCADE 8.0 B-rep GB/T 1096 Form-A Key Connection vs GB/T 3478 16-Tooth Involute Spline
+ * - Step 4: OpenCASCADE 8.0 B-rep ISO 53 Involute Spur & Helical (β=15°) Meshing Gear Pairs
+ * - Step 5: Complete Coaxial Integrated Spindle-Bearing-Locknut-Gear-Housing CAD Assembly
  */
 
-import { Suspense, useMemo, useRef } from 'react';
+import { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { ContactShadows, Environment, Html, Line, OrbitControls } from '@react-three/drei';
+import {
+  ContactShadows,
+  Environment,
+  Lightformer,
+  OrbitControls,
+  useGLTF,
+} from '@react-three/drei';
 import * as THREE from 'three';
+import { CalloutSprite3D } from './CalloutSprite3D';
 import type { Stage1DesignEvaluation } from '@/core/metrology';
 
 export interface DesignStageCanvasProps {
@@ -27,1310 +35,699 @@ export interface DesignStageCanvasProps {
   readonly showLabels: boolean;
 }
 
-function CalloutTag({
-  position,
-  text,
-  tone = 'default',
-}: {
-  position: [number, number, number];
-  text: string;
-  tone?: 'default' | 'accent' | 'danger' | 'success';
-}) {
-  const cls =
-    tone === 'danger'
-      ? 'border-rose-400 bg-rose-950/90 text-rose-100'
-      : tone === 'success'
-        ? 'border-emerald-400 bg-emerald-950/90 text-emerald-100'
-        : tone === 'accent'
-          ? 'border-sky-400 bg-sky-950/90 text-sky-100'
-          : 'border-slate-300 bg-white/95 text-slate-900';
+const GLB_PATHS = {
+  jetEngine: '/models/parts/github_jet_engine_assembly.glb',
+  radialPiston: '/models/parts/occt_radial_piston_engine.glb',
+  bearing6206: '/models/parts/occt_bearing_6206.glb',
+  bearing7006c: '/models/parts/occt_bearing_7006c.glb',
+  bearing30206: '/models/parts/occt_bearing_30206.glb',
+  steppedShaftKm6: '/models/parts/occt_stepped_shaft_km6.glb',
+  keyConn: '/models/parts/occt_key_connection.glb',
+  splineConn: '/models/parts/occt_spline_connection.glb',
+  spurPinion: '/models/parts/occt_spur_gear_pinion.glb?v=2',
+  spurWheel: '/models/parts/occt_spur_gear_wheel.glb?v=2',
+  helicalPinion: '/models/parts/occt_helical_gear_pinion.glb?v=2',
+  helicalWheel: '/models/parts/occt_helical_gear_wheel.glb?v=2',
+} as const;
 
-  return (
-    <Html position={position} center distanceFactor={190} zIndexRange={[10, 0]}>
-      <div
-        className={`pointer-events-none whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-semibold shadow-sm ${cls}`}
-      >
-        {text}
-      </div>
-    </Html>
-  );
-}
-
-function ForceArrow3D({
-  origin,
-  dir,
-  length = 28,
-  color = '#dc2626',
-  label,
-}: {
-  origin: [number, number, number];
-  dir: [number, number, number];
-  length?: number;
-  color?: string;
-  label?: string;
-}) {
-  const norm = useMemo(() => new THREE.Vector3(...dir).normalize(), [dir]);
-  const end = useMemo(
-    () =>
-      [
-        origin[0] + norm.x * length,
-        origin[1] + norm.y * length,
-        origin[2] + norm.z * length,
-      ] as [number, number, number],
-    [origin, norm, length],
-  );
-  const quat = useMemo(() => {
-    const q = new THREE.Quaternion();
-    q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), norm);
-    return q;
-  }, [norm]);
-
-  return (
-    <group>
-      <Line points={[origin, end]} color={color} lineWidth={2.6} />
-      <mesh position={end} quaternion={quat}>
-        <coneGeometry args={[2.8, 7.5, 16]} />
-        <meshStandardMaterial color={color} emissive={color} emissiveIntensity={0.25} />
-      </mesh>
-      {label && (
-        <CalloutTag
-          position={[end[0] + norm.x * 6, end[1] + norm.y * 6, end[2] + norm.z * 6]}
-          text={label}
-          tone={color === '#dc2626' ? 'danger' : 'accent'}
-        />
-      )}
-    </group>
-  );
-}
-
-/** Generate extruded gear or spline geometry cleanly. */
-function buildToothedWheelGeometry(
-  numTeeth: number,
-  pitchRadius: number,
-  toothHeight: number,
-  boreRadius: number,
-  thickness: number,
-): THREE.ExtrudeGeometry {
-  const shape = new THREE.Shape();
-  const rRoot = pitchRadius - toothHeight * 0.55;
-  const rTip = pitchRadius + toothHeight * 0.45;
-  const step = (Math.PI * 2) / numTeeth;
-
-  for (let i = 0; i < numTeeth; i++) {
-    const a0 = i * step;
-    const a1 = a0 + step * 0.18;
-    const a2 = a0 + step * 0.32;
-    const a3 = a0 + step * 0.52;
-    const a4 = a0 + step * 0.66;
-    const pts: [number, number][] = [
-      [Math.cos(a0) * rRoot, Math.sin(a0) * rRoot],
-      [Math.cos(a1) * rRoot, Math.sin(a1) * rRoot],
-      [Math.cos(a2) * rTip, Math.sin(a2) * rTip],
-      [Math.cos(a3) * rTip, Math.sin(a3) * rTip],
-      [Math.cos(a4) * rRoot, Math.sin(a4) * rRoot],
-    ];
-    if (i === 0) shape.moveTo(pts[0][0], pts[0][1]);
-    else shape.lineTo(pts[0][0], pts[0][1]);
-    for (let j = 1; j < pts.length; j++) {
-      shape.lineTo(pts[j][0], pts[j][1]);
-    }
-  }
-  shape.closePath();
-
-  if (boreRadius > 0.5) {
-    const hole = new THREE.Path();
-    hole.absarc(0, 0, boreRadius, 0, Math.PI * 2, true);
-    shape.holes.push(hole);
-  }
-
-  const geom = new THREE.ExtrudeGeometry(shape, {
-    depth: thickness,
-    bevelEnabled: true,
-    bevelThickness: 0.4,
-    bevelSize: 0.35,
-    bevelSegments: 2,
-  });
-  geom.translate(0, 0, -thickness / 2);
-  return geom;
+function bearingGlbPath(kind: Stage1DesignEvaluation['selection']['bearingKind']): string {
+  if (kind === 'deep_groove') return GLB_PATHS.bearing6206;
+  if (kind === 'tapered_roller') return GLB_PATHS.bearing30206;
+  return GLB_PATHS.bearing7006c;
 }
 
 /* ============================================================================
- * STEP 0: 4 Aerospace Engine Rotor Topologies
+ * STEP 0: SolidWorks 40-Part Jet Engine Assembly & OCCT Radial Piston Engine
  * ==========================================================================*/
-function EngineSpindle3D({
-  engineKind,
+const ROTOR_NODE_PATTERN = /nose_cone|primary_turbine$|air_turbine_|petrol_turbine_|central_mounting_shaft|rear_mounting_shaft|end_cone/i;
+const CASING_OUTER_PATTERN = /outer_body|inner_body|front_rim/i;
+const CASING_MID_PATTERN = /_case$|_bracket$/i;
+const BEARING_NODE_PATTERN = /bearing_one/i;
+const HOT_TURBINE_PATTERN = /petrol_turbine|exhaust_case|rear_case/i;
+const PIPE_PATTERN = /petrol_pipe/i;
+
+function SolidWorksJetEngine3D({
   isSpinning,
   isCutaway,
-  showLabels,
+  isExploded,
 }: {
-  engineKind: Stage1DesignEvaluation['selection']['engineKind'];
   isSpinning: boolean;
   isCutaway: boolean;
-  showLabels: boolean;
+  isExploded: boolean;
 }) {
-  const rotorRef = useRef<THREE.Group>(null);
-  useFrame((_, dt) => {
-    if (rotorRef.current && isSpinning) {
-      const speed =
-        engineKind === 'turbojet'
-          ? 2.8
-          : engineKind === 'turbofan'
-            ? 2.2
-            : engineKind === 'turboshaft'
-              ? 1.9
-              : 1.2;
-      rotorRef.current.rotation.x += dt * speed;
+  const gltf = useGLTF(GLB_PATHS.jetEngine);
+  const rootRef = useRef<THREE.Group>(null);
+
+  const clonedScene = useMemo(() => {
+    const clone = gltf.scene.clone(true);
+    // Compute bounding box to center cleanly
+    const box = new THREE.Box3().setFromObject(clone);
+    const center = new THREE.Vector3();
+    box.getCenter(center);
+    clone.position.set(-center.x, -center.y, -center.z);
+    return clone;
+  }, [gltf.scene]);
+
+  // Apply realistic aerospace metallurgy & cutaway transparency by CAD node name
+  useEffect(() => {
+    const casingMat = new THREE.MeshStandardMaterial({
+      color: '#64748b',
+      metalness: 0.78,
+      roughness: 0.28,
+      transparent: true,
+      opacity: isCutaway ? 0.14 : 0.88,
+      depthWrite: !isCutaway,
+    });
+    const innerCasingMat = new THREE.MeshStandardMaterial({
+      color: '#94a3b8',
+      metalness: 0.82,
+      roughness: 0.26,
+      transparent: isCutaway,
+      opacity: isCutaway ? 0.24 : 0.96,
+      depthWrite: !isCutaway,
+    });
+    const titaniumRotorMat = new THREE.MeshStandardMaterial({
+      color: '#cbd5e1',
+      metalness: 0.92,
+      roughness: 0.18,
+    });
+    const inconelHotMat = new THREE.MeshStandardMaterial({
+      color: '#b45309',
+      metalness: 0.84,
+      roughness: 0.26,
+    });
+    const bearingHighlightMat = new THREE.MeshStandardMaterial({
+      color: '#0284c7',
+      metalness: 0.88,
+      roughness: 0.16,
+      emissive: '#0ea5e9',
+      emissiveIntensity: 0.45,
+    });
+    const pipeMat = new THREE.MeshStandardMaterial({
+      color: '#e2e8f0',
+      metalness: 0.9,
+      roughness: 0.22,
+    });
+
+    clonedScene.traverse((obj) => {
+      if (!(obj instanceof THREE.Mesh)) return;
+      const name = obj.name || obj.parent?.name || '';
+      if (BEARING_NODE_PATTERN.test(name)) {
+        obj.material = bearingHighlightMat;
+      } else if (CASING_OUTER_PATTERN.test(name)) {
+        obj.material = casingMat;
+      } else if (CASING_MID_PATTERN.test(name)) {
+        obj.material = innerCasingMat;
+      } else if (PIPE_PATTERN.test(name)) {
+        obj.material = pipeMat;
+      } else if (HOT_TURBINE_PATTERN.test(name)) {
+        obj.material = inconelHotMat;
+      } else {
+        obj.material = titaniumRotorMat;
+      }
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+    });
+
+    // Axial explode offset along engine X axis
+    const topGroup = clonedScene.children[0];
+    if (topGroup) {
+      topGroup.children.forEach((child, idx) => {
+        if (child.userData.baseX === undefined) {
+          child.userData.baseX = child.position.x;
+        }
+        const offset = isExploded ? ((idx % 9) - 4) * 0.055 : 0;
+        child.position.x = child.userData.baseX + offset;
+      });
     }
+
+    return () => {
+      casingMat.dispose();
+      innerCasingMat.dispose();
+      titaniumRotorMat.dispose();
+      inconelHotMat.dispose();
+      bearingHighlightMat.dispose();
+      pipeMat.dispose();
+    };
+  }, [clonedScene, isCutaway, isExploded]);
+
+  useFrame((_, dt) => {
+    if (!isSpinning) return;
+    clonedScene.traverse((obj) => {
+      if (ROTOR_NODE_PATTERN.test(obj.name)) {
+        obj.rotation.x += dt * 2.2;
+      }
+    });
   });
 
-  const casingArc = isCutaway ? Math.PI * 1.25 : Math.PI * 2;
-
-  if (engineKind === 'piston') {
-    return (
-      <group>
-        {/* 4-Throw Aviation Piston Crankshaft */}
-        <group ref={rotorRef}>
-          {/* Main Journals along X */}
-          {[-60, -20, 20, 60].map((x, idx) => (
-            <group key={x} position={[x, 0, 0]}>
-              <mesh rotation={[0, 0, Math.PI / 2]}>
-                <cylinderGeometry args={[8, 8, 14, 32]} />
-                <meshStandardMaterial color="#cbd5e1" metalness={0.85} roughness={0.18} />
-              </mesh>
-              {/* Main Bearing Highlight Ring */}
-              {(idx === 1 || idx === 3) && (
-                <mesh rotation={[0, 0, Math.PI / 2]}>
-                  <cylinderGeometry args={[10.5, 10.5, 10, 32, 1, true]} />
-                  <meshStandardMaterial
-                    color="#0284c7"
-                    transparent
-                    opacity={0.45}
-                    side={THREE.DoubleSide}
-                  />
-                </mesh>
-              )}
-            </group>
-          ))}
-          {/* 3 Crank Throws */}
-          {[-40, 0, 40].map((x, i) => {
-            const phase = i * ((Math.PI * 2) / 3);
-            const cy = Math.cos(phase) * 18;
-            const cz = Math.sin(phase) * 18;
-            return (
-              <group key={x}>
-                <mesh position={[x - 10, cy * 0.5, cz * 0.5]} rotation={[phase, 0, 0]}>
-                  <boxGeometry args={[4, 28, 12]} />
-                  <meshStandardMaterial color="#64748b" metalness={0.75} roughness={0.35} />
-                </mesh>
-                <mesh position={[x + 10, cy * 0.5, cz * 0.5]} rotation={[phase, 0, 0]}>
-                  <boxGeometry args={[4, 28, 12]} />
-                  <meshStandardMaterial color="#64748b" metalness={0.75} roughness={0.35} />
-                </mesh>
-                <mesh position={[x, cy, cz]} rotation={[0, 0, Math.PI / 2]}>
-                  <cylinderGeometry args={[6.5, 6.5, 16, 24]} />
-                  <meshStandardMaterial color="#e2e8f0" metalness={0.9} roughness={0.15} />
-                </mesh>
-              </group>
-            );
-          })}
-          {/* Propeller Flange */}
-          <mesh position={[-74, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[20, 12, 8, 32]} />
-            <meshStandardMaterial color="#475569" metalness={0.8} roughness={0.25} />
-          </mesh>
-        </group>
-
-        <ForceArrow3D
-          origin={[20, 36, 0]}
-          dir={[0, -1, 0]}
-          length={23}
-          color="#0284c7"
-          label={showLabels ? '周期爆发径向力 Fr = 9.5 kN' : undefined}
-        />
-        {showLabels && (
-          <>
-            <CalloutTag position={[-74, 26, 0]} text="螺旋桨输出法兰 (2400-5500 rpm)" />
-            <CalloutTag position={[-20, -22, 0]} text="曲轴主轴承支承轴颈" tone="accent" />
-          </>
-        )}
+  return (
+    <group ref={rootRef} rotation={[0.14, -0.42, 0]}>
+      <group scale={[96, 96, 96]}>
+        <primitive object={clonedScene} />
       </group>
-    );
-  }
+    </group>
+  );
+}
 
-  const isTurbofan = engineKind === 'turbofan';
-  const isTurboshaft = engineKind === 'turboshaft';
+function RadialPistonEngine3D({
+  isSpinning,
+  isExploded,
+}: {
+  isSpinning: boolean;
+  isExploded: boolean;
+}) {
+  const gltf = useGLTF(GLB_PATHS.radialPiston);
+  const cloned = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
+
+  useEffect(() => {
+    cloned.traverse((obj) => {
+      if (obj.name === 'propeller') {
+        obj.position.z = isExploded ? 24 : 0;
+      }
+      if (obj.name === 'crankcase') {
+        obj.position.z = isExploded ? -14 : 0;
+      }
+    });
+  }, [cloned, isExploded]);
+
+  useFrame((_, dt) => {
+    if (!isSpinning) return;
+    const prop = cloned.getObjectByName('propeller');
+    if (prop) prop.rotation.z += dt * 3.0;
+  });
 
   return (
-    <group>
-      {/* Cutaway Engine Nacelle / Core Casing */}
-      <mesh
-        position={[0, 0, 0]}
-        rotation={[Math.PI * 0.75, 0, Math.PI / 2]}
-      >
-        <cylinderGeometry
-          args={[
-            isTurbofan ? 46 : 32,
-            isTurbofan ? 34 : 28,
-            165,
-            40,
-            1,
-            true,
-            0,
-            casingArc,
-          ]}
-        />
-        <meshStandardMaterial
-          color="#334155"
-          metalness={0.65}
-          roughness={0.35}
-          transparent
-          opacity={0.32}
-          side={THREE.DoubleSide}
-        />
-      </mesh>
-
-      {/* Combustor Glow Ring */}
-      <mesh position={[18, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-        <torusGeometry args={[20, 4.5, 16, 36, casingArc]} />
-        <meshStandardMaterial
-          color="#f97316"
-          emissive="#ea580c"
-          emissiveIntensity={0.65}
-          transparent
-          opacity={0.75}
-        />
-      </mesh>
-
-      {/* Rotating Main Spindle + Compressor & Turbine Stages */}
-      <group ref={rotorRef}>
-        {/* Main Coaxial Hollow Aerospace Shaft */}
-        <mesh rotation={[0, 0, Math.PI / 2]}>
-          <cylinderGeometry args={[7.5, 7.5, 185, 32]} />
-          <meshStandardMaterial color="#e2e8f0" metalness={0.9} roughness={0.16} />
-        </mesh>
-
-        {/* Front Fan (Turbofan) or Intake Cone */}
-        <mesh position={[-84, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <coneGeometry args={[12, 22, 28]} />
-          <meshStandardMaterial color="#1e293b" metalness={0.8} roughness={0.25} />
-        </mesh>
-
-        {isTurbofan && (
-          <group position={[-68, 0, 0]}>
-            {Array.from({ length: 16 }, (_, i) => {
-              const ang = (i / 16) * Math.PI * 2;
-              return (
-                <mesh
-                  key={i}
-                  position={[0, Math.cos(ang) * 24, Math.sin(ang) * 24]}
-                  rotation={[ang + 0.35, 0.3, 0]}
-                >
-                  <boxGeometry args={[4.5, 30, 1.4]} />
-                  <meshStandardMaterial color="#94a3b8" metalness={0.85} roughness={0.2} />
-                </mesh>
-              );
-            })}
-          </group>
-        )}
-
-        {/* Multi-stage Axial Compressor Discs */}
-        {[-44, -30, -16, -3].map((x, stageIdx) => {
-          const r = 24 - stageIdx * 2;
-          return (
-            <group key={x} position={[x, 0, 0]}>
-              <mesh rotation={[0, 0, Math.PI / 2]}>
-                <cylinderGeometry args={[r * 0.55, r * 0.55, 4, 24]} />
-                <meshStandardMaterial color="#cbd5e1" metalness={0.8} roughness={0.25} />
-              </mesh>
-              {Array.from({ length: 14 }, (_, bi) => {
-                const ang = (bi / 14) * Math.PI * 2;
-                return (
-                  <mesh
-                    key={bi}
-                    position={[0, Math.cos(ang) * r * 0.78, Math.sin(ang) * r * 0.78]}
-                    rotation={[ang, 0.28, 0]}
-                  >
-                    <boxGeometry args={[3, r * 0.5, 1.1]} />
-                    <meshStandardMaterial color="#64748b" metalness={0.85} roughness={0.25} />
-                  </mesh>
-                );
-              })}
-            </group>
-          );
-        })}
-
-        {/* High-Pressure & Power Turbine Discs */}
-        {[42, 58].map((x, ti) => (
-          <group key={x} position={[x, 0, 0]}>
-            <mesh rotation={[0, 0, Math.PI / 2]}>
-              <cylinderGeometry args={[16 + ti * 2, 16 + ti * 2, 4.5, 24]} />
-              <meshStandardMaterial color="#b45309" metalness={0.75} roughness={0.3} />
-            </mesh>
-            {Array.from({ length: 16 }, (_, bi) => {
-              const ang = (bi / 16) * Math.PI * 2;
-              const rr = 22 + ti * 2.5;
-              return (
-                <mesh
-                  key={bi}
-                  position={[0, Math.cos(ang) * rr, Math.sin(ang) * rr]}
-                  rotation={[ang, -0.32, 0]}
-                >
-                  <boxGeometry args={[3.2, 11, 1.1]} />
-                  <meshStandardMaterial color="#d97706" metalness={0.8} roughness={0.28} />
-                </mesh>
-              );
-            })}
-          </group>
-        ))}
-
-        {/* Turboshaft Reduction Output Gear Flange */}
-        {isTurboshaft && (
-          <mesh position={[86, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-            <cylinderGeometry args={[22, 22, 8, 28]} />
-            <meshStandardMaterial color="#0f766e" metalness={0.8} roughness={0.22} />
-          </mesh>
-        )}
-      </group>
-
-      {/* Highlighted Main Bearing Support Stations (#1 Front Thrust & #2 Rear Roller) */}
-      {[-54, 30].map((bx, idx) => (
-        <mesh key={bx} position={[bx, 0, 0]} rotation={[0, 0, Math.PI / 2]}>
-          <torusGeometry args={[12.5, 2.6, 16, 32]} />
-          <meshStandardMaterial
-            color={idx === 0 ? '#0ea5e9' : '#10b981'}
-            emissive={idx === 0 ? '#0284c7' : '#059669'}
-            emissiveIntensity={0.55}
-          />
-        </mesh>
-      ))}
-
-      {/* Force Vectors */}
-      <ForceArrow3D
-        origin={[-54, 42, 0]}
-        dir={[0, -1, 0]}
-        length={24}
-        color="#0284c7"
-        label={
-          showLabels
-            ? `径向载荷 Fr = ${isTurboshaft ? '22.0' : isTurbofan ? '18.5' : '14.0'} kN`
-            : undefined
-        }
-      />
-      <ForceArrow3D
-        origin={[-88, 16, 0]}
-        dir={[1, 0, 0]}
-        length={30}
-        color="#dc2626"
-        label={
-          showLabels
-            ? `气动轴向推力 Fa = ${isTurbofan ? '24.0' : isTurboshaft ? '15.0' : '19.5'} kN`
-            : undefined
-        }
-      />
-
-      {showLabels && (
-        <>
-          <CalloutTag
-            position={[-54, -22, 0]}
-            text="#1 主推力支承轴承位 (选型目标)"
-            tone="accent"
-          />
-          <CalloutTag position={[18, 30, 0]} text="环形高温燃烧室" />
-          <CalloutTag
-            position={[56, -26, 0]}
-            text={isTurboshaft ? '动力涡轮与减速输出端' : '高压涡轮转子支点'}
-          />
-        </>
-      )}
+    <group rotation={[0.18, -0.55, 0]} scale={[0.76, 0.76, 0.76]}>
+      <primitive object={cloned} />
     </group>
   );
 }
 
 /* ============================================================================
- * STEP 1: 3 Rolling Bearing Anatomies + Exploded View + Contact Angle Cone
+ * STEP 1: OpenCASCADE 8.0 B-rep ISO Rolling Bearings (6206 / 7206AC / 30206)
  * ==========================================================================*/
-export function BearingAnatomy3D({
+function OcctBearing3D({
   bearingKind,
   isExploded,
   isCutaway,
   isSpinning,
-  showLabels,
+  rootRotation = [0.32, -0.52, 0],
+  scale = 1.45,
 }: {
   bearingKind: Stage1DesignEvaluation['selection']['bearingKind'];
   isExploded: boolean;
   isCutaway: boolean;
   isSpinning: boolean;
-  showLabels: boolean;
+  rootRotation?: [number, number, number];
+  scale?: number;
 }) {
-  const innerGroupRef = useRef<THREE.Group>(null);
-  const rollingGroupRef = useRef<THREE.Group>(null);
+  const path = bearingGlbPath(bearingKind);
+  const gltf = useGLTF(path);
+  const cloned = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
+
+  const clipPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), []);
+
+  useEffect(() => {
+    const offsets: Record<string, number> = isExploded
+      ? {
+          outer_ring: 20,
+          cage: 7,
+          rolling_elements: -7,
+          inner_ring: -20,
+        }
+      : {
+          outer_ring: 0,
+          cage: 0,
+          rolling_elements: 0,
+          inner_ring: 0,
+        };
+
+    cloned.traverse((obj) => {
+      if (obj.name in offsets) {
+        obj.position.z = offsets[obj.name];
+      }
+      if (obj instanceof THREE.Mesh) {
+        const mat = (obj.material as THREE.MeshStandardMaterial).clone();
+        const partName = obj.name || obj.parent?.name || '';
+        const applyClip = isCutaway && (partName === 'outer_ring' || partName === 'cage');
+        mat.clippingPlanes = applyClip ? [clipPlane] : [];
+        mat.side = applyClip ? THREE.DoubleSide : THREE.FrontSide;
+        mat.needsUpdate = true;
+        obj.material = mat;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+      }
+    });
+  }, [cloned, isExploded, isCutaway, clipPlane]);
 
   useFrame((_, dt) => {
     if (!isSpinning) return;
-    if (innerGroupRef.current) innerGroupRef.current.rotation.z += dt * 1.6;
-    if (rollingGroupRef.current) rollingGroupRef.current.rotation.z += dt * 0.72;
+    const inner = cloned.getObjectByName('inner_ring');
+    const rollers = cloned.getObjectByName('rolling_elements');
+    const cage = cloned.getObjectByName('cage');
+    if (inner) inner.rotation.z += dt * 1.4;
+    if (rollers) rollers.rotation.z += dt * 0.6;
+    if (cage) cage.rotation.z += dt * 0.6;
   });
 
-  const arc = isCutaway ? Math.PI * 1.55 : Math.PI * 2;
-  const explodeZ = isExploded ? 34 : 0;
-
-  const outerProfile = useMemo(() => {
-    if (bearingKind === 'tapered_roller') {
-      return [
-        new THREE.Vector2(37, -10),
-        new THREE.Vector2(43.2, -10),
-        new THREE.Vector2(44, -9.2),
-        new THREE.Vector2(44, 9.2),
-        new THREE.Vector2(43.2, 10),
-        new THREE.Vector2(33, 10),
-        new THREE.Vector2(37, -10),
-      ];
-    }
-    if (bearingKind === 'angular_contact') {
-      return [
-        new THREE.Vector2(36.5, -10),
-        new THREE.Vector2(43.2, -10),
-        new THREE.Vector2(44, -9.2),
-        new THREE.Vector2(44, 9.2),
-        new THREE.Vector2(43.2, 10),
-        new THREE.Vector2(33.2, 10),
-        new THREE.Vector2(33.2, 3),
-        new THREE.Vector2(36.5, -4),
-        new THREE.Vector2(36.5, -10),
-      ];
-    }
-    return [
-      new THREE.Vector2(34.5, -10),
-      new THREE.Vector2(43.2, -10),
-      new THREE.Vector2(44, -9.2),
-      new THREE.Vector2(44, 9.2),
-      new THREE.Vector2(43.2, 10),
-      new THREE.Vector2(34.5, 10),
-      new THREE.Vector2(34.5, 4),
-      new THREE.Vector2(36.8, 0),
-      new THREE.Vector2(34.5, -4),
-      new THREE.Vector2(34.5, -10),
-    ];
-  }, [bearingKind]);
-
-  const innerProfile = useMemo(() => {
-    if (bearingKind === 'tapered_roller') {
-      return [
-        new THREE.Vector2(18, -11),
-        new THREE.Vector2(28.5, -11),
-        new THREE.Vector2(24.5, 9),
-        new THREE.Vector2(27, 9),
-        new THREE.Vector2(27, 11),
-        new THREE.Vector2(18.8, 11),
-        new THREE.Vector2(18, 10.2),
-        new THREE.Vector2(18, -11),
-      ];
-    }
-    if (bearingKind === 'angular_contact') {
-      return [
-        new THREE.Vector2(18, -10),
-        new THREE.Vector2(27.5, -10),
-        new THREE.Vector2(27.5, -3),
-        new THREE.Vector2(24.2, 4),
-        new THREE.Vector2(24.2, 10),
-        new THREE.Vector2(18.8, 10),
-        new THREE.Vector2(18, 9.2),
-        new THREE.Vector2(18, -10),
-      ];
-    }
-    return [
-      new THREE.Vector2(18, -10),
-      new THREE.Vector2(26.5, -10),
-      new THREE.Vector2(26.5, -4),
-      new THREE.Vector2(24.2, 0),
-      new THREE.Vector2(26.5, 4),
-      new THREE.Vector2(26.5, 10),
-      new THREE.Vector2(18.8, 10),
-      new THREE.Vector2(18, 9.2),
-      new THREE.Vector2(18, -10),
-    ];
-  }, [bearingKind]);
-
-  const numRollers = bearingKind === 'tapered_roller' ? 12 : bearingKind === 'angular_contact' ? 11 : 9;
-  const pitchR = 30.5;
-
   return (
-    <group rotation={[0.25, -0.45, 0]}>
-      {/* 1. Outer Ring */}
-      <group position={[0, 0, explodeZ]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <latheGeometry args={[outerProfile, 56, 0, arc]} />
-          <meshStandardMaterial
-            color="#cbd5e1"
-            metalness={0.88}
-            roughness={0.16}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
-        {showLabels && (
-          <CalloutTag
-            position={[0, 48, 0]}
-            text={
-              bearingKind === 'angular_contact'
-                ? '非对称锁口外圈 (7006AC)'
-                : bearingKind === 'tapered_roller'
-                  ? '可分离锥形外圈 (Cup)'
-                  : '深沟球轴承外圈 (6206)'
-            }
-          />
-        )}
-      </group>
-
-      {/* 2. Rolling Elements + Cage */}
-      <group ref={rollingGroupRef}>
-        {Array.from({ length: numRollers }, (_, i) => {
-          const ang = (i / numRollers) * Math.PI * 2;
-          if (isCutaway && ang > arc) return null;
-          const x = Math.cos(ang) * pitchR;
-          const y = Math.sin(ang) * pitchR;
-
-          if (bearingKind === 'tapered_roller') {
-            return (
-              <group key={i} position={[x, y, 0]} rotation={[0, 0, ang - Math.PI / 2]}>
-                <mesh rotation={[0.18, 0, 0]}>
-                  <cylinderGeometry args={[3.9, 4.9, 14.5, 24]} />
-                  <meshStandardMaterial color="#f8fafc" metalness={0.95} roughness={0.08} />
-                </mesh>
-              </group>
-            );
-          }
-
-          return (
-            <mesh key={i} position={[x, y, 0]}>
-              <sphereGeometry args={[5.6, 28, 28]} />
-              <meshStandardMaterial color="#f8fafc" metalness={0.95} roughness={0.08} />
-            </mesh>
-          );
-        })}
-
-        {/* Cage */}
-        <mesh position={[0, 0, isExploded ? 15 : 0]}>
-          <torusGeometry args={[pitchR, 1.8, 12, 48, arc]} />
-          <meshStandardMaterial
-            color={bearingKind === 'angular_contact' ? '#d97706' : '#94a3b8'}
-            metalness={0.7}
-            roughness={0.3}
-          />
-        </mesh>
-      </group>
-
-      {/* 3. Inner Ring */}
-      <group ref={innerGroupRef} position={[0, 0, -explodeZ]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <latheGeometry args={[innerProfile, 56, 0, arc]} />
-          <meshStandardMaterial
-            color="#e2e8f0"
-            metalness={0.88}
-            roughness={0.18}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
-      </group>
-
-      {/* 4. Contact-Angle Load Transmission Lines (α = 0° vs 25° vs Tapered) */}
-      {!isExploded && (
-        <group>
-          {bearingKind === 'angular_contact' && (
-            <>
-              <Line
-                points={[
-                  [0, 19, -9],
-                  [0, 42, 11],
-                ]}
-                color="#dc2626"
-                lineWidth={3}
-              />
-              <Line
-                points={[
-                  [0, 18, 0],
-                  [0, 44, 0],
-                ]}
-                color="#64748b"
-                lineWidth={1.4}
-                dashed
-                dashSize={2}
-                gapSize={1.5}
-              />
-              {showLabels && (
-                <CalloutTag
-                  position={[0, 38, 18]}
-                  text="接触角 α = 25° (同时承受 Fr + Fa)"
-                  tone="danger"
-                />
-              )}
-            </>
-          )}
-          {bearingKind === 'deep_groove' && (
-            <>
-              <Line
-                points={[
-                  [0, 16, 0],
-                  [0, 46, 0],
-                ]}
-                color="#0284c7"
-                lineWidth={2.8}
-              />
-              {showLabels && (
-                <CalloutTag
-                  position={[0, 35, 16]}
-                  text="接触角 α = 0° (纯径向传力线)"
-                  tone="accent"
-                />
-              )}
-            </>
-          )}
-          {bearingKind === 'tapered_roller' && (
-            <>
-              <Line
-                points={[
-                  [0, 20, -6],
-                  [0, 43, 8],
-                ]}
-                color="#d97706"
-                lineWidth={2.8}
-              />
-              {showLabels && (
-                <CalloutTag
-                  position={[0, 36, 18]}
-                  text="圆锥线接触 (重载高刚度 · 高速生热大)"
-                  tone="accent"
-                />
-              )}
-            </>
-          )}
-        </group>
-      )}
-
-      {showLabels && (
-        <>
-          <CalloutTag
-            position={[pitchR + 6, 0, 0]}
-            text={
-              bearingKind === 'tapered_roller'
-                ? `圆锥滚子 ×${numRollers}`
-                : `高精合金钢球 ×${numRollers}`
-            }
-          />
-          <CalloutTag position={[0, -24, -explodeZ]} text="轴承内圈 (配合轴颈 Ø30)" tone="accent" />
-          <CalloutTag
-            position={[-pitchR - 8, -10, isExploded ? 15 : 0]}
-            text={bearingKind === 'angular_contact' ? '黄铜实体保持架' : '冲压保持架'}
-          />
-        </>
-      )}
+    <group rotation={rootRotation} scale={[scale, scale, scale]}>
+      <primitive object={cloned} />
     </group>
   );
 }
 
 /* ============================================================================
- * STEP 2: Shaft-Bearing Fit Press-Assembly & Loose-Fit Creep Simulation
+ * STEP 2: Coaxial OpenCASCADE Ø30 Stepped Shaft + KM6 Locknut + ISO Bearing
  * ==========================================================================*/
-function FitAssembly3D({
+function OcctFitAssembly3D({
   evaluation,
   isExploded,
   isCutaway,
   isSpinning,
-  showLabels,
 }: {
   evaluation: Stage1DesignEvaluation;
   isExploded: boolean;
   isCutaway: boolean;
   isSpinning: boolean;
-  showLabels: boolean;
 }) {
-  const shaftRef = useRef<THREE.Group>(null);
-  const ringRef = useRef<THREE.Group>(null);
+  const shaftGltf = useGLTF(GLB_PATHS.steppedShaftKm6);
+  const bearingGltf = useGLTF(bearingGlbPath(evaluation.selection.bearingKind));
 
-  const fitVerdict = evaluation.bearingFitSim.fitVerdict;
-  const isLooseCreep = fitVerdict === 'too_loose_creep';
-  const interfaceColor =
-    fitVerdict === 'optimal'
-      ? '#10b981'
-      : fitVerdict === 'marginal'
-        ? '#f59e0b'
-        : '#ef4444';
+  const shaftScene = useMemo(() => shaftGltf.scene.clone(true), [shaftGltf.scene]);
+  const bearingScene = useMemo(() => bearingGltf.scene.clone(true), [bearingGltf.scene]);
+  const shaftGroupRef = useRef<THREE.Group>(null);
 
-  useFrame((state, dt) => {
-    if (!isSpinning) return;
-    if (shaftRef.current) {
-      shaftRef.current.rotation.z += dt * 2.2;
-    }
-    if (ringRef.current) {
-      // If loose fit (g6/h7), inner ring slips/lags behind shaft and wobbles eccentrically!
-      ringRef.current.rotation.z += dt * (isLooseCreep ? 1.15 : 2.2);
-      if (isLooseCreep && !isExploded) {
-        const t = state.clock.elapsedTime * 9;
-        ringRef.current.position.x = Math.cos(t) * 1.1;
-        ringRef.current.position.y = Math.sin(t) * 1.1;
-      } else {
-        ringRef.current.position.x = 0;
-        ringRef.current.position.y = 0;
+  const clipPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), []);
+  const fitSym = evaluation.selection.shaftToleranceSymbol;
+  const isClearanceFit = fitSym.startsWith('g') || fitSym.startsWith('f') || fitSym.startsWith('h');
+  const isInterferenceFit = fitSym.startsWith('k') || fitSym.startsWith('m') || fitSym.startsWith('n');
+
+  useEffect(() => {
+    const nutOffset = isExploded ? 26 : 0;
+    const washerOffset = isExploded ? 15 : 0;
+    const shaftOffset = isExploded ? -18 : 0;
+
+    shaftScene.traverse((obj) => {
+      if (obj.name === 'km6_locknut') obj.position.z = nutOffset;
+      if (obj.name === 'mb6_washer') obj.position.z = washerOffset;
+      if (obj.name === 'stepped_shaft') obj.position.z = shaftOffset;
+      if (obj instanceof THREE.Mesh) {
+        obj.castShadow = true;
+        obj.receiveShadow = true;
       }
-    }
+    });
+
+    bearingScene.traverse((obj) => {
+      if (obj instanceof THREE.Mesh) {
+        const mat = (obj.material as THREE.MeshStandardMaterial).clone();
+        const partName = obj.name || obj.parent?.name || '';
+        const applyClip = isCutaway && (partName === 'outer_ring' || partName === 'cage');
+        mat.clippingPlanes = applyClip ? [clipPlane] : [];
+        mat.side = applyClip ? THREE.DoubleSide : THREE.FrontSide;
+        obj.material = mat;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+      }
+    });
+  }, [shaftScene, bearingScene, isExploded, isCutaway, clipPlane]);
+
+  const fitRingColor = isInterferenceFit ? '#10b981' : isClearanceFit ? '#f43f5e' : '#f59e0b';
+
+  useFrame((_, dt) => {
+    if (!isSpinning) return;
+    if (shaftGroupRef.current) shaftGroupRef.current.rotation.z += dt * 1.3;
+    const inner = bearingScene.getObjectByName('inner_ring');
+    const rollers = bearingScene.getObjectByName('rolling_elements');
+    const cage = bearingScene.getObjectByName('cage');
+    if (inner) inner.rotation.z += dt * (isClearanceFit ? 0.85 : 1.3);
+    if (rollers) rollers.rotation.z += dt * 0.55;
+    if (cage) cage.rotation.z += dt * 0.55;
   });
 
-  const arc = isCutaway ? Math.PI * 1.45 : Math.PI * 2;
-  const mountOffsetZ = isExploded ? 42 : 0;
-
   return (
-    <group rotation={[0.3, -0.55, 0]}>
-      {/* Ground Stepped Aerospace Journal Shaft */}
-      <group ref={shaftRef}>
-        {/* Rear Shoulder Ø38 */}
-        <mesh position={[0, 0, -28]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[24, 24, 22, 48]} />
-          <meshStandardMaterial color="#94a3b8" metalness={0.85} roughness={0.24} />
-        </mesh>
-        {/* Precision Ground Bearing Seat Ø30 */}
-        <mesh position={[0, 0, 0]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[18, 18, 36, 48]} />
-          <meshStandardMaterial color="#e2e8f0" metalness={0.92} roughness={0.12} />
-        </mesh>
-        {/* Front Thread/Extension Ø26 */}
-        <mesh position={[0, 0, 28]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[14.5, 14.5, 22, 40]} />
-          <meshStandardMaterial color="#cbd5e1" metalness={0.82} roughness={0.26} />
-        </mesh>
-        {/* Keyway Reference Marker on Shaft so Relative Creep Slip is Visually Obvious! */}
-        <mesh position={[0, 17.6, 6]}>
-          <boxGeometry args={[3.2, 1.5, 28]} />
-          <meshStandardMaterial color="#0284c7" />
-        </mesh>
+    <group rotation={[0.24, -0.68, 0]} scale={[1.28, 1.28, 1.28]}>
+      <group ref={shaftGroupRef}>
+        <primitive object={shaftScene} />
       </group>
-
-      {/* Contact Interface Stress / Fretting Glow Sleeve */}
-      <mesh position={[0, 0, 0]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry
-          args={[isLooseCreep ? 19.1 : 18.25, isLooseCreep ? 19.1 : 18.25, 22, 48, 1, true]}
-        />
+      <primitive object={bearingScene} />
+      {/* Tolerance-Zone Contact Indicator Ring at Z = +8.2 mm with Crisp 3D Label */}
+      <mesh position={[0, 0, isExploded ? 4 : 8.2]}>
+        <torusGeometry args={[15.05, 0.55, 16, 48]} />
         <meshStandardMaterial
-          color={interfaceColor}
-          emissive={interfaceColor}
-          emissiveIntensity={0.55}
-          transparent
-          opacity={0.55}
-          side={THREE.DoubleSide}
+          color={fitRingColor}
+          emissive={fitRingColor}
+          emissiveIntensity={0.75}
         />
       </mesh>
-
-      {/* Mating Cutaway Bearing Assembly */}
-      <group ref={ringRef} position={[0, 0, mountOffsetZ]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry
-            args={[
-              25.5,
-              25.5,
-              20,
-              48,
-              1,
-              false,
-              0,
-              arc,
-            ]}
-          />
-          <meshStandardMaterial color="#cbd5e1" metalness={0.86} roughness={0.2} />
-        </mesh>
-        {/* Reference Notch on Inner Ring */}
-        <mesh position={[0, 25.6, 0]}>
-          <boxGeometry args={[3.2, 2, 20.4]} />
-          <meshStandardMaterial color="#dc2626" />
-        </mesh>
-
-        {/* Balls & Cutaway Outer Ring */}
-        {Array.from({ length: 10 }, (_, i) => {
-          const ang = (i / 10) * Math.PI * 2;
-          if (isCutaway && ang > arc) return null;
-          return (
-            <mesh key={i} position={[Math.cos(ang) * 31, Math.sin(ang) * 31, 0]}>
-              <sphereGeometry args={[5, 24, 24]} />
-              <meshStandardMaterial color="#f8fafc" metalness={0.95} roughness={0.08} />
-            </mesh>
-          );
-        })}
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[41, 41, 20, 48, 1, true, 0, arc]} />
-          <meshStandardMaterial
-            color="#94a3b8"
-            metalness={0.85}
-            roughness={0.2}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
-      </group>
-
-      {isExploded && (
-        <ForceArrow3D
-          origin={[0, 0, 38]}
-          dir={[0, 0, -1]}
-          length={20}
-          color="#0284c7"
-          label={showLabels ? '热装 / 轴向压装方向' : undefined}
-        />
-      )}
-
-      {showLabels && (
-        <>
-          <CalloutTag
-            position={[0, 46, mountOffsetZ]}
-            text={`轴颈 Ø30 ${evaluation.selection.shaftToleranceSymbol} 配 ${evaluation.selection.bearingClass} 级轴承`}
-            tone="accent"
-          />
-          <CalloutTag
-            position={[0, -32, 0]}
-            text={
-              isLooseCreep
-                ? `⚠ 松动间隙：内圈滞后打滑蠕动 (${evaluation.bearingFitSim.minInterferenceUm}~${evaluation.bearingFitSim.maxInterferenceUm} μm)`
-                : `有效过盈 [${evaluation.bearingFitSim.minInterferenceUm}, +${evaluation.bearingFitSim.maxInterferenceUm}] μm · ΔGr ≈ ${evaluation.bearingFitSim.estimatedClearanceLossUm} μm`
-            }
-            tone={isLooseCreep ? 'danger' : fitVerdict === 'optimal' ? 'success' : 'accent'}
-          />
-        </>
-      )}
+      <CalloutSprite3D
+        anchor={[0, 15.1, isExploded ? 4 : 8.2]}
+        labelPos={[18, 34, 14]}
+        text={`轴颈-内圈配合面 Ø${evaluation.selection.nominalShaftMm} ${fitSym}`}
+        tone={isInterferenceFit ? 'success' : isClearanceFit ? 'danger' : 'accent'}
+        scale={0.85}
+      />
     </group>
   );
 }
 
 /* ============================================================================
- * STEP 3: Parallel Flat Key (GB/T 1096) vs Involute Spline (GB/T 3478)
+ * STEP 3: OpenCASCADE GB/T 1096 Parallel Key vs GB/T 3478 16T Involute Spline
  * ==========================================================================*/
-function KeySpline3D({
+function OcctKeySpline3D({
   keyKind,
   isExploded,
-  isCutaway,
   isSpinning,
-  showLabels,
 }: {
   keyKind: Stage1DesignEvaluation['selection']['keyKind'];
   isExploded: boolean;
-  isCutaway: boolean;
   isSpinning: boolean;
-  showLabels: boolean;
 }) {
+  const gltf = useGLTF(keyKind === 'involute_spline' ? GLB_PATHS.splineConn : GLB_PATHS.keyConn);
+  const cloned = useMemo(() => gltf.scene.clone(true), [gltf.scene]);
   const groupRef = useRef<THREE.Group>(null);
+
+  useEffect(() => {
+    cloned.traverse((obj) => {
+      if (obj.name === 'hub' || obj.name === 'spline_hub') {
+        obj.position.z = isExploded ? 34 : 0;
+      }
+      if (obj.name === 'parallel_key') {
+        obj.position.y = isExploded ? 12 : 0;
+      }
+      if (obj instanceof THREE.Mesh) {
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+      }
+    });
+  }, [cloned, isExploded]);
+
   useFrame((_, dt) => {
     if (groupRef.current && isSpinning) {
       groupRef.current.rotation.z += dt * 1.1;
     }
   });
 
-  const splineShaftGeom = useMemo(
-    () => buildToothedWheelGeometry(12, 18.5, 3.6, 7.5, 58),
-    [],
-  );
-  const hubOffsetZ = isExploded ? 38 : 0;
-  const keyLiftY = isExploded ? 14 : 0;
-  const arc = isCutaway ? Math.PI * 1.4 : Math.PI * 2;
-
   return (
-    <group rotation={[0.32, -0.58, 0]}>
+    <group rotation={[0.28, -0.65, 0]} scale={[1.18, 1.18, 1.18]}>
       <group ref={groupRef}>
-        {keyKind === 'involute_spline' ? (
-          <>
-            {/* 12-Tooth External Involute Spline Shaft */}
-            <mesh geometry={splineShaftGeom}>
-              <meshStandardMaterial color="#e2e8f0" metalness={0.9} roughness={0.16} />
-            </mesh>
-            {/* 12 Uniform Emerald Tooth-Flank Load Highlights */}
-            {Array.from({ length: 12 }, (_, i) => {
-              const ang = (i / 12) * Math.PI * 2 + 0.13;
-              return (
-                <mesh
-                  key={i}
-                  position={[Math.cos(ang) * 19.2, Math.sin(ang) * 19.2, 0]}
-                  rotation={[0, 0, ang]}
-                >
-                  <boxGeometry args={[1.4, 0.9, 36]} />
-                  <meshStandardMaterial
-                    color="#10b981"
-                    emissive="#059669"
-                    emissiveIntensity={0.7}
-                  />
-                </mesh>
-              );
-            })}
-          </>
-        ) : (
-          <>
-            {/* Smooth Shaft + Milled Keyway Pocket */}
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[18, 18, 62, 48]} />
-              <meshStandardMaterial color="#cbd5e1" metalness={0.86} roughness={0.2} />
-            </mesh>
-            {/* Dark Milled Keyway Slot */}
-            <mesh position={[0, 16.5, 0]}>
-              <boxGeometry args={[8.2, 4.2, 40]} />
-              <meshStandardMaterial color="#1e293b" metalness={0.5} roughness={0.6} />
-            </mesh>
-            {/* Round-Ended Parallel Flat Key (GB/T 1096) */}
-            <group position={[0, 18.2 + keyLiftY, 0]}>
-              <mesh>
-                <boxGeometry args={[8, 7, 36]} />
-                <meshStandardMaterial color="#f59e0b" metalness={0.78} roughness={0.25} />
-              </mesh>
-              {/* Single-Side Crushing Stress Strip */}
-              <mesh position={[4.2, 0, 0]}>
-                <boxGeometry args={[0.8, 6.6, 35]} />
-                <meshStandardMaterial
-                  color="#ef4444"
-                  emissive="#dc2626"
-                  emissiveIntensity={0.85}
-                />
-              </mesh>
-            </group>
-          </>
-        )}
-
-        {/* Mating Gear Hub Sleeve (Cutaway) */}
-        <group position={[0, 0, hubOffsetZ]}>
-          <mesh rotation={[Math.PI / 2, 0, 0]}>
-            <cylinderGeometry args={[32, 32, 34, 48, 1, false, 0, arc]} />
-            <meshStandardMaterial
-              color="#0f766e"
-              metalness={0.7}
-              roughness={0.3}
-              transparent
-              opacity={0.72}
-            />
-          </mesh>
-        </group>
+        <primitive object={cloned} />
       </group>
-
-      {showLabels &&
-        (keyKind === 'involute_spline' ? (
-          <>
-            <CalloutTag
-              position={[0, 38, hubOffsetZ]}
-              text="渐开线花键连接 GB/T 3478 (12齿×30°压力角)"
-              tone="success"
-            />
-            <CalloutTag
-              position={[24, -18, 0]}
-              text="360° 多齿均载传扭 + 齿侧自动定心"
-              tone="accent"
-            />
-          </>
-        ) : (
-          <>
-            <CalloutTag
-              position={[0, 34 + keyLiftY, 0]}
-              text="普通 A 型圆头平键 GB/T 1096"
-              tone="accent"
-            />
-            <CalloutTag
-              position={[22, 18, 0]}
-              text="单侧面受挤压传扭 · 键槽根部存在应力集中"
-              tone="danger"
-            />
-          </>
-        ))}
     </group>
   );
 }
 
 /* ============================================================================
- * STEP 4: Spur Gear (β=0°) vs Helical Gear (β=18°) Meshing Pair & Fa Vector
+ * STEP 4: OpenCASCADE ISO 53 Involute Spur & Helical (β=15°) Meshing Gear Pair
  * ==========================================================================*/
-function GearMesh3D({
+function OcctGearMesh3D({
   gearKind,
+  isExploded,
   isSpinning,
-  showLabels,
 }: {
   gearKind: Stage1DesignEvaluation['selection']['gearKind'];
+  isExploded: boolean;
   isSpinning: boolean;
-  showLabels: boolean;
 }) {
+  const isHelical = gearKind === 'helical_gear';
+  const pinionGltf = useGLTF(isHelical ? GLB_PATHS.helicalPinion : GLB_PATHS.spurPinion);
+  const wheelGltf = useGLTF(isHelical ? GLB_PATHS.helicalWheel : GLB_PATHS.spurWheel);
+
+  const pinionScene = useMemo(() => pinionGltf.scene.clone(true), [pinionGltf.scene]);
+  const wheelScene = useMemo(() => wheelGltf.scene.clone(true), [wheelGltf.scene]);
+
   const pinionRef = useRef<THREE.Group>(null);
   const wheelRef = useRef<THREE.Group>(null);
 
-  const z1 = 16;
-  const z2 = 24;
-  const r1 = 22;
-  const r2 = 33;
-  const slices = gearKind === 'helical_gear' ? 9 : 1;
-  const faceWidth = 22;
-  const sliceW = faceWidth / slices;
-
-  const pinionSliceGeom = useMemo(
-    () => buildToothedWheelGeometry(z1, r1, 4.4, 8, sliceW + 0.3),
-    [sliceW],
-  );
-  const wheelSliceGeom = useMemo(
-    () => buildToothedWheelGeometry(z2, r2, 4.4, 11, sliceW + 0.3),
-    [sliceW],
-  );
+  // Exact pitch center distance: a = m * (z1 + z2) / 2
+  const centerDist = isHelical ? 56.94 : 55.0;
+  const sep = isExploded ? 16 : 0;
 
   useFrame((_, dt) => {
     if (!isSpinning) return;
-    const w1 = dt * 1.4;
-    if (pinionRef.current) pinionRef.current.rotation.z += w1;
-    if (wheelRef.current) wheelRef.current.rotation.z -= w1 * (z1 / z2);
+    if (pinionRef.current && wheelRef.current) {
+      pinionRef.current.rotation.z += dt * 1.4;
+      wheelRef.current.rotation.z -= dt * 1.4 * (18 / 26);
+    }
   });
 
-  const isHelical = gearKind === 'helical_gear';
-
   return (
-    <group rotation={[0.35, -0.45, 0]}>
-      {/* Driving Pinion (Left: x = -r1) */}
-      <group position={[-r1, 0, 0]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[7.8, 7.8, 56, 32]} />
-          <meshStandardMaterial color="#94a3b8" metalness={0.85} roughness={0.2} />
-        </mesh>
+    <group rotation={[0.28, -0.38, 0]} scale={[0.92, 0.92, 0.92]}>
+      {/* Driving Pinion (z1 = 18) + Shaft */}
+      <group position={[-centerDist / 2 - sep / 2, 0, 0]}>
         <group ref={pinionRef}>
-          {Array.from({ length: slices }, (_, s) => {
-            const zPos = -faceWidth / 2 + (s + 0.5) * sliceW;
-            const twist = isHelical ? (zPos / faceWidth) * 0.32 : 0;
-            return (
-              <mesh
-                key={s}
-                geometry={pinionSliceGeom}
-                position={[0, 0, zPos]}
-                rotation={[0, 0, twist]}
-              >
-                <meshStandardMaterial color="#cbd5e1" metalness={0.88} roughness={0.18} />
-              </mesh>
-            );
-          })}
+          <primitive object={pinionScene} />
         </group>
-      </group>
-
-      {/* Driven Main Spindle Gear (Right: x = +r2) */}
-      <group position={[r2, 0, 0]}>
         <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[10.8, 10.8, 56, 32]} />
-          <meshStandardMaterial color="#94a3b8" metalness={0.85} roughness={0.2} />
+          <cylinderGeometry args={[9.8, 9.8, 56, 32]} />
+          <meshStandardMaterial color="#cbd5e1" metalness={0.92} roughness={0.18} />
         </mesh>
-        <group ref={wheelRef} rotation={[0, 0, Math.PI / z2]}>
-          {Array.from({ length: slices }, (_, s) => {
-            const zPos = -faceWidth / 2 + (s + 0.5) * sliceW;
-            const twist = isHelical ? -(zPos / faceWidth) * 0.32 * (z1 / z2) : 0;
-            return (
-              <mesh
-                key={s}
-                geometry={wheelSliceGeom}
-                position={[0, 0, zPos]}
-                rotation={[0, 0, twist]}
-              >
-                <meshStandardMaterial color="#0f766e" metalness={0.78} roughness={0.22} />
-              </mesh>
-            );
-          })}
-        </group>
       </group>
 
-      {/* Pitch Point Meshing Force Vectors (at x = 0, y = 0) */}
-      <ForceArrow3D
-        origin={[0, 0, 14]}
-        dir={[0, 1, 0]}
-        length={24}
-        color="#0284c7"
-        label={showLabels ? '圆周切向力 Ft' : undefined}
-      />
-      <ForceArrow3D
-        origin={[0, 0, 14]}
-        dir={[1, 0, 0]}
-        length={18}
-        color="#0ea5e9"
-        label={showLabels ? '径向分离力 Fr' : undefined}
-      />
-
-      {isHelical ? (
-        <ForceArrow3D
-          origin={[0, 0, 12]}
-          dir={[0, 0, 1]}
-          length={32}
-          color="#dc2626"
-          label={showLabels ? '附加轴向推力 Fa = Ft·tan18° (传至主轴承!)' : undefined}
-        />
-      ) : (
-        showLabels && (
-          <CalloutTag
-            position={[0, -32, 0]}
-            text="直齿圆柱齿轮 β = 0° · 无附加轴向力 (Fa = 0)"
-            tone="accent"
-          />
-        )
-      )}
+      {/* Driven Wheel (z2 = 26) + Main Shaft */}
+      <group position={[centerDist / 2 + sep / 2, 0, 0]}>
+        <group ref={wheelRef}>
+          <primitive object={wheelScene} />
+        </group>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[14.8, 14.8, 56, 32]} />
+          <meshStandardMaterial color="#cbd5e1" metalness={0.92} roughness={0.18} />
+        </mesh>
+      </group>
     </group>
   );
 }
 
 /* ============================================================================
- * STEP 5: Full Parametric 3D Spindle-Bearing-Key-Gear Final Assembly
+ * STEP 5: Final Coaxial Integrated Spindle + Bearing + Locknut + Gear Assembly
  * ==========================================================================*/
-function FinalSpindleAssembly3D({
+function OcctFinalAssembly3D({
   evaluation,
   isExploded,
   isCutaway,
   isSpinning,
-  showLabels,
 }: {
   evaluation: Stage1DesignEvaluation;
   isExploded: boolean;
   isCutaway: boolean;
   isSpinning: boolean;
-  showLabels: boolean;
 }) {
+  const shaftGltf = useGLTF(GLB_PATHS.steppedShaftKm6);
+  const bearingGltf = useGLTF(bearingGlbPath(evaluation.selection.bearingKind));
+  const gearGltf = useGLTF(
+    evaluation.selection.gearKind === 'helical_gear' ? GLB_PATHS.helicalWheel : GLB_PATHS.spurWheel,
+  );
+
+  const shaftScene = useMemo(() => shaftGltf.scene.clone(true), [shaftGltf.scene]);
+  const bearingScene = useMemo(() => bearingGltf.scene.clone(true), [bearingGltf.scene]);
+  const shaftGroupRef = useRef<THREE.Group>(null);
+  const gearScene = useMemo(() => gearGltf.scene.clone(true), [gearGltf.scene]);
+
   const rotorRef = useRef<THREE.Group>(null);
-  const { selection, bearingFitSim } = evaluation;
+  const clipPlane = useMemo(() => new THREE.Plane(new THREE.Vector3(-1, 0, 0), 0), []);
+
+  useEffect(() => {
+    shaftScene.traverse((obj) => {
+      if (obj.name === 'km6_locknut') obj.position.z = isExploded ? 26 : 0;
+      if (obj.name === 'mb6_washer') obj.position.z = isExploded ? 15 : 0;
+    });
+    bearingScene.traverse((obj) => {
+      if (obj instanceof THREE.Mesh) {
+        const mat = (obj.material as THREE.MeshStandardMaterial).clone();
+        const partName = obj.name || obj.parent?.name || '';
+        const applyClip = isCutaway && (partName === 'outer_ring' || partName === 'cage');
+        mat.clippingPlanes = applyClip ? [clipPlane] : [];
+        mat.side = applyClip ? THREE.DoubleSide : THREE.FrontSide;
+        obj.material = mat;
+      }
+    });
+  }, [shaftScene, bearingScene, isExploded, isCutaway, clipPlane]);
 
   useFrame((_, dt) => {
-    if (rotorRef.current && isSpinning) {
-      rotorRef.current.rotation.z += dt * 1.4;
-    }
+    if (!isSpinning) return;
+    if (rotorRef.current) rotorRef.current.rotation.z += dt * 1.15;
+    const inner = bearingScene.getObjectByName('inner_ring');
+    const rollers = bearingScene.getObjectByName('rolling_elements');
+    const cage = bearingScene.getObjectByName('cage');
+    if (inner) inner.rotation.z += dt * 1.15;
+    if (rollers) rollers.rotation.z += dt * 0.48;
+    if (cage) cage.rotation.z += dt * 0.48;
   });
 
-  const gearGeom = useMemo(
-    () => buildToothedWheelGeometry(22, 34, 4.5, 16.5, 18),
-    [],
-  );
-  const splineSectionGeom = useMemo(
-    () => buildToothedWheelGeometry(12, 16.2, 2.6, 6, 26),
-    [],
-  );
-
-  const exp = isExploded ? 1 : 0;
-  const arc = isCutaway ? Math.PI * 1.35 : Math.PI * 2;
-  const fitColor =
-    bearingFitSim.fitVerdict === 'optimal'
-      ? '#10b981'
-      : bearingFitSim.fitVerdict === 'marginal'
-        ? '#f59e0b'
-        : '#ef4444';
-
   return (
-    <group rotation={[0.28, -0.68, 0]}>
-      {/* Stationary Cutaway Bearing Housing Casing (Ø62 H7) */}
-      <group position={[0, 0, -18 - exp * 26]}>
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[38, 38, 46, 48, 1, true, 0, arc]} />
-          <meshStandardMaterial
-            color="#475569"
-            metalness={0.65}
-            roughness={0.32}
-            transparent
-            opacity={0.48}
-            side={THREE.DoubleSide}
-          />
-        </mesh>
-      </group>
-
-      {/* Rotating Stepped Main Spindle + Key/Spline + Gear */}
+    <group rotation={[0.24, -0.66, 0]} scale={[1.05, 1.05, 1.05]}>
+      {/* Rotating Spindle + Selected Driven Gear */}
       <group ref={rotorRef}>
-        {/* Main Stepped Spindle */}
-        <mesh rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[15, 15, 128, 48]} />
-          <meshStandardMaterial color="#e2e8f0" metalness={0.9} roughness={0.15} />
-        </mesh>
-        {/* Central Thrust Collar Shoulder */}
-        <mesh position={[0, 0, 8]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[20, 20, 8, 48]} />
-          <meshStandardMaterial color="#94a3b8" metalness={0.85} roughness={0.22} />
-        </mesh>
-
-        {/* Fit Interface Ring */}
-        <mesh position={[0, 0, -18]} rotation={[Math.PI / 2, 0, 0]}>
-          <cylinderGeometry args={[15.4, 15.4, 36, 40, 1, true]} />
-          <meshStandardMaterial
-            color={fitColor}
-            emissive={fitColor}
-            emissiveIntensity={0.5}
-            transparent
-            opacity={0.6}
-          />
-        </mesh>
-
-        {/* Paired Support Bearings (-28 & -8 along Z) */}
-        {[-28 - exp * 18, -8 - exp * 6].map((bz, idx) => (
-          <group key={idx} position={[0, 0, bz]}>
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[21, 21, 12, 40, 1, false, 0, arc]} />
-              <meshStandardMaterial color="#cbd5e1" metalness={0.88} roughness={0.18} />
-            </mesh>
-            {Array.from({ length: 10 }, (_, bi) => {
-              const ang = (bi / 10) * Math.PI * 2;
-              if (isCutaway && ang > arc) return null;
-              return (
-                <mesh key={bi} position={[Math.cos(ang) * 25.5, Math.sin(ang) * 25.5, 0]}>
-                  {selection.bearingKind === 'tapered_roller' ? (
-                    <cylinderGeometry args={[2.8, 3.5, 9, 16]} />
-                  ) : (
-                    <sphereGeometry args={[3.8, 20, 20]} />
-                  )}
-                  <meshStandardMaterial color="#f8fafc" metalness={0.95} roughness={0.08} />
-                </mesh>
-              );
-            })}
-            <mesh rotation={[Math.PI / 2, 0, 0]}>
-              <cylinderGeometry args={[31, 31, 12, 40, 1, true, 0, arc]} />
-              <meshStandardMaterial
-                color="#94a3b8"
-                metalness={0.85}
-                roughness={0.2}
-                side={THREE.DoubleSide}
-              />
-            </mesh>
-          </group>
-        ))}
-
-        {/* Torque Connection Section (z = +32) */}
-        {selection.keyKind === 'involute_spline' ? (
-          <mesh position={[0, 0, 32]} geometry={splineSectionGeom}>
-            <meshStandardMaterial color="#fcd34d" metalness={0.82} roughness={0.22} />
-          </mesh>
-        ) : (
-          <mesh position={[0, 15.8 + exp * 10, 32]}>
-            <boxGeometry args={[6, 5.5, 24]} />
-            <meshStandardMaterial color="#f59e0b" metalness={0.8} roughness={0.24} />
-          </mesh>
-        )}
-
-        {/* Mounted Transmission Gear (z = +32 + explode) */}
-        <group position={[0, 0, 32 + exp * 28]}>
-          <mesh
-            geometry={gearGeom}
-            rotation={[0, 0, selection.gearKind === 'helical_gear' ? 0.16 : 0]}
-          >
-            <meshStandardMaterial color="#0f766e" metalness={0.78} roughness={0.22} />
-          </mesh>
+        <primitive object={shaftScene} />
+        <group position={[0, 0, isExploded ? -44 : -26]}>
+          <primitive object={gearScene} />
         </group>
       </group>
 
-      {selection.gearKind === 'helical_gear' && (
-        <ForceArrow3D
-          origin={[0, 34, 42 + exp * 28]}
-          dir={[0, 0, -1]}
-          length={24}
-          color="#dc2626"
-          label={showLabels ? '斜齿轮轴向力 Fa → 轴承对平衡' : undefined}
-        />
-      )}
+      {/* Main Support Bearing (Z = 0) */}
+      <group position={[0, 0, isExploded ? 6 : 0]}>
+        <primitive object={bearingScene} />
+      </group>
 
-      {showLabels && (
-        <>
-          <CalloutTag
-            position={[0, 44, -18]}
-            text={`机匣座孔 Ø62 ${selection.housingToleranceSymbol} + ${selection.bearingClass} 级轴承对`}
-            tone="accent"
+      {/* Semi-Transparent Bearing Housing Block (Ø62 H7 Bore) */}
+      <group position={[0, 0, isExploded ? 6 : 0]}>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <cylinderGeometry args={[40, 40, 20, 48, 1, true]} />
+          <meshStandardMaterial
+            color="#475569"
+            metalness={0.75}
+            roughness={0.32}
+            transparent
+            opacity={isCutaway ? 0.2 : 0.45}
+            side={THREE.DoubleSide}
           />
-          <CalloutTag
-            position={[0, -28, -18]}
-            text={`轴颈 Ø30 ${selection.shaftToleranceSymbol} (过盈 ${bearingFitSim.minInterferenceUm}~+${bearingFitSim.maxInterferenceUm} μm)`}
-            tone={bearingFitSim.fitVerdict === 'optimal' ? 'success' : 'danger'}
-          />
-          <CalloutTag
-            position={[0, -42, 32 + exp * 28]}
-            text={`${selection.keyKind === 'involute_spline' ? '渐开线花键' : '普通平键'} + ${selection.gearKind === 'helical_gear' ? '斜齿圆柱齿轮' : '直齿圆柱齿轮'}`}
-          />
-        </>
-      )}
+        </mesh>
+        {/* Base Mounting Flange */}
+        <mesh position={[0, -39, 0]}>
+          <boxGeometry args={[96, 10, 28]} />
+          <meshStandardMaterial color="#334155" metalness={0.72} roughness={0.38} />
+        </mesh>
+      </group>
     </group>
   );
+}
+
+/* ============================================================================
+ * 2D Engineering Callout Legend (Zero DOM Portal / Zero Overlap)
+ * ==========================================================================*/
+interface CalloutBadge {
+  readonly label: string;
+  readonly tone: 'default' | 'accent' | 'danger' | 'success';
+}
+
+function getStepCallouts(
+  stepIndex: number,
+  evaluation: Stage1DesignEvaluation,
+): { sourceTag: string; badges: CalloutBadge[] } {
+  const { selection, bearingFitSim } = evaluation;
+  if (stepIndex === 0) {
+    if (selection.engineKind === 'piston') {
+      return {
+        sourceTag: 'OpenCASCADE 8.0 B-rep CAD · 5缸星形活塞航空发动机',
+        badges: [
+          { label: '星形气冷缸体 ×5', tone: 'default' },
+          { label: '周期爆发径向载荷 Fr = 9.5 kN', tone: 'accent' },
+          { label: '曲轴主支承位 (中低速径向主载)', tone: 'success' },
+        ],
+      };
+    }
+    return {
+      sourceTag: 'SolidWorks 40-Part CAD · GitHub 开源航发总成 (536k面)',
+      badges: [
+        { label: '#1 主推力轴承位 (蓝色高亮)', tone: 'accent' },
+        { label: '气动轴向推力 Fa = 24.0 kN', tone: 'danger' },
+        { label: '5级压气机 + 5级高温涡轮实装转子', tone: 'default' },
+      ],
+    };
+  }
+  if (stepIndex === 1) {
+    const map: Record<Stage1DesignEvaluation['selection']['bearingKind'], { tag: string; badges: CalloutBadge[] }> = {
+      deep_groove: {
+        tag: 'OpenCASCADE 8.0 B-rep CAD · GB/T 276 6206 深沟球轴承 (101k面)',
+        badges: [
+          { label: 'Ø30 × Ø62 × 16 mm · 9钢球', tone: 'default' },
+          { label: '真实圆弧滚道 + 冲压铆接保持架', tone: 'accent' },
+          { label: '接触角 α = 0° (径向主载)', tone: 'success' },
+        ],
+      },
+      angular_contact: {
+        tag: 'OpenCASCADE 8.0 B-rep CAD · GB/T 292 7206AC 角接触球轴承 (121k面)',
+        badges: [
+          { label: '接触角 α = 25° (高速复合载荷)', tone: 'danger' },
+          { label: '非对称高低推力挡边', tone: 'accent' },
+          { label: '实体黄铜窗式保持架 CuZn39Pb3', tone: 'success' },
+        ],
+      },
+      tapered_roller: {
+        tag: 'OpenCASCADE 8.0 B-rep CAD · GB/T 297 30206 圆锥滚子轴承 (34k面)',
+        badges: [
+          { label: '17圆锥滚子线接触 · 重载低速', tone: 'accent' },
+          { label: '内圈大/小挡边 + 可分离外圈', tone: 'default' },
+          { label: '半锥角 α = 13.5° 锥形窗式保持架', tone: 'success' },
+        ],
+      },
+    };
+    const info = map[selection.bearingKind];
+    return { sourceTag: info.tag, badges: info.badges };
+  }
+  if (stepIndex === 2) {
+    const sym = selection.shaftToleranceSymbol;
+    const isInterf = sym.startsWith('k') || sym.startsWith('m');
+    const isClear = sym.startsWith('g') || sym.startsWith('f') || sym.startsWith('h');
+    const fitLabel = isInterf
+      ? `轴颈 Ø${selection.nominalShaftMm} ${sym} 过盈配合 (防蠕动推荐)`
+      : isClear
+        ? `轴颈 Ø${selection.nominalShaftMm} ${sym} 间隙配合 (旋转内圈易打滑)`
+        : `轴颈 Ø${selection.nominalShaftMm} ${sym} 过渡配合`;
+    return {
+      sourceTag: 'OpenCASCADE 8.0 B-rep CAD · 1:1 mm 同轴装配 (零穿模)',
+      badges: [
+        {
+          label: fitLabel,
+          tone: isInterf ? 'success' : isClear ? 'danger' : 'accent',
+        },
+        { label: 'KM6 4槽锁紧圆螺母 + MB6 止动垫圈', tone: 'default' },
+        {
+          label: `有效过盈 [${bearingFitSim.minInterferenceUm.toFixed(1)}, ${bearingFitSim.maxInterferenceUm.toFixed(1)}] μm · ΔGr ≈ ${bearingFitSim.estimatedClearanceLossUm.toFixed(1)} μm`,
+          tone: 'accent',
+        },
+      ],
+    };
+  }
+  if (stepIndex === 3) {
+    return {
+      sourceTag:
+        selection.keyKind === 'involute_spline'
+          ? 'OpenCASCADE 8.0 B-rep CAD · GB/T 3478 16齿渐开线花键副'
+          : 'OpenCASCADE 8.0 B-rep CAD · GB/T 1096 A型普通平键副 (8×7×45)',
+      badges:
+        selection.keyKind === 'involute_spline'
+          ? [
+              { label: '16齿渐开线外花键轴 Ø30', tone: 'accent' },
+              { label: '配套拉削内花键轮毂 (多齿均载)', tone: 'success' },
+              { label: '高定心精度 · 适配航空高速重载', tone: 'default' },
+            ]
+          : [
+              { label: 'A型圆头普通平键 8×7×45 mm', tone: 'accent' },
+              { label: '轴端立铣圆头键槽 t1 = 4.0 mm', tone: 'default' },
+              { label: '轮毂拉削内键槽 t2 = 3.3 mm', tone: 'success' },
+            ],
+    };
+  }
+  if (stepIndex === 4) {
+    return {
+      sourceTag:
+        selection.gearKind === 'helical_gear'
+          ? 'OpenCASCADE 8.0 B-rep CAD · ISO 53 渐开线斜齿轮副 (β=15°)'
+          : 'OpenCASCADE 8.0 B-rep CAD · ISO 53 渐开线直齿轮副 (β=0°)',
+      badges: [
+        { label: `小齿轮 z1=18 · 大齿轮 z2=26 · m=2.5`, tone: 'default' },
+        {
+          label:
+            selection.gearKind === 'helical_gear'
+              ? '螺旋角 β=15° · 啮合平稳 + 产生轴向派生力'
+              : '直齿啮合 · 无轴向分力 · 高速噪声较大',
+          tone: selection.gearKind === 'helical_gear' ? 'danger' : 'accent',
+        },
+        { label: '大齿轮轻量化减重腹板 + 6减重孔', tone: 'success' },
+      ],
+    };
+  }
+  return {
+    sourceTag: 'OpenCASCADE 8.0 B-rep CAD · 航空主轴支承总成 1:1 联调',
+    badges: [
+      {
+        label: `设计综合评分 ${evaluation.scoreOutOf100}/100`,
+        tone: evaluation.scoreOutOf100 >= 85 ? 'success' : 'accent',
+      },
+      { label: '主轴 + 选定轴承 + KM6锁母 + 传动齿轮 + Ø62 H7机匣', tone: 'default' },
+    ],
+  };
 }
 
 export function DesignStageCanvas({
@@ -1341,89 +738,154 @@ export function DesignStageCanvas({
   isSpinning,
   showLabels,
 }: DesignStageCanvasProps) {
+  const cameraPos: [number, number, number] =
+    stepIndex === 0
+      ? [0, 34, 152]
+      : stepIndex === 4
+        ? [0, 28, 138]
+        : stepIndex === 5
+          ? [0, 32, 136]
+          : [0, 24, 118];
+
+  const { sourceTag, badges } = useMemo(
+    () => getStepCallouts(stepIndex, evaluation),
+    [stepIndex, evaluation],
+  );
+
   return (
-    <Canvas
-      shadows
-      dpr={[1, 2]}
-      camera={{ position: [0, 38, 138], fov: 38, near: 1, far: 1200 }}
-      gl={{ antialias: true }}
-    >
-      <color attach="background" args={['#f1f5f9']} />
-      <ambientLight intensity={0.75} />
-      <directionalLight position={[90, 130, 110]} intensity={1.35} castShadow />
-      <directionalLight position={[-80, -40, -70]} intensity={0.45} />
+    <div className="relative h-full w-full select-none">
+      <Canvas
+        shadows
+        dpr={[1, 2]}
+        gl={{ antialias: true, localClippingEnabled: true }}
+        camera={{ position: cameraPos, fov: 38, near: 0.5, far: 1500 }}
+        className="h-full w-full"
+      >
+        <color attach="background" args={['#eef3f8']} />
+        <ambientLight intensity={0.62} />
+        <directionalLight position={[90, 120, 110]} intensity={1.7} castShadow />
+        <directionalLight position={[-90, 60, -80]} intensity={0.78} color="#dbeafe" />
+        <directionalLight position={[0, -70, 50]} intensity={0.45} color="#f8fafc" />
 
-      <Suspense fallback={null}>
-        <Environment preset="city" />
+        {/* Local procedural studio softbox environment (zero external CDN dependency) */}
+        <Environment resolution={256} frames={1}>
+          <Lightformer
+            form="rect"
+            intensity={2.2}
+            position={[0, 12, 6]}
+            scale={[24, 14, 1]}
+            color="#ffffff"
+          />
+          <Lightformer
+            form="rect"
+            intensity={1.5}
+            position={[-14, 5, 4]}
+            rotation={[0, Math.PI / 2, 0]}
+            scale={[18, 10, 1]}
+            color="#dbeafe"
+          />
+          <Lightformer
+            form="rect"
+            intensity={1.3}
+            position={[14, 4, -4]}
+            rotation={[0, -Math.PI / 2, 0]}
+            scale={[18, 10, 1]}
+            color="#fef3c7"
+          />
+          <Lightformer
+            form="ring"
+            intensity={1.1}
+            position={[0, -10, 0]}
+            rotation={[-Math.PI / 2, 0, 0]}
+            scale={22}
+            color="#e2e8f0"
+          />
+        </Environment>
 
-        {stepIndex === 0 && (
-          <EngineSpindle3D
-            engineKind={evaluation.selection.engineKind}
-            isSpinning={isSpinning}
-            isCutaway={isCutaway}
-            showLabels={showLabels}
-          />
-        )}
-        {stepIndex === 1 && (
-          <BearingAnatomy3D
-            bearingKind={evaluation.selection.bearingKind}
-            isExploded={isExploded}
-            isCutaway={isCutaway}
-            isSpinning={isSpinning}
-            showLabels={showLabels}
-          />
-        )}
-        {stepIndex === 2 && (
-          <FitAssembly3D
-            evaluation={evaluation}
-            isExploded={isExploded}
-            isCutaway={isCutaway}
-            isSpinning={isSpinning}
-            showLabels={showLabels}
-          />
-        )}
-        {stepIndex === 3 && (
-          <KeySpline3D
-            keyKind={evaluation.selection.keyKind}
-            isExploded={isExploded}
-            isCutaway={isCutaway}
-            isSpinning={isSpinning}
-            showLabels={showLabels}
-          />
-        )}
-        {stepIndex === 4 && (
-          <GearMesh3D
-            gearKind={evaluation.selection.gearKind}
-            isSpinning={isSpinning}
-            showLabels={showLabels}
-          />
-        )}
-        {stepIndex === 5 && (
-          <FinalSpindleAssembly3D
-            evaluation={evaluation}
-            isExploded={isExploded}
-            isCutaway={isCutaway}
-            isSpinning={isSpinning}
-            showLabels={showLabels}
-          />
-        )}
+        <Suspense fallback={null}>
+          {stepIndex === 0 &&
+            (evaluation.selection.engineKind === 'piston' ? (
+              <RadialPistonEngine3D isSpinning={isSpinning} isExploded={isExploded} />
+            ) : (
+              <SolidWorksJetEngine3D
+                isSpinning={isSpinning}
+                isCutaway={isCutaway}
+                isExploded={isExploded}
+              />
+            ))}
+          {stepIndex === 1 && (
+            <OcctBearing3D
+              bearingKind={evaluation.selection.bearingKind}
+              isExploded={isExploded}
+              isCutaway={isCutaway}
+              isSpinning={isSpinning}
+            />
+          )}
+          {stepIndex === 2 && (
+            <OcctFitAssembly3D
+              evaluation={evaluation}
+              isExploded={isExploded}
+              isCutaway={isCutaway}
+              isSpinning={isSpinning}
+            />
+          )}
+          {stepIndex === 3 && (
+            <OcctKeySpline3D
+              keyKind={evaluation.selection.keyKind}
+              isExploded={isExploded}
+              isSpinning={isSpinning}
+            />
+          )}
+          {stepIndex === 4 && (
+            <OcctGearMesh3D
+              gearKind={evaluation.selection.gearKind}
+              isExploded={isExploded}
+              isSpinning={isSpinning}
+            />
+          )}
+          {stepIndex === 5 && (
+            <OcctFinalAssembly3D
+              evaluation={evaluation}
+              isExploded={isExploded}
+              isCutaway={isCutaway}
+              isSpinning={isSpinning}
+            />
+          )}
+        </Suspense>
 
-        <ContactShadows
-          position={[0, -54, 0]}
-          opacity={0.32}
-          scale={240}
-          blur={2.4}
-          far={90}
-        />
-      </Suspense>
+        <ContactShadows position={[0, -52, 0]} opacity={0.3} scale={220} blur={2.4} far={110} />
+        <OrbitControls makeDefault enableDamping dampingFactor={0.07} minDistance={45} maxDistance={320} />
+      </Canvas>
 
-      <OrbitControls
-        makeDefault
-        enableDamping
-        dampingFactor={0.08}
-        minDistance={55}
-        maxDistance={320}
-      />
-    </Canvas>
+      {/* Non-overlapping CAD Provenance & Engineering Callout HUD */}
+      {showLabels && (
+        <div className="pointer-events-none absolute inset-x-3 top-3 flex flex-col gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {badges.map((b) => {
+              const cls =
+                b.tone === 'danger'
+                  ? 'border-rose-300 bg-rose-950/88 text-rose-50'
+                  : b.tone === 'success'
+                    ? 'border-emerald-300 bg-emerald-950/88 text-emerald-50'
+                    : b.tone === 'accent'
+                      ? 'border-sky-300 bg-sky-950/88 text-sky-50'
+                      : 'border-slate-300/90 bg-white/92 text-slate-800';
+              return (
+                <span
+                  key={b.label}
+                  className={`rounded-md border px-2 py-0.5 text-[11px] font-semibold shadow-sm backdrop-blur-sm ${cls}`}
+                >
+                  {b.label}
+                </span>
+              );
+            })}
+          </div>
+          <div className="inline-flex w-fit items-center gap-1.5 rounded bg-slate-900/75 px-2 py-0.5 text-[10px] font-medium text-slate-200 backdrop-blur-sm">
+            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+            {sourceTag}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

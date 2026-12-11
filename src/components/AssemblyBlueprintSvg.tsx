@@ -7,7 +7,7 @@
  * aerospace engine spindle bearing-gear-key assembly, complete with:
  * - Standard 45° / -45° metallic cross-hatching per GB/T 4457.5
  * - Exact bearing schematic (Angular Contact DB α=25° / Deep Groove / Tapered Roller)
- * - Exact gear schematic (Helical β=18° with Fa vector / Spur gear)
+ * - Exact gear schematic (Helical β=15° with Fa vector / Spur gear)
  * - Exact shaft-hub torque connection (Involute Spline GB/T 3478 / Flat Key GB/T 1096)
  * - Live GB/T 1800.1 & GB/T 275 fit callouts, tolerance zone mini-diagram,
  *   GB/T 131 surface roughness symbols, GB/T 1182 runout datum frame, and title block.
@@ -47,7 +47,7 @@ export function AssemblyBlueprintSvg({
 
   const bearingCode =
     bearingKind === 'angular_contact'
-      ? `7006AC/DB (${bearingClass})`
+      ? `7206AC (${bearingClass})`
       : bearingKind === 'tapered_roller'
         ? `30206 (${bearingClass})`
         : `6206 (${bearingClass})`;
@@ -181,88 +181,75 @@ export function AssemblyBlueprintSvg({
       <rect x="110" y="116" width="25" height="32" fill="#e2e8f0" stroke="#0f172a" strokeWidth="1.2" />
       <rect x="325" y="116" width="25" height="32" fill="#e2e8f0" stroke="#0f172a" strokeWidth="1.2" />
 
-      {/* ================= 2. BEARING PAIR ASSEMBLY (x: 140..320, y: 126..218) ================= */}
+      {/* ================= 2. SINGLE-ROW BEARING + MB6 WASHER + KM6 LOCKNUT (MATCHES 3D CAD 1:1) ================= */}
       {bearingKind === 'angular_contact' && (
         <g>
-          {/* Left Bearing (DB Back-to-Back) */}
+          {/* Single-Row 7206AC Angular Contact Bearing (x: 148..252, y: 126..218) */}
           <path
-            d="M 142 126 L 222 126 L 222 152 L 200 152 Q 182 162 164 152 L 142 152 Z"
+            d="M 148 126 L 252 126 L 252 152 L 222 152 Q 200 162 178 152 L 148 144 Z"
             fill="url(#bp-hatch-ring)"
             stroke="#1e3a8a"
             strokeWidth="1.5"
           />
           <path
-            d="M 142 218 L 222 218 L 222 192 L 200 192 Q 182 182 164 192 L 142 192 Z"
+            d="M 148 218 L 252 218 L 252 200 L 222 192 Q 200 182 178 192 L 148 192 Z"
             fill="url(#bp-hatch-ring)"
             stroke="#1e3a8a"
             strokeWidth="1.5"
           />
-          <circle cx="182" cy="172" r="20" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
-          {/* Contact angle α=25° load line */}
-          <line x1="164" y1="136" x2="200" y2="208" stroke="#dc2626" strokeWidth="1.5" strokeDasharray="4 2" />
-
-          {/* Right Bearing (DB Back-to-Back) */}
-          <path
-            d="M 238 126 L 318 126 L 318 152 L 296 152 Q 278 162 260 152 L 238 152 Z"
-            fill="url(#bp-hatch-ring)"
-            stroke="#1e3a8a"
-            strokeWidth="1.5"
-          />
-          <path
-            d="M 238 218 L 318 218 L 318 192 L 296 192 Q 278 182 260 192 L 238 192 Z"
-            fill="url(#bp-hatch-ring)"
-            stroke="#1e3a8a"
-            strokeWidth="1.5"
-          />
-          <circle cx="278" cy="172" r="20" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
-          <line x1="296" y1="136" x2="260" y2="208" stroke="#dc2626" strokeWidth="1.5" strokeDasharray="4 2" />
-          <text x="230" y="143" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#dc2626" fontFamily="'SF Mono',monospace">
-            DB α=25°
+          <circle cx="200" cy="172" r="21" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="180" y1="134" x2="220" y2="210" stroke="#dc2626" strokeWidth="1.5" strokeDasharray="4 2" />
+          <text x="200" y="143" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#dc2626" fontFamily="'SF Mono',monospace">
+            7206AC α=25°
           </text>
         </g>
       )}
 
       {bearingKind === 'deep_groove' && (
         <g>
-          {[142, 238].map((bx) => (
-            <g key={bx}>
-              <path
-                d={`M ${bx} 126 L ${bx + 80} 126 L ${bx + 80} 150 L ${bx + 58} 150 Q ${bx + 40} 159 ${bx + 22} 150 L ${bx} 150 Z`}
-                fill="url(#bp-hatch-ring)"
-                stroke="#1e3a8a"
-                strokeWidth="1.5"
-              />
-              <path
-                d={`M ${bx} 218 L ${bx + 80} 218 L ${bx + 80} 194 L ${bx + 58} 194 Q ${bx + 40} 185 ${bx + 22} 194 L ${bx} 194 Z`}
-                fill="url(#bp-hatch-ring)"
-                stroke="#1e3a8a"
-                strokeWidth="1.5"
-              />
-              <circle cx={bx + 40} cy="172" r="21" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
-              <line x1={bx + 40} y1="138" x2={bx + 40} y2="206" stroke="#0284c7" strokeWidth="1.3" strokeDasharray="4 2" />
-            </g>
-          ))}
-          <text x="230" y="143" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0369a1" fontFamily="'SF Mono',monospace">
-            α=0° 径向
+          <path
+            d="M 148 126 L 252 126 L 252 150 L 222 150 Q 200 160 178 150 L 148 150 Z"
+            fill="url(#bp-hatch-ring)"
+            stroke="#1e3a8a"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M 148 218 L 252 218 L 252 194 L 222 194 Q 200 184 178 194 L 148 194 Z"
+            fill="url(#bp-hatch-ring)"
+            stroke="#1e3a8a"
+            strokeWidth="1.5"
+          />
+          <circle cx="200" cy="172" r="21" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
+          <line x1="200" y1="138" x2="200" y2="206" stroke="#0284c7" strokeWidth="1.3" strokeDasharray="4 2" />
+          <text x="200" y="143" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#0369a1" fontFamily="'SF Mono',monospace">
+            6206 α=0°
           </text>
         </g>
       )}
 
       {bearingKind === 'tapered_roller' && (
         <g>
-          {/* Left Tapered Roller */}
-          <polygon points="142,126 222,126 222,144 142,158" fill="url(#bp-hatch-ring)" stroke="#1e3a8a" strokeWidth="1.5" />
-          <polygon points="142,218 222,218 222,188 142,198" fill="url(#bp-hatch-ring)" stroke="#1e3a8a" strokeWidth="1.5" />
-          <polygon points="154,160 212,148 212,184 154,193" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
-          {/* Right Tapered Roller */}
-          <polygon points="238,126 318,126 318,158 238,144" fill="url(#bp-hatch-ring)" stroke="#1e3a8a" strokeWidth="1.5" />
-          <polygon points="238,218 318,218 318,198 238,188" fill="url(#bp-hatch-ring)" stroke="#1e3a8a" strokeWidth="1.5" />
-          <polygon points="248,148 306,160 306,193 248,184" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
-          <text x="230" y="143" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#b45309" fontFamily="'SF Mono',monospace">
-            线接触锥辊
+          <polygon points="148,126 252,126 252,144 148,158" fill="url(#bp-hatch-ring)" stroke="#1e3a8a" strokeWidth="1.5" />
+          <polygon points="148,218 252,218 252,188 148,198" fill="url(#bp-hatch-ring)" stroke="#1e3a8a" strokeWidth="1.5" />
+          <polygon points="164,160 236,148 236,184 164,193" fill="#f8fafc" stroke="#0f172a" strokeWidth="1.8" />
+          <text x="200" y="143" textAnchor="middle" fontSize="9.5" fontWeight="700" fill="#b45309" fontFamily="'SF Mono',monospace">
+            30206 锥辊
           </text>
         </g>
       )}
+
+      {/* MB6 Tab Lockwasher + KM6 4-Slot Locknut (x: 256..316, y: 174..218) */}
+      <rect x="256" y="182" width="10" height="36" fill="#e2e8f0" stroke="#0f172a" strokeWidth="1.3" />
+      <path
+        d="M 270 218 L 270 176 L 312 176 L 318 182 L 318 218 Z"
+        fill="url(#bp-hatch-housing)"
+        stroke="#0f172a"
+        strokeWidth="1.5"
+      />
+      <rect x="284" y="176" width="14" height="8" fill="#ffffff" stroke="#0f172a" strokeWidth="1.1" />
+      <text x="260" y="168" fontSize="8.8" fontWeight="700" fill="#334155" fontFamily="'SF Mono',monospace">
+        MB6+KM6
+      </text>
 
       {/* ================= 3. STEPPED AEROSPACE SPINDLE SHAFT (NON-SECTIONED UPPER/LOWER) ================= */}
       <path
@@ -296,8 +283,8 @@ export function AssemblyBlueprintSvg({
             <line x1="460" y1="117" x2="470" y2="131" stroke="#0f172a" strokeWidth="1.4" />
             {/* Axial Thrust Force Fa Vector */}
             <line x1="522" y1="124" x2="562" y2="124" stroke="#dc2626" strokeWidth="1.8" markerEnd="url(#bp-arr-red)" />
-            <text x="526" y="116" fontSize="9.5" fontWeight="700" fill="#dc2626" fontFamily="'SF Mono',monospace">
-              Fa=Ft·tanβ
+            <text x="518" y="114" fontSize="9.5" fontWeight="700" fill="#dc2626" fontFamily="'SF Mono',monospace">
+              Fa=Ft·tan15°
             </text>
           </g>
         ) : (

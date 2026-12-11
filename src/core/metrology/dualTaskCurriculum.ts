@@ -284,7 +284,7 @@ export const TASK1_DESIGN_STEPS: readonly CurriculumStepSpec[] = [
     promptQuestionZh: '1. 请选择主轴减速/附件传动圆柱齿轮类型',
     options: [
       { value: 'spur_gear', labelZh: '直齿圆柱齿轮 (螺旋角 β=0° · 无附加轴向力)', tagZh: '中低速简便传动' },
-      { value: 'helical_gear', labelZh: '斜齿圆柱齿轮 (螺旋角 β=18° · 渐进平稳啮合)', tagZh: '高速高重合度·伴轴向力Fa' },
+      { value: 'helical_gear', labelZh: '斜齿圆柱齿轮 (螺旋角 β=15° · 渐进平稳啮合)', tagZh: '高速高重合度·伴轴向力Fa' },
     ],
     rationales: [
       {

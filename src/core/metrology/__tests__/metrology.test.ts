@@ -1,24 +1,34 @@
 import { describe, expect, it } from 'vitest';
 import {
+  INITIAL_ASSEMBLY_STATE,
   INSTRUMENT_SPECS,
   PRESET_WORKPIECES,
   TASK1_DESIGN_STEPS,
   TASK2_DIAGNOSIS_STEPS,
   analyzePolarWaveform,
   calculateToleranceBand,
+  checkBearingMountAttempt,
   checkInstrumentCapability,
+  checkSequentialMountOrder,
   computeBearingFaultFrequencies,
+  computeBearingThermalExpansionUm,
   computeDialIndicatorKinematics,
   computeMicrometerKinematics,
   computeOverallCurriculumSummary,
   computeRoundnessSummary,
   decomposeScaleReading,
+  evaluate3DDefectPin,
   evaluateBearingDiagnosisAttempt,
   evaluateFit,
+  evaluateHiddenAssemblyPath,
   evaluateMeasurementTrial,
+  evaluateSpectrumCursorDiagnosis,
   evaluateStage1Design,
   evaluateStage2Progress,
+  evaluateTestBenchRun,
+  generateEnvelopeSpectrum,
   getBearingBoreTolerance,
+  projectPointOntoHiddenPath,
   resolveAssemblyBlueprintUrl,
   sampleDialIndicatorReadingMm,
   sampleRoughnessProfile,
@@ -563,5 +573,164 @@ describe('curriculumMission guided pipeline', () => {
     expect(freq900.bpfiHz).toBe(81.2);
     expect(freq900.twoBsfHz).toBe(70.7);
     expect(freq900.activeFaultChannel).toBe('BPFO');
+  });
+
+  it('enforces induction-heater shrink-fit expansion and physical 12,000 rpm test-bench fault modes', () => {
+    const evalOpt = evaluateStage1Design({
+      engineKind: 'turbofan',
+      bearingKind: 'angular_contact',
+      bearingClass: 'P5',
+      nominalShaftMm: 30,
+      shaftToleranceSymbol: 'k6',
+      housingToleranceSymbol: 'H7',
+      keyKind: 'involute_spline',
+      gearKind: 'helical_gear',
+      rationaleNote: '',
+    });
+
+    expect(computeBearingThermalExpansionUm(30, 110)).toBeCloseTo(31.05, 1);
+    expect(checkBearingMountAttempt(evalOpt, 20).allowed).toBe(false);
+    expect(checkBearingMountAttempt(evalOpt, 110).allowed).toBe(true);
+
+    const slipRun = evaluateTestBenchRun(evalOpt, {
+      ...INITIAL_ASSEMBLY_STATE,
+      bearingInstalled: true,
+      mb6Installed: true,
+      km6Installed: true,
+      km6TorqueNm: 35,
+      torqueKeyInstalled: false,
+      gearInstalled: true,
+    });
+    expect(slipRun.passed).toBe(false);
+    expect(slipRun.faultCode).toBe('GEAR_SLIP_NO_TORQUE');
+
+    const walkRun = evaluateTestBenchRun(evalOpt, {
+      ...INITIAL_ASSEMBLY_STATE,
+      bearingInstalled: true,
+      mb6Installed: true,
+      km6Installed: true,
+      km6TorqueNm: 5,
+      torqueKeyInstalled: true,
+      gearInstalled: true,
+    });
+    expect(walkRun.faultCode).toBe('AXIAL_WALKOUT');
+
+    const passRun = evaluateTestBenchRun(evalOpt, {
+      ...INITIAL_ASSEMBLY_STATE,
+      bearingTempC: 110,
+      bearingInstalled: true,
+      mb6Installed: true,
+      km6Installed: true,
+      km6TorqueNm: 35,
+      torqueKeyInstalled: true,
+      gearInstalled: true,
+    });
+    expect(passRun.passed).toBe(true);
+    expect(passRun.faultCode).toBe('PASS');
+    expect(passRun.targetRpm).toBe(12000);
+  });
+
+  it('models IEPE sensor placement SNR attenuation and evaluates FFT cursor peak diagnosis', () => {
+    const topSpec = generateEnvelopeSpectrum({
+      rpm: 900,
+      faultKind: 'pitting',
+      trueFaultSite: 'outer',
+      sensorMount: 'pedestal_top',
+      bncConnected: true,
+    });
+    const remoteSpec = generateEnvelopeSpectrum({
+      rpm: 900,
+      faultKind: 'pitting',
+      trueFaultSite: 'outer',
+      sensorMount: 'bed_remote',
+      bncConnected: true,
+    });
+    expect(topSpec.peakFreqHz).toBe(54); // 53.8 Hz BPFO bin
+    expect(topSpec.snrDb).toBeGreaterThan(remoteSpec.snrDb + 12);
+
+    const openCircuit = evaluateSpectrumCursorDiagnosis({
+      rpm: 900,
+      faultKind: 'pitting',
+      trueFaultSite: 'outer',
+      sensorMount: 'pedestal_top',
+      bncConnected: false,
+      cursorHz: 54,
+      studentFaultSite: 'outer',
+    });
+    expect(openCircuit.passed).toBe(false);
+    expect(openCircuit.scoreOutOf100).toBe(0);
+
+    const passDiag = evaluateSpectrumCursorDiagnosis({
+      rpm: 900,
+      faultKind: 'pitting',
+      trueFaultSite: 'outer',
+      sensorMount: 'pedestal_top',
+      bncConnected: true,
+      cursorHz: 54,
+      studentFaultSite: 'outer',
+    });
+    expect(passDiag.passed).toBe(true);
+    expect(passDiag.scoreOutOf100).toBe(100);
+    expect(passDiag.measuredOrderRatio).toBeCloseTo(3.6, 1);
+  });
+
+  it('enforces hidden front-coaxial assembly path, single-end order, and SKF 120°C limit', () => {
+    // Hidden path must pass through dead-ahead front entry [0, 0, +68] at t=0.48 before entering shaft
+    const midBearing = evaluateHiddenAssemblyPath('bearing', 0.48);
+    expect(midBearing.pos[0]).toBeCloseTo(0, 1);
+    expect(midBearing.pos[2]).toBeCloseTo(68, 1);
+    expect(midBearing.rotY).toBeCloseTo(0, 2);
+
+    const endGear = evaluateHiddenAssemblyPath('gear', 1.0);
+    expect(endGear.pos[0]).toBe(0);
+    expect(endGear.pos[2]).toBe(-26);
+    expect(projectPointOntoHiddenPath('gear', [0, 0, 10])).toBeGreaterThan(0.7);
+
+    // Single-end assembly order: bearing blocked until gear is installed; km6 blocked until mb6 installed
+    expect(checkSequentialMountOrder('bearing', INITIAL_ASSEMBLY_STATE).allowed).toBe(false);
+    expect(
+      checkSequentialMountOrder('bearing', { ...INITIAL_ASSEMBLY_STATE, gearInstalled: true }).allowed,
+    ).toBe(true);
+    expect(checkSequentialMountOrder('km6', { ...INITIAL_ASSEMBLY_STATE, bearingInstalled: true }).allowed).toBe(false);
+
+    // SKF >120°C overheat tempering failure
+    const evalOpt = evaluateStage1Design({
+      engineKind: 'turbofan',
+      bearingKind: 'angular_contact',
+      bearingClass: 'P5',
+      nominalShaftMm: 30,
+      shaftToleranceSymbol: 'k6',
+      housingToleranceSymbol: 'H7',
+      keyKind: 'involute_spline',
+      gearKind: 'helical_gear',
+      rationaleNote: '',
+    });
+    const overheatedRun = evaluateTestBenchRun(evalOpt, {
+      ...INITIAL_ASSEMBLY_STATE,
+      bearingTempC: 135,
+      bearingOverheated: true,
+      torqueKeyInstalled: true,
+      gearInstalled: true,
+      bearingInstalled: true,
+      mb6Installed: true,
+      km6Installed: true,
+      km6TorqueNm: 35,
+    });
+    expect(overheatedRun.passed).toBe(false);
+    expect(overheatedRun.faultCode).toBe('BEARING_OVERHEAT_TEMPERED');
+  });
+
+  it('evaluates 3D bearing defect laser-pinning hits and misses accurately', () => {
+    // Pitting spall at [0, -25.4, 0]
+    expect(evaluate3DDefectPin('pitting', [1.2, -24.5, 0.5]).hit).toBe(true);
+    expect(evaluate3DDefectPin('pitting', [0, 25.0, 0]).hit).toBe(false);
+
+    // Inner bore fretting wear at r=15.1
+    expect(evaluate3DDefectPin('wear', [15.0, 0, 2.0]).hit).toBe(true);
+    expect(evaluate3DDefectPin('wear', [30.5, 0, 0]).hit).toBe(false);
+
+    // Outer ring 3-lobe clamping distortion at r=31.0
+    expect(evaluate3DDefectPin('misalignment', [31.0, 0, 0]).hit).toBe(true);
+    expect(evaluate3DDefectPin('misalignment', [15.0, 0, 0]).hit).toBe(false);
   });
 });

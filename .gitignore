@@ -101,6 +101,10 @@ Desktop.ini
 # Cloned open-source reference repositories
 references/
 
+# Python cache
+__pycache__/
+*.pyc
+
 
 # Preview files
 .preview

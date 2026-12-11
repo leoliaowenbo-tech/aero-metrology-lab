@@ -18,13 +18,17 @@ import {
   PRESET_WORKPIECES,
   type BearingAccuracyClass,
   type BearingDiagnosisEvalResult,
+  type BearingFaultFrequencyResult,
+  type DefectPinEvalResult,
   type MeasurementAttemptRecord,
   type OverallCurriculumSummary,
   type PolarAnalysisResult,
   type PolarSamplePoint,
+  type SpectrumCursorDiagnosisResult,
   type Stage1DesignEvaluation,
   type Stage2SubtaskStatus,
   type StudentFaultDiagnosisChoice,
+  type TestBenchRunResult,
   type TrainingStageId,
 } from '@/core/metrology';
 import { AssemblyBlueprintSvg } from './AssemblyBlueprintSvg';
@@ -46,6 +50,10 @@ export interface Stage4DeliverableViewProps {
   readonly recShaftSymbol: string;
   readonly recBearingClass: BearingAccuracyClass;
   readonly summary: OverallCurriculumSummary;
+  readonly rigFreq?: BearingFaultFrequencyResult;
+  readonly testRunResult?: TestBenchRunResult | null;
+  readonly cursorDiagResult?: SpectrumCursorDiagnosisResult | null;
+  readonly defectPinResult?: DefectPinEvalResult | null;
   readonly onJumpToStage: (stage: TrainingStageId) => void;
 }
 
@@ -68,6 +76,10 @@ export function Stage4DeliverableView({
   recShaftSymbol,
   recBearingClass,
   summary,
+  rigFreq,
+  testRunResult,
+  cursorDiagResult,
+  defectPinResult,
   onJumpToStage,
 }: Stage4DeliverableViewProps) {
   const [studentName, setStudentName] = useState('航空制造工程实训生');
@@ -79,10 +91,10 @@ export function Stage4DeliverableView({
   const cond = ENGINE_CONDITIONS[stage1Eval.selection.engineKind];
   const bearingLabel =
     stage1Eval.selection.bearingKind === 'angular_contact'
-      ? '角接触球轴承 (7000AC)'
+      ? '角接触球轴承 (7206AC · Ø30×Ø62×16)'
       : stage1Eval.selection.bearingKind === 'tapered_roller'
-        ? '圆锥滚子轴承 (30200)'
-        : '深沟球轴承 (6200)';
+        ? '圆锥滚子轴承 (30206 · Ø30×Ø62×17.25)'
+        : '深沟球轴承 (6206 · Ø30×Ø62×16)';
   const gearLabel =
     stage1Eval.selection.gearKind === 'helical_gear'
       ? '斜齿圆柱齿轮'
@@ -158,6 +170,11 @@ export function Stage4DeliverableView({
       `- **总指示跳动 (TIR)**：${(polarAnalysis.tirMm * 1000).toFixed(1)} μm  |  **最小二乘去偏心圆度误差 (RONt)**：${(polarAnalysis.estimatedFormRontMm * 1000).toFixed(1)} μm`,
       `- **傅里叶谐波分量**：C1 偏心 = ${polarAnalysis.harmonicsUm.c1EccentricityUm} μm，C2 椭圆 = ${polarAnalysis.harmonicsUm.c2OvalityUm} μm，C3 三棱圆 = ${polarAnalysis.harmonicsUm.c3TrilobeUm} μm，最大负向剥落凹坑脉冲 = ${(polarAnalysis.maxNegativeSpikeMm * 1000).toFixed(1)} μm`,
       `- **学生失效机理结论**：${FAULT_CHOICE_LABEL[faultChoice]}`,
+      ...(rigFreq
+        ? [
+            `- **6205 轴承故障试验台特征频率验证（${rigFreq.rpm} rpm · fr=${rigFreq.shaftFreqHz} Hz）**：FTF = ${rigFreq.ftfHz.toFixed(1)} Hz，**BPFO = ${rigFreq.bpfoHz.toFixed(1)} Hz**，BPFI = ${rigFreq.bpfiHz.toFixed(1)} Hz，2×BSF = ${rigFreq.twoBsfHz.toFixed(1)} Hz`,
+          ]
+        : []),
       `- **拟定修复轴颈配合方案**：**Ø50 ${recShaftSymbol}** 配 **${recBearingClass}** 级精密轴承`,
       ...(stage3Eval
         ? [
@@ -581,6 +598,37 @@ export function Stage4DeliverableView({
                   Ø50 {recShaftSymbol} + {recBearingClass} 级航空轴承
                 </div>
               </div>
+              {rigFreq && (
+                <div className="rounded-lg border border-orange-200 bg-orange-50/70 p-3">
+                  <div className="flex items-center justify-between font-bold text-orange-950">
+                    <span>6205 轴承故障试验台频谱验证</span>
+                    <span className="font-mono text-orange-700">{rigFreq.rpm} rpm (fr={rigFreq.shaftFreqHz} Hz)</span>
+                  </div>
+                  <div className="mt-1.5 grid grid-cols-2 gap-1.5 font-mono text-[11px] text-slate-800">
+                    <div>FTF 保持架: {rigFreq.ftfHz.toFixed(1)} Hz</div>
+                    <div className="font-bold text-orange-700">BPFO 外圈: {rigFreq.bpfoHz.toFixed(1)} Hz</div>
+                    <div>BPFI 内圈: {rigFreq.bpfiHz.toFixed(1)} Hz</div>
+                    <div>2×BSF 滚珠: {rigFreq.twoBsfHz.toFixed(1)} Hz</div>
+                  </div>
+                </div>
+              )}
+              {(testRunResult || defectPinResult || cursorDiagResult) && (
+                <div className="space-y-1 rounded-lg border border-sky-200 bg-sky-50/70 p-3 text-[11px] text-slate-800">
+                  <div className="font-bold text-sky-950">三维动手实操验收记录</div>
+                  <div>
+                    • 任务一 3D 拖拽装配与 12,000 rpm 试车：
+                    <strong>{testRunResult ? testRunResult.headlineZh : '待试车'}</strong>
+                  </div>
+                  <div>
+                    • 任务二 3D 激光缺陷标点定位：
+                    <strong>{defectPinResult ? `${defectPinResult.headlineZh} (${defectPinResult.scoreOutOf100} 分)` : '待标点'}</strong>
+                  </div>
+                  <div>
+                    • 任务二 IEPE 传感器与 FFT 抓峰诊断：
+                    <strong>{cursorDiagResult ? cursorDiagResult.headlineZh : '待抓峰'}</strong>
+                  </div>
+                </div>
+              )}
               {stage3Eval ? (
                 <div className="space-y-1.5 rounded-lg border bg-white p-3">
                   <div className="flex items-center justify-between font-semibold text-slate-900">

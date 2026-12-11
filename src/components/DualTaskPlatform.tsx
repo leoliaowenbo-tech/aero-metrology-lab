@@ -1,8 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useMemo, useState } from 'react';
-import { withBasePath } from '@/lib/assetPath';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Eye,
   FileImage,
@@ -14,35 +13,51 @@ import {
   ZoomIn,
 } from 'lucide-react';
 import {
+  INITIAL_ASSEMBLY_STATE,
+  SENSOR_MOUNT_SPECS,
   TASK1_DESIGN_STEPS,
   TASK2_DIAGNOSIS_STEPS,
   analyzePolarWaveform,
   buildStage1SelectionFromSteps,
   computeBearingFaultFrequencies,
+  computeBearingThermalExpansionUm,
   computeOverallCurriculumSummary,
+  evaluate3DDefectPin,
   evaluateBearingDiagnosisAttempt,
+  evaluateSpectrumCursorDiagnosis,
   evaluateStage1Design,
   evaluateStage2Progress,
+  evaluateTestBenchRun,
+  generateEnvelopeSpectrum,
   mapTask2ToolChoiceToInstrument,
   sampleDialIndicatorReadingMm,
   PRESET_WORKPIECES,
   useMetrologyStore,
   type ActiveModuleKind,
+  type AssemblyPartId,
+  type AssemblyWorkbenchState,
   type BearingAccuracyClass,
+  type BearingFaultSite,
   type BearingStructureKind,
+  type DefectPinEvalResult,
   type EngineSpindleKind,
+  type SensorMountLocation,
+  type SpectrumCursorDiagnosisResult,
   type Task2FaultKind,
+  type TestBenchRunResult,
   type TorqueKeyKind,
   type TransmissionGearKind,
 } from '@/core/metrology';
 import { AssemblyBlueprintSvg } from './AssemblyBlueprintSvg';
+import { StepEngineeringBlueprintSvg } from './StepEngineeringBlueprintSvg';
+import { Task2BlueprintSvg } from './Task2BlueprintSvg';
 import {
   DecisionConsolePanel,
   DualTaskTopBar,
   TaskHallView,
 } from './DualTaskShell';
 import { EngineeringDrawingLightbox } from './EngineeringDrawingLightbox';
-import { HANDBOOK_DRAWINGS, MetrologyWorkbench } from './MetrologyWorkbench';
+import { MetrologyWorkbench } from './MetrologyWorkbench';
 import { OnboardingTourOverlay } from './OnboardingTourOverlay';
 import { Stage4DeliverableView } from './Stage4DeliverableView';
 import { Badge } from '@/components/ui/badge';
@@ -67,24 +82,53 @@ const DesignStageCanvas = dynamic(
   },
 );
 
-export function DualTaskPlatform() {
-  const [activeModule, setActiveModule] = useState<ActiveModuleKind>(() => {
-    if (typeof window !== 'undefined') {
-      const sp = new URLSearchParams(window.location.search);
-      if (sp.get('sandbox') === '1') return 'free_sandbox';
-    }
-    return 'task1_design';
-  });
+const DiagnosisStageCanvas = dynamic(
+  () =>
+    import('@/engine3d/DiagnosisStageCanvas').then(
+      (m) => m.DiagnosisStageCanvas,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full w-full items-center justify-center bg-slate-100 text-xs text-slate-500">
+        正在加载轴承故障精密诊断与试验台三维场景...
+      </div>
+    ),
+  },
+);
 
-  // Onboarding modal & arrow tour
-  const [showWelcomeModal, setShowWelcomeModal] = useState<boolean>(() => {
-    if (typeof window !== 'undefined') {
-      const sp = new URLSearchParams(window.location.search);
-      if (sp.get('sandbox') === '1' || sp.get('notour') === '1') return false;
-    }
-    return true;
-  });
+const InteractiveAssemblyCanvas = dynamic(
+  () =>
+    import('@/engine3d/InteractiveAssemblyCanvas').then(
+      (m) => m.InteractiveAssemblyCanvas,
+    ),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full w-full items-center justify-center bg-slate-100 text-xs text-slate-500">
+        正在加载三维电磁热装与 12,000 rpm 装配试车台...
+      </div>
+    ),
+  },
+);
+
+export function DualTaskPlatform() {
+  const [activeModule, setActiveModule] = useState<ActiveModuleKind>('task1_design');
+
+  // Onboarding modal & arrow tour (synced via useEffect to avoid static-export hydration mismatch)
+  const [showWelcomeModal, setShowWelcomeModal] = useState<boolean>(true);
   const [isTourActive, setIsTourActive] = useState<boolean>(false);
+
+  useEffect(() => {
+    const sp = new URLSearchParams(window.location.search);
+    if (sp.get('sandbox') === '1') {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setActiveModule('free_sandbox');
+      setShowWelcomeModal(false);
+    } else if (sp.get('notour') === '1') {
+      setShowWelcomeModal(false);
+    }
+  }, []);
 
   // Handbook & Drawing Lightbox
   const [handbookOpen, setHandbookOpen] = useState<boolean>(false);
@@ -93,6 +137,8 @@ export function DualTaskPlatform() {
     caption?: string;
     src?: string;
     isBlueprint?: boolean;
+    stepBlueprintIndex?: number;
+    task2BlueprintIndex?: number;
   } | null>(null);
 
   // Task 1 (Strict 6 Steps: 0..5) State
@@ -130,7 +176,14 @@ export function DualTaskPlatform() {
   const [isCutaway, setIsCutaway] = useState<boolean>(false);
   const [isSpinning, setIsSpinning] = useState<boolean>(true);
   const [showLabels, setShowLabels] = useState<boolean>(true);
-  const [step5ViewMode, setStep5ViewMode] = useState<'3d' | 'blueprint'>('3d');
+  const [step5ViewMode, setStep5ViewMode] = useState<'hands_on' | '3d' | 'blueprint'>('hands_on');
+  const [assemblyState, setAssemblyState] = useState<AssemblyWorkbenchState>(INITIAL_ASSEMBLY_STATE);
+  const [assemblyFeedback, setAssemblyFeedback] = useState<{ text: string; tone: 'info' | 'warn' | 'pass' } | null>({
+    text: '请直接在左侧 3D 工作台用鼠标按住各零件，拖拽至主轴正前方自动吸附装入（单端顺序：传扭键 → 传动齿轮 → 加热后主轴承 → MB6 垫圈 → KM6 锁母）。',
+    tone: 'info',
+  });
+  const [isRunningTest, setIsRunningTest] = useState<boolean>(false);
+  const [testRunResult, setTestRunResult] = useState<TestBenchRunResult | null>(null);
 
   // Task 2 (Strict 5 Steps: 0..4) State
   const [t2StepIdx, setT2StepIdx] = useState<number>(0);
@@ -154,6 +207,12 @@ export function DualTaskPlatform() {
     null,
   ]);
   const [testRigRpm, setTestRigRpm] = useState<number>(900);
+  const [sensorMount, setSensorMount] = useState<SensorMountLocation>('unmounted');
+  const [bncConnected, setBncConnected] = useState<boolean>(false);
+  const [cursorHz, setCursorHz] = useState<number>(30);
+  const [studentFaultSite, setStudentFaultSite] = useState<BearingFaultSite>('outer');
+  const [cursorDiagResult, setCursorDiagResult] = useState<SpectrumCursorDiagnosisResult | null>(null);
+  const [defectPinResult, setDefectPinResult] = useState<DefectPinEvalResult | null>(null);
 
   // Metrology store sync
   const attempts = useMetrologyStore((s) => s.attempts);
@@ -242,6 +301,18 @@ export function DualTaskPlatform() {
     [testRigRpm, t2Options[0]],
   );
 
+  const liveSpectrum = useMemo(
+    () =>
+      generateEnvelopeSpectrum({
+        rpm: testRigRpm,
+        faultKind: t2Options[0],
+        trueFaultSite: 'outer',
+        sensorMount,
+        bncConnected,
+      }),
+    [testRigRpm, t2Options, sensorMount, bncConnected],
+  );
+
   // Active Step Spec
   const activeSteps =
     activeModule === 'task2_diagnosis' ? TASK2_DIAGNOSIS_STEPS : TASK1_DESIGN_STEPS;
@@ -262,11 +333,6 @@ export function DualTaskPlatform() {
     activeModule === 'task1_design'
       ? t1Rationales[t1StepIdx]
       : t2Rationales[t2StepIdx];
-
-  const activeStepDrawingSvg =
-    (currentSelectedOption &&
-      currentStepSpec.optionDrawingSvgMap?.[currentSelectedOption]) ||
-    currentStepSpec.defaultDrawingSvg;
 
   // Causal hint for current step (free-trial, never hard-blocks!)
   const causalStepFeedback = useMemo(() => {
@@ -292,7 +358,7 @@ export function DualTaskPlatform() {
       }
       if (t1StepIdx === 4 && t1Options[4] === 'helical_gear') {
         return {
-          text: `斜齿轮啮合产生附加轴向力 Fa = Ft·tan18°，当前搭配「${
+          text: `斜齿轮啮合产生附加轴向力 Fa = Ft·tan15°，当前搭配「${
             t1Options[1] === 'angular_contact'
               ? '角接触球轴承 (可安全平衡轴向力)'
               : '非角接触轴承 (注意核查轴向承载裕度!)'
@@ -395,6 +461,18 @@ export function DualTaskPlatform() {
                     <div className="mr-1 flex rounded-lg border bg-slate-100 p-0.5 text-[11px]">
                       <button
                         type="button"
+                        onClick={() => setStep5ViewMode('hands_on')}
+                        data-testid="btn-mode-hands-on"
+                        className={`rounded-md px-2.5 py-1 font-semibold ${
+                          step5ViewMode === 'hands_on'
+                            ? 'bg-emerald-600 text-white'
+                            : 'text-slate-600'
+                        }`}
+                      >
+                        动手装配与试车
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => setStep5ViewMode('3d')}
                         className={`rounded-md px-2.5 py-1 font-semibold ${
                           step5ViewMode === '3d'
@@ -402,7 +480,7 @@ export function DualTaskPlatform() {
                             : 'text-slate-600'
                         }`}
                       >
-                        3D 动态总成
+                        3D 总成预览
                       </button>
                       <button
                         type="button"
@@ -477,13 +555,13 @@ export function DualTaskPlatform() {
                           ? {
                               title: `航空主轴支承总成参数化国标装配图 (Ø30 ${t1Options[2]} / Ø62 ${housingSymbol})`,
                               caption:
-                                'GB/T 4458.1 半剖视总装工程图 · 支持 60%–250% 无损矢量缩放',
+                                'GB/T 4458.1 半剖视总装工程图 · 与右侧 3D CAD 总成 1:1 参数同步',
                               isBlueprint: true,
                             }
                           : {
-                              title: `${currentStepSpec.shortNavTitleZh} — 配套国标工程规范图`,
-                              caption: currentStepSpec.standardCodeZh,
-                              src: activeStepDrawingSvg,
+                              title: `${currentStepSpec.shortNavTitleZh} — 1:1 参数化国标工程图 (GB/T 4458.1)`,
+                              caption: `${currentStepSpec.standardCodeZh} · 与当前 3D CAD 模型尺寸及公差实时同步`,
+                              stepBlueprintIndex: t1StepIdx,
                             },
                       )
                     }
@@ -496,7 +574,31 @@ export function DualTaskPlatform() {
 
               {/* Viewport Body */}
               <div className="relative flex-1 bg-slate-100">
-                {t1StepIdx === 5 && step5ViewMode === 'blueprint' ? (
+                {t1StepIdx === 5 && step5ViewMode === 'hands_on' ? (
+                  <InteractiveAssemblyCanvas
+                    evaluation={stage1Eval}
+                    assemblyState={assemblyState}
+                    isRunningTest={isRunningTest}
+                    testRunResult={testRunResult}
+                    onPartMounted={(partId: AssemblyPartId, msgZh: string, tone: 'pass' | 'warn') => {
+                      setAssemblyState((s) => ({
+                        ...s,
+                        torqueKeyInstalled: partId === 'torqueKey' ? true : s.torqueKeyInstalled,
+                        gearInstalled: partId === 'gear' ? true : s.gearInstalled,
+                        bearingInstalled: partId === 'bearing' ? true : s.bearingInstalled,
+                        bearingOverheated:
+                          partId === 'bearing' ? s.bearingTempC > 120 : s.bearingOverheated,
+                        mb6Installed: partId === 'mb6' ? true : s.mb6Installed,
+                        km6Installed: partId === 'km6' ? true : s.km6Installed,
+                        km6TorqueNm: partId === 'km6' ? Math.max(s.km6TorqueNm, 10) : s.km6TorqueNm,
+                      }));
+                      setAssemblyFeedback({ text: msgZh, tone });
+                    }}
+                    onPartBlocked={(_partId: AssemblyPartId, reasonZh: string) => {
+                      setAssemblyFeedback({ text: reasonZh, tone: 'warn' });
+                    }}
+                  />
+                ) : t1StepIdx === 5 && step5ViewMode === 'blueprint' ? (
                   <div className="flex h-full w-full items-center justify-center overflow-auto bg-white p-4">
                     <div
                       onClick={() =>
@@ -603,21 +705,180 @@ export function DualTaskPlatform() {
                       {stage1Eval.scoreOutOf100} / 100 分
                     </Badge>
                   </div>
-                  <div
-                    onClick={() =>
-                      setLightboxDoc({
-                        title: `航空主轴支承总成参数化国标装配图 (Ø30 ${t1Options[2]} / Ø62 ${housingSymbol})`,
-                        caption: '支持 60%–250% 无损矢量缩放审图',
-                        isBlueprint: true,
-                      })
-                    }
-                    className="group relative cursor-zoom-in overflow-hidden rounded-xl border bg-white p-1.5"
-                  >
-                    <AssemblyBlueprintSvg evaluation={stage1Eval} />
-                    <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded bg-slate-900/80 px-2 py-0.5 text-[10px] text-white group-hover:bg-blue-600">
-                      <ZoomIn className="size-3" />
-                      全屏放大总装图
-                    </span>
+
+                  {/* Interactive 3D Drag-to-Assemble & 12,000 rpm Test Bench Console */}
+                  <div className="space-y-2.5 rounded-xl border border-slate-200 bg-slate-50/90 p-3 text-xs">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-slate-900">
+                        3D 亲手拖拽装配与 12,000 rpm 试车台
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setAssemblyState(INITIAL_ASSEMBLY_STATE);
+                          setIsRunningTest(false);
+                          setTestRunResult(null);
+                          setAssemblyFeedback({
+                            text: '已拆解全部零件复位。请按单端顺序直接在左侧 3D 视口鼠标拖拽零件从正前方装入。',
+                            tone: 'info',
+                          });
+                        }}
+                        className="text-[11px] font-semibold text-slate-500 underline hover:text-slate-900"
+                      >
+                        拆解复位
+                      </button>
+                    </div>
+
+                    {/* 1. Induction Heater Control (SKF 95-115°C optimal, >120°C tempering redline) */}
+                    <div className="rounded-lg border bg-white p-2.5">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-semibold text-orange-700">
+                          电磁感应轴承加热器（SKF 规范 ≤120 °C）
+                        </span>
+                        <span
+                          className={`font-mono font-bold ${
+                            assemblyState.bearingTempC > 120
+                              ? 'text-rose-600'
+                              : assemblyState.bearingTempC >= 95
+                                ? 'text-emerald-600'
+                                : 'text-orange-600'
+                          }`}
+                        >
+                          {assemblyState.bearingTempC} °C (Δd=+{computeBearingThermalExpansionUm(30, assemblyState.bearingTempC)} μm)
+                        </span>
+                      </div>
+                      <input
+                        type="range"
+                        min={20}
+                        max={140}
+                        step={5}
+                        disabled={assemblyState.bearingInstalled}
+                        value={assemblyState.bearingTempC}
+                        onChange={(e) =>
+                          setAssemblyState((s) => ({ ...s, bearingTempC: Number(e.target.value) }))
+                        }
+                        data-testid="slider-induction-heater"
+                        className="mt-1.5 h-1.5 w-full cursor-pointer accent-orange-600 disabled:opacity-40"
+                      />
+                      <div className="mt-1 flex justify-between font-mono text-[10px] text-slate-400">
+                        <span>20°C 常温</span>
+                        <span className="text-emerald-600">95–115°C 推荐</span>
+                        <span className="text-rose-600">&gt;120°C 回火红线</span>
+                      </div>
+                    </div>
+
+                    {/* 2. Read-Only 5-Part Physical Front-Insertion Checklist (No Click-to-Teleport!) */}
+                    <div className="space-y-1 rounded-lg border bg-white p-2.5 text-[11px]">
+                      <div className="mb-1 font-semibold text-slate-700">
+                        单端正前方 3D 鼠标拖拽装配进度（无按键直装）：
+                      </div>
+                      {(
+                        [
+                          ['① 传扭平键/花键 (右托盘黄块)', assemblyState.torqueKeyInstalled],
+                          ['② 传动齿轮 z=26 (右托盘大齿轮)', assemblyState.gearInstalled],
+                          ['③ 主支承轴承 (左加热器，需先热胀)', assemblyState.bearingInstalled],
+                          ['④ MB6 止动垫圈 (右托盘薄垫圈)', assemblyState.mb6Installed],
+                          ['⑤ KM6 四槽圆螺母 (右托盘带槽螺母)', assemblyState.km6Installed],
+                        ] as [string, boolean][]
+                      ).map(([label, done]) => (
+                        <div
+                          key={label}
+                          className={`flex items-center justify-between rounded px-2 py-1 ${
+                            done ? 'bg-emerald-50 font-semibold text-emerald-800' : 'text-slate-600'
+                          }`}
+                        >
+                          <span>{label}</span>
+                          <span className="font-mono text-[10px]">
+                            {done ? '✓ 已吸附就位' : '待 3D 拖拽'}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+
+                    {/* 3. Hook Spanner Wrench for KM6 after dragging KM6 onto thread */}
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      disabled={!assemblyState.km6Installed || assemblyState.km6TorqueNm >= 35}
+                      data-testid="btn-tighten-km6"
+                      className="h-7 w-full border-sky-300 bg-sky-50 text-[11px] font-semibold text-sky-900"
+                      onClick={() => {
+                        const nextT = Math.min(35, assemblyState.km6TorqueNm + 12.5);
+                        setAssemblyState((s) => ({ ...s, km6TorqueNm: nextT }));
+                        setAssemblyFeedback({
+                          text:
+                            nextT >= 25
+                              ? `KM6 月牙扳手旋紧达标（${nextT} N·m），MB6 防松舌片已扣入槽口！`
+                              : `已旋紧至 ${nextT} N·m，请继续加力至 ≥ 25 N·m。`,
+                          tone: nextT >= 25 ? 'pass' : 'info',
+                        });
+                      }}
+                    >
+                      🔧 月牙扳手旋紧 KM6 锁紧圆螺母（{assemblyState.km6TorqueNm} / 35 N·m）
+                    </Button>
+
+                    {/* 4. 12,000 rpm Test Bench Run */}
+                    <Button
+                      size="sm"
+                      data-testid="btn-run-test-bench"
+                      className={`h-8 w-full text-xs font-bold text-white ${
+                        isRunningTest
+                          ? 'bg-rose-600 hover:bg-rose-700'
+                          : 'bg-emerald-600 hover:bg-emerald-700'
+                      }`}
+                      onClick={() => {
+                        setStep5ViewMode('hands_on');
+                        if (isRunningTest) {
+                          setIsRunningTest(false);
+                          return;
+                        }
+                        const run = evaluateTestBenchRun(stage1Eval, assemblyState);
+                        setTestRunResult(run);
+                        setIsRunningTest(run.faultCode !== 'INCOMPLETE_ASSEMBLY');
+                      }}
+                    >
+                      {isRunningTest ? '⏹ 紧急停机' : '▶ 通电满载 12,000 rpm 试车验机'}
+                    </Button>
+
+                    {assemblyFeedback && (
+                      <div
+                        className={`rounded-lg border px-2.5 py-1.5 text-[11px] leading-relaxed ${
+                          assemblyFeedback.tone === 'pass'
+                            ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+                            : assemblyFeedback.tone === 'warn'
+                              ? 'border-amber-300 bg-amber-50 text-amber-950'
+                              : 'border-slate-200 bg-white text-slate-700'
+                        }`}
+                      >
+                        {assemblyFeedback.text}
+                      </div>
+                    )}
+
+                    {testRunResult && (
+                      <div
+                        data-testid="test-bench-result-card"
+                        className={`space-y-1 rounded-lg border p-2.5 text-[11px] ${
+                          testRunResult.passed
+                            ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                            : 'border-rose-300 bg-rose-50 text-rose-950'
+                        }`}
+                      >
+                        <div className="font-bold">{testRunResult.headlineZh}</div>
+                        <p className="leading-relaxed opacity-90">{testRunResult.physicalCauseZh}</p>
+                        {testRunResult.remediationStepIndex !== null && (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setIsRunningTest(false);
+                              setT1StepIdx(testRunResult.remediationStepIndex!);
+                            }}
+                            className="mt-1 inline-block rounded bg-rose-600 px-2 py-0.5 text-[10px] font-semibold text-white hover:bg-rose-700"
+                          >
+                            ← 立即返回第 {testRunResult.remediationStepIndex + 1} 步更换零件方案
+                          </button>
+                        )}
+                      </div>
+                    )}
                   </div>
                 </div>
               ) : null
@@ -705,11 +966,12 @@ export function DualTaskPlatform() {
                       <Button
                         size="sm"
                         className="h-7 gap-1 bg-slate-900 px-2.5 text-[11px] text-white hover:bg-slate-800"
+                        data-testid="btn-open-task2-drawing"
                         onClick={() =>
                           setLightboxDoc({
-                            title: `${currentStepSpec.shortNavTitleZh} — 配套工程规范图`,
-                            caption: currentStepSpec.standardCodeZh,
-                            src: activeStepDrawingSvg,
+                            title: `${currentStepSpec.shortNavTitleZh} — 1:1 参数化国标诊断工程图`,
+                            caption: `${currentStepSpec.standardCodeZh} · 与当前三维故障/量具/试验台转速实时同步`,
+                            task2BlueprintIndex: t2StepIdx,
                           })
                         }
                       >
@@ -720,56 +982,22 @@ export function DualTaskPlatform() {
                   </div>
 
                   <div className="relative flex-1 bg-slate-100">
-                    <DesignStageCanvas
-                      stepIndex={1}
-                      evaluation={stage1Eval}
+                    <DiagnosisStageCanvas
+                      stepIndex={t2StepIdx}
+                      faultKind={t2Options[0]}
+                      metricKind={t2Options[1]}
+                      toolKind={t2Options[2]}
+                      testRigRpm={testRigRpm}
+                      sensorMount={sensorMount}
+                      bncConnected={bncConnected}
+                      defectPinResult={defectPinResult}
+                      onDefectPinClick={(localPosMm) => {
+                        setDefectPinResult(evaluate3DDefectPin(t2Options[0], localPosMm));
+                      }}
                       isExploded={isExploded}
-                      isCutaway={isCutaway}
                       isSpinning={isSpinning}
                       showLabels={showLabels}
                     />
-
-                    {/* Step 5 (idx 4) Live Characteristic Fault Frequency Preview HUD */}
-                    {t2StepIdx === 4 && (
-                      <div className="absolute top-4 right-4 w-72 rounded-xl border border-slate-200 bg-white/95 p-3.5 text-xs shadow-lg backdrop-blur">
-                        <div className="flex items-center justify-between font-bold text-slate-900">
-                          <span>主轴转速</span>
-                          <span className="font-mono text-orange-600">
-                            {rigFreq.rpm} rpm
-                          </span>
-                        </div>
-                        <input
-                          type="range"
-                          min={300}
-                          max={2400}
-                          step={60}
-                          value={testRigRpm}
-                          onChange={(e) => setTestRigRpm(Number(e.target.value))}
-                          className="mt-2 h-1.5 w-full cursor-pointer accent-orange-600"
-                        />
-                        <div className="mt-2.5 space-y-1 border-t pt-2 font-mono text-[11px]">
-                          <div className="text-[10px] text-slate-500">
-                            特征频率 (fr = {rigFreq.shaftFreqHz} Hz)
-                          </div>
-                          <div className="flex justify-between">
-                            <span>FTF (保持架)</span>
-                            <span>{rigFreq.ftfHz.toFixed(1)} Hz</span>
-                          </div>
-                          <div className="flex justify-between rounded bg-orange-50 px-1.5 py-0.5 font-bold text-orange-700">
-                            <span>BPFO (外圈) ← 本故障</span>
-                            <span>{rigFreq.bpfoHz.toFixed(1)} Hz</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span>BPFI (内圈)</span>
-                            <span>{rigFreq.bpfiHz.toFixed(1)} Hz</span>
-                          </div>
-                          <div className="flex justify-between">
-                            <span>2×BSF (滚动体)</span>
-                            <span>{rigFreq.twoBsfHz.toFixed(1)} Hz</span>
-                          </div>
-                        </div>
-                      </div>
-                    )}
                   </div>
                 </div>
               </main>
@@ -781,8 +1009,10 @@ export function DualTaskPlatform() {
                 selectedOption={currentSelectedOption}
                 onSelectOption={(val) => {
                   const next = [...t2Options] as typeof t2Options;
-                  if (t2StepIdx === 0) next[0] = val as Task2FaultKind;
-                  else if (t2StepIdx === 1) next[1] = val;
+                  if (t2StepIdx === 0) {
+                    next[0] = val as Task2FaultKind;
+                    setDefectPinResult(null);
+                  } else if (t2StepIdx === 1) next[1] = val;
                   else if (t2StepIdx === 2) {
                     next[2] = val;
                     setActiveTool(mapTask2ToolChoiceToInstrument(val));
@@ -799,6 +1029,236 @@ export function DualTaskPlatform() {
                 causalHintTone={
                   (causalStepFeedback?.tone as 'info' | 'warn' | 'pass') ??
                   'info'
+                }
+                extraControls={
+                  t2StepIdx === 0 ? (
+                    <div
+                      data-testid="defect-laser-pin-card"
+                      className={`space-y-1.5 rounded-xl border p-3 text-xs ${
+                        defectPinResult?.hit
+                          ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                          : defectPinResult
+                            ? 'border-amber-300 bg-amber-50 text-amber-950'
+                            : 'border-sky-200 bg-sky-50/70 text-slate-800'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between font-bold">
+                        <span>🎯 3D 表面激光探针找伤打点</span>
+                        <span className="font-mono text-[11px]">
+                          {defectPinResult
+                            ? `${defectPinResult.scoreOutOf100} 分`
+                            : '请点击左侧 3D 缺陷处'}
+                        </span>
+                      </div>
+                      {defectPinResult ? (
+                        <>
+                          <div className="font-semibold">{defectPinResult.headlineZh}</div>
+                          <div className="font-mono text-[10.5px] opacity-85">
+                            标定坐标: ({defectPinResult.clickedPosMm.join(', ')}) mm · {defectPinResult.measuredFeatureZh}
+                          </div>
+                          <p className="text-[11px] leading-snug opacity-90">{defectPinResult.hintZh}</p>
+                        </>
+                      ) : (
+                        <p className="text-[11px] leading-snug text-slate-600">
+                          旋转左侧 3D 返修轴承，直接用鼠标点击滚道剥落坑、内孔红褐色微动磨损带或外圈棱圆变形区即可发射激光标定并读取实测形貌尺寸。
+                        </p>
+                      )}
+                    </div>
+                  ) : t2StepIdx === 4 ? (
+                    <div className="space-y-2.5 rounded-xl border border-orange-200 bg-orange-50/40 p-3 text-xs">
+                      {/* 1. IEPE Sensor Mounting & BNC Cable */}
+                      <div className="space-y-1.5">
+                        <div className="flex items-center justify-between">
+                          <span className="font-bold text-slate-900">
+                            ① IEPE 加速度传感器安装测点
+                          </span>
+                          <span className="font-mono text-[10px] font-semibold text-orange-700">
+                            SNR: {liveSpectrum.snrDb.toFixed(1)} dB
+                          </span>
+                        </div>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {(
+                            [
+                              ['pedestal_top', '轴承座顶部 (载荷区)'],
+                              ['pedestal_side', '轴承座侧面'],
+                              ['bed_remote', '远端床身底座'],
+                              ['unmounted', '拆下复位'],
+                            ] as [SensorMountLocation, string][]
+                          ).map(([loc, lbl]) => (
+                            <button
+                              key={loc}
+                              type="button"
+                              data-testid={`btn-sensor-${loc}`}
+                              onClick={() => setSensorMount(loc)}
+                              className={`rounded-md border px-2 py-1 text-[11px] font-semibold transition ${
+                                sensorMount === loc
+                                  ? 'border-orange-600 bg-orange-600 text-white'
+                                  : 'border-slate-200 bg-white text-slate-700 hover:border-orange-400'
+                              }`}
+                            >
+                              {lbl}
+                            </button>
+                          ))}
+                        </div>
+                        <p className="text-[10.5px] text-slate-600">
+                          {SENSOR_MOUNT_SPECS[sensorMount].qualityNoteZh}
+                        </p>
+                        <Button
+                          size="sm"
+                          variant={bncConnected ? 'secondary' : 'default'}
+                          data-testid="btn-toggle-bnc"
+                          className="h-7 w-full text-[11px]"
+                          onClick={() => setBncConnected((v) => !v)}
+                        >
+                          {bncConnected
+                            ? '✓ BNC 同轴线已接入数采仪 CH1（点击断开）'
+                            : '② 插接 BNC 同轴电缆至数采仪 CH1'}
+                        </Button>
+                      </div>
+
+                      {/* 2. VFD Speed Sweep + Interactive Clickable FFT Envelope Spectrum */}
+                      <div className="space-y-1.5 border-t border-orange-200/70 pt-2">
+                        <div className="flex items-center justify-between font-bold text-slate-900">
+                          <span>③ VFD 变转速扫频</span>
+                          <span className="font-mono text-orange-600">
+                            {rigFreq.rpm} rpm (fr = {rigFreq.shaftFreqHz} Hz)
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          min={300}
+                          max={2400}
+                          step={60}
+                          value={testRigRpm}
+                          onChange={(e) => setTestRigRpm(Number(e.target.value))}
+                          className="h-1.5 w-full cursor-pointer accent-orange-600"
+                        />
+
+                        {/* Clickable 250-Bin FFT Oscilloscope */}
+                        <div className="rounded-lg border border-slate-700 bg-slate-950 p-2 text-slate-100">
+                          <div className="mb-1 flex items-center justify-between font-mono text-[10px]">
+                            <span className="text-sky-300">包络解调谱 (点击谱线抓峰)</span>
+                            <span className="font-bold text-amber-300">
+                              游标 {cursorHz} Hz · 阶次 {(cursorHz / Math.max(0.1, rigFreq.shaftFreqHz)).toFixed(2)}×fr
+                            </span>
+                          </div>
+                          <svg
+                            viewBox="0 0 250 72"
+                            data-testid="fft-spectrum-svg"
+                            onClick={(e) => {
+                              const rect = e.currentTarget.getBoundingClientRect();
+                              const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+                              setCursorHz(Math.max(1, Math.min(250, Math.round(ratio * 250))));
+                            }}
+                            className="h-20 w-full cursor-crosshair rounded bg-slate-900"
+                          >
+                            <line x1="0" y1="62" x2="250" y2="62" stroke="#334155" strokeWidth="1" />
+                            <polyline
+                              fill="none"
+                              stroke={bncConnected && sensorMount !== 'unmounted' ? '#38bdf8' : '#475569'}
+                              strokeWidth="1.2"
+                              points={liveSpectrum.bins
+                                .map((b) => `${b.freqHz},${(62 - Math.min(54, b.amplitudeG * 46)).toFixed(1)}`)
+                                .join(' ')}
+                            />
+                            <line
+                              x1={cursorHz}
+                              y1="4"
+                              x2={cursorHz}
+                              y2="62"
+                              stroke="#facc15"
+                              strokeWidth="1.4"
+                              strokeDasharray="3 2"
+                            />
+                            <circle cx={cursorHz} cy="10" r="2.5" fill="#facc15" />
+                            <text x="4" y="70" fill="#94a3b8" fontSize="6.5" fontFamily="monospace">0</text>
+                            <text x="118" y="70" fill="#94a3b8" fontSize="6.5" fontFamily="monospace">125 Hz</text>
+                            <text x="224" y="70" fill="#94a3b8" fontSize="6.5" fontFamily="monospace">250 Hz</text>
+                          </svg>
+                          <div className="mt-1.5 flex items-center gap-2">
+                            <span className="font-mono text-[10px] text-slate-400">微调游标:</span>
+                            <input
+                              type="range"
+                              min={1}
+                              max={250}
+                              step={1}
+                              value={cursorHz}
+                              onChange={(e) => setCursorHz(Number(e.target.value))}
+                              data-testid="slider-fft-cursor"
+                              className="h-1 flex-1 cursor-pointer accent-amber-400"
+                            />
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* 3. Fault Component Verdict Submission (No Spoilers!) */}
+                      <div className="space-y-1.5 border-t border-orange-200/70 pt-2">
+                        <div className="font-bold text-slate-900">
+                          ④ 对照 6205 理论阶次比锁定故障部位
+                        </div>
+                        <div className="grid grid-cols-2 gap-1.5">
+                          {(
+                            [
+                              ['outer', '外圈 BPFO (3.59×fr)'],
+                              ['inner', '内圈 BPFI (5.41×fr)'],
+                              ['ball', '滚珠 2×BSF (4.71×fr)'],
+                              ['cage', '保持架 FTF (0.40×fr)'],
+                            ] as [BearingFaultSite, string][]
+                          ).map(([site, lbl]) => (
+                            <button
+                              key={site}
+                              type="button"
+                              data-testid={`btn-site-${site}`}
+                              onClick={() => setStudentFaultSite(site)}
+                              className={`rounded-md border px-2 py-1 font-mono text-[10.5px] font-semibold transition ${
+                                studentFaultSite === site
+                                  ? 'border-slate-900 bg-slate-900 text-white'
+                                  : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
+                              }`}
+                            >
+                              {lbl}
+                            </button>
+                          ))}
+                        </div>
+                        <Button
+                          size="sm"
+                          data-testid="btn-submit-fft-diagnosis"
+                          className="h-7 w-full bg-orange-600 text-[11px] font-bold text-white hover:bg-orange-700"
+                          onClick={() => {
+                            const res = evaluateSpectrumCursorDiagnosis({
+                              rpm: testRigRpm,
+                              faultKind: t2Options[0],
+                              trueFaultSite: 'outer',
+                              sensorMount,
+                              bncConnected,
+                              cursorHz,
+                              studentFaultSite,
+                            });
+                            setCursorDiagResult(res);
+                          }}
+                        >
+                          提交频谱抓峰诊断结论
+                        </Button>
+                        {cursorDiagResult && (
+                          <div
+                            data-testid="fft-diagnosis-result"
+                            className={`space-y-1 rounded-lg border p-2 text-[11px] ${
+                              cursorDiagResult.passed
+                                ? 'border-emerald-300 bg-emerald-50 text-emerald-950'
+                                : 'border-rose-300 bg-rose-50 text-rose-950'
+                            }`}
+                          >
+                            <div className="font-bold">{cursorDiagResult.headlineZh}</div>
+                            {cursorDiagResult.feedbackZh.map((line, i) => (
+                              <p key={i} className="leading-snug opacity-90">
+                                • {line}
+                              </p>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  ) : null
                 }
                 onPrevStep={() => setT2StepIdx((i) => Math.max(0, i - 1))}
                 onConfirmAndNext={() => {
@@ -856,6 +1316,10 @@ export function DualTaskPlatform() {
           recShaftSymbol={t1Options[2]}
           recBearingClass={bearingClass}
           summary={overallSummary}
+          rigFreq={rigFreq}
+          testRunResult={testRunResult}
+          cursorDiagResult={cursorDiagResult}
+          defectPinResult={defectPinResult}
           onJumpToStage={(st) => {
             if (st === 'stage1_design') setActiveModule('task1_design');
             else {
@@ -876,49 +1340,88 @@ export function DualTaskPlatform() {
         <DialogContent className="max-h-[85vh] max-w-4xl overflow-y-auto">
           <DialogHeader>
             <DialogTitle>
-              航空机械互换性与测量技术参考图纸库（点击任意图无损放大）
+              航空机械互换性与测量技术 1:1 参数化国标图纸库（点击任意图无损放大）
             </DialogTitle>
             <DialogDescription>
-              全部采用 GB/T 1800.1 / GB/T 275 / GB/T 307.1 学术级矢量工程图。
+              所有图纸均按 GB/T 4458.1 / GB/T 1800.1 / GB/T 275 / ISO 15243 实时参数化绘制，与当前三维 CAD 模型 1:1 对应。
             </DialogDescription>
           </DialogHeader>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {HANDBOOK_DRAWINGS.map((doc) => (
-              <button
-                key={doc.src}
-                type="button"
-                onClick={() => {
-                  setHandbookOpen(false);
-                  setLightboxDoc({
-                    title: doc.title,
-                    caption: doc.caption,
-                    src: doc.src,
-                  });
-                }}
-                className="group overflow-hidden rounded-lg border bg-white text-left shadow-xs transition hover:border-blue-500"
-              >
-                <div className="relative flex h-44 items-center justify-center bg-slate-50 p-2">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={withBasePath(doc.src)}
-                    alt={doc.title}
-                    className="max-h-full max-w-full object-contain"
-                  />
-                  <span className="absolute right-2 bottom-2 inline-flex items-center gap-1 rounded bg-slate-900/80 px-2 py-0.5 text-[10px] text-white group-hover:bg-blue-600">
-                    <ZoomIn className="size-3" />
-                    点击放大
-                  </span>
-                </div>
-                <div className="border-t p-2.5">
-                  <p className="text-xs font-semibold text-slate-900">
-                    {doc.title}
-                  </p>
-                  <p className="mt-0.5 text-[11px] text-slate-500">
-                    {doc.caption}
-                  </p>
-                </div>
-              </button>
-            ))}
+          <div className="space-y-4">
+            <div>
+              <h4 className="mb-2 text-xs font-bold text-blue-700">
+                任务一 · 航空主轴选型与互换性设计（6 套 1:1 参数化国标工程图）
+              </h4>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                {[
+                  { title: '1. 航空发动机转子与载荷谱图', caption: 'HB 5800 · SolidWorks 40件套同步', idx: 0 },
+                  { title: '2. 滚动轴承剖面与端面双视图', caption: 'GB/T 276/292/297 · 6206/7206AC/30206', idx: 1 },
+                  { title: '3. Ø30 轴颈配合与 KM6 锁母图', caption: 'GB/T 275 / 1800.1 · 实时公差带', idx: 2 },
+                  { title: '4. 平键 / 16齿渐开线花键双视图', caption: 'GB/T 1096 / GB/T 3478', idx: 3 },
+                  { title: '5. 18/26齿真实渐开线齿轮啮合图', caption: 'ISO 53 / GB/T 10095 · β=0°/15°', idx: 4 },
+                  { title: '6. 主轴支承总成纵剖面国标总图', caption: 'GB/T 4458.1 · 单列轴承+KM6+齿轮', isBp: true },
+                ].map((item) => (
+                  <button
+                    key={item.title}
+                    type="button"
+                    onClick={() => {
+                      setHandbookOpen(false);
+                      setLightboxDoc(
+                        item.isBp
+                          ? { title: item.title, caption: item.caption, isBlueprint: true }
+                          : { title: item.title, caption: item.caption, stepBlueprintIndex: item.idx },
+                      );
+                    }}
+                    className="flex flex-col justify-between rounded-lg border border-blue-100 bg-blue-50/40 p-3 text-left transition hover:border-blue-500 hover:bg-blue-50"
+                  >
+                    <div>
+                      <p className="text-xs font-bold text-slate-900">{item.title}</p>
+                      <p className="mt-1 text-[11px] text-slate-600">{item.caption}</p>
+                    </div>
+                    <span className="mt-2 inline-flex w-fit items-center gap-1 rounded bg-blue-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+                      <ZoomIn className="size-3" />
+                      打开 1:1 参数化工程图
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h4 className="mb-2 text-xs font-bold text-orange-700">
+                任务二 · 航空轴承故障诊断与精密计量（4 套 1:1 参数化诊断工程图）
+              </h4>
+              <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                {[
+                  { title: '1. ISO 15243 滚动轴承失效剖面图谱', caption: '点蚀剥落 / 微动氧化磨损 / 三棱圆变形', idx: 0 },
+                  { title: '2. GB/T 307.3 圆度与 Ra/Rz 评定规范图', caption: 'LSC 极坐标圆度 + λc=0.8 mm 滤波', idx: 1 },
+                  { title: '3. GB/T 3177 量具不确定度校核图', caption: 'MPE vs IT6 (13 μm) 三分之一原则', idx: 2 },
+                  { title: '4. 6205 轴承试验台原理与特征频率图', caption: `当前 ${rigFreq.rpm} rpm · BPFO=${rigFreq.bpfoHz.toFixed(1)} Hz`, idx: 4 },
+                ].map((item) => (
+                  <button
+                    key={item.title}
+                    type="button"
+                    onClick={() => {
+                      setHandbookOpen(false);
+                      setLightboxDoc({
+                        title: item.title,
+                        caption: item.caption,
+                        task2BlueprintIndex: item.idx,
+                      });
+                    }}
+                    className="flex flex-col justify-between rounded-lg border border-orange-100 bg-orange-50/40 p-3 text-left transition hover:border-orange-500 hover:bg-orange-50"
+                  >
+                    <div>
+                      <p className="text-xs font-bold text-slate-900">{item.title}</p>
+                      <p className="mt-1 text-[11px] text-slate-600">{item.caption}</p>
+                    </div>
+                    <span className="mt-2 inline-flex w-fit items-center gap-1 rounded bg-orange-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+                      <ZoomIn className="size-3" />
+                      打开 1:1 诊断工程图
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </DialogContent>
       </Dialog>
@@ -933,6 +1436,19 @@ export function DualTaskPlatform() {
         customContent={
           lightboxDoc?.isBlueprint ? (
             <AssemblyBlueprintSvg evaluation={stage1Eval} />
+          ) : lightboxDoc?.stepBlueprintIndex !== undefined ? (
+            <StepEngineeringBlueprintSvg
+              stepIndex={lightboxDoc.stepBlueprintIndex}
+              evaluation={stage1Eval}
+            />
+          ) : lightboxDoc?.task2BlueprintIndex !== undefined ? (
+            <Task2BlueprintSvg
+              stepIndex={lightboxDoc.task2BlueprintIndex}
+              faultKind={t2Options[0]}
+              metricKind={t2Options[1]}
+              toolKind={t2Options[2]}
+              rigFreq={rigFreq}
+            />
           ) : undefined
         }
       />

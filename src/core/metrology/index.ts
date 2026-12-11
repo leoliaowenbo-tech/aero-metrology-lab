@@ -7,3 +7,6 @@ export * from './bearingDiagnosis';
 export * from './limitGaugeAndRoughness';
 export * from './curriculumMission';
 export * from './dualTaskCurriculum';
+export * from './spindleAssemblyPhysics';
+export * from './testRigVibrationPhysics';
+export * from './defectInspectionPhysics';
